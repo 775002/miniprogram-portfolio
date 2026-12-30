@@ -1,0 +1,19 @@
+{
+  "name": "agri-greenhouse-platform",
+  "version": "3.0.0",
+  "private": true,
+  "description": "智慧农业大棚管理平台 · 环境监测 / 智能控制 / 认养 / 有机商城 / 农事管理 / RBAC",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "mqtt": "^5.10.1",
+    "ws": "^8.18.0"
+  }
+}

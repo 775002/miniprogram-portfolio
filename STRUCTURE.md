@@ -19,10 +19,11 @@
 | 9 | 潮间 TIDELINE | [`tide-miniprogram/`](tide-miniprogram/) | 9 | 115 | 58 | 本文 §9 · [项目 README](tide-miniprogram/README.md) |
 | 10 | 奶茶点单（云开发） | [`milktea-miniprogram/`](milktea-miniprogram/) | 11 | 134 | 69 | 本文 §10 · [项目 README](milktea-miniprogram/README.md) |
 | 11 | 增值链 AccuChain（Web） | [`accuchain/`](accuchain/) | 11 页签 | 267 | 11 | 本文 §11 · [项目 README](accuchain/README.md) |
-| 12 | 潮间自测脚本 | [`tide-tests/`](tide-tests/) | — | 6 | 0 | 本文 §12 |
+| 12 | 智慧农业大棚管理平台（Web） | [`agri-platform/`](agri-platform/) | 7 视图 | 49 | 23 | 本文 §12 · [项目 README](agri-platform/README.md) |
+| 13 | 潮间自测脚本 | [`tide-tests/`](tide-tests/) | — | 6 | 0 | 本文 §13 |
 | — | 根说明 | `README.md` / `STRUCTURE.md` / `.gitignore` | — | 3 | 0 | 本级 |
 
-合计：**10 个原生小程序（89 页）+ 1 个 Python Web 应用（11 个页签）+ 1 套自测脚本**，共 1157 个文件、约 8.7 万行代码。
+合计：**10 个原生小程序（89 页）+ 2 个 Web 应用（11 个页签、7 个业务视图）+ 1 套自测脚本**，共 1206 个文件、约 9.7 万行代码。
 
 ## 阅读约定（小程序通用）
 
@@ -412,7 +413,45 @@ accuchain/
 
 ---
 
-## 12. 潮间自测脚本 · `tide-tests/`
+## 12. 智慧农业大棚管理平台 · `agri-platform/`（Node.js Web）
+
+7 个业务视图 + AI 助手 / 演示台 / 审计 / 通知 · 49 文件 · 23 张图 · 66 个接口
+
+```text
+agri-platform/
+├── server.js                  标准库 HTTP 服务：静态资源、66 个接口、会话鉴权、AI 调用与降级、审计
+├── src/
+│   ├── db.js                  SQLite 建表（11 张业务表）、种子数据、备份与保留期清理
+│   ├── auth.js                scrypt 密码哈希、会话 Map、Cookie 解析
+│   ├── crops.js               17 种热带作物目录：品种、阈值、最佳区间
+│   ├── rules.js               本地规则引擎：按作物 / 品种阈值判定等级并生成建议
+│   ├── confidence.js          AI 可信度评分（六项扣分，防幻觉第二道闸门）
+│   ├── consistency.js         建议中的温度 / 湿度 / 墒情数值与阈值一致性校验（第三道闸门）
+│   ├── knowledge.js           本地权威知识片段 + 二元组检索（轻量 RAG 源）
+│   ├── simulator.js           传感器模拟：周期采集、告警生成与去重、阈值联动
+│   ├── iot.js                 设备控制：开关 / 百分比下发、45s 防抖、自动化规则、MQTT 模拟总线
+│   ├── realtime.js            WebSocket 广播：环境、设备、告警实时推送
+├── public/
+│   ├── index.html             单页应用：7 个业务视图 + AI 抽屉 / 演示台 / 审计 / 通知模板
+│   ├── login.html             登录页（三个演示账号一键填充）
+│   ├── js/app.js              视图状态、接口封装、交互与表单逻辑
+│   ├── js/charts.js           ECharts 封装：24h 趋势、仪表盘、光照柱状
+│   ├── css/app.css / login.css
+│   ├── images/plots/          8 张认养地块图
+│   ├── images/products/       6 张商品图
+│   ├── vendor/                Vue 3 ESM、ECharts 5（本地化，无外链）
+│   ├── manifest.webmanifest / sw.js / icon.svg   PWA
+│   └── （页面图标为内联 SVG，不单独存图）
+├── db/schema.mysql.sql        MySQL 对照表结构（当前运行使用 SQLite）
+├── docs/screenshots/          8 张运行截图（7 视图 + AI 助手）
+├── package.json / package-lock.json
+├── README.md
+└── （运行时生成 data/agri.db 与备份，已在 .gitignore 中忽略）
+```
+
+业务视图：平台总览、大棚环境监测、智能设备控制、农产品认养、有机商城、农事管理、用户与权限；另含 AI 农业助手（知识库 + 实时数据 + 多轮）、课堂演示台（规则与 AI 对比、不写库）、操作审计与消息通知。
+
+## 13. 潮间自测脚本 · `tide-tests/`
 
 6 文件（由课程交付包的「自测脚本9」改名而来，路径已随仓库调整）
 

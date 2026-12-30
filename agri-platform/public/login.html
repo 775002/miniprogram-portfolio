@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f9f5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <title>登录 · 智慧农业大棚管理平台</title>
+  <link rel="stylesheet" href="/css/login.css?v=3.1.0" />
+</head>
+<body>
+  <main class="login-shell">
+    <section class="login-card">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 6c9 4 14 11 14 20 0 9-6 15-14 16-8-1-14-7-14-16 0-9 5-16 14-20Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M24 14v22M17 23c4 0 7-3 7-7M31 27c-4 0-7 3-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <p class="brand-kicker">AGRI · FULL LIFECYCLE PLATFORM</p>
+          <h1>智慧农业大棚管理平台</h1>
+        </div>
+      </div>
+
+      <p class="login-desc">环境监测 · 智能控制 · 云认养 · 有机商城 · 农事管理 · RBAC</p>
+
+      <form id="login-form" class="login-form" novalidate>
+        <label class="field">
+          <span>账号</span>
+          <input id="username" name="username" type="text" value="admin" autocomplete="username" required />
+        </label>
+        <label class="field">
+          <span>密码</span>
+          <input id="password" name="password" type="password" value="123456" autocomplete="current-password" placeholder="请输入登录密码" required />
+        </label>
+        <button id="submit" type="submit" class="login-btn">进入管理平台</button>
+        <p id="error" class="login-error" role="alert"></p>
+      </form>
+
+      <div class="demo-accounts">
+        <p>演示账号 · 一键填充</p>
+        <div class="demo-btns">
+          <button type="button" data-user="admin" data-pass="123456">管理员</button>
+          <button type="button" data-user="farmer" data-pass="123456">农户</button>
+          <button type="button" data-user="user" data-pass="123456">认养用户</button>
+        </div>
+      </div>
+
+      <p class="login-foot">三级角色权限隔离 · 会话 12 小时自动失效</p>
+    </section>
+  </main>
+  <script type="module" src="/js/login.js?v=3.0.1"></script>
+</body>
+</html>
