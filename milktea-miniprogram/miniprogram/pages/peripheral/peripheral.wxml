@@ -1,0 +1,72 @@
+<!--pages/peripheral/peripheral.wxml-->
+<view class="peripheral-page">
+  <!-- 顶部Banner -->
+  <view class="top-banner">
+    <view class="banner-text">
+      <view class="banner-title">古茗周边好物</view>
+      <view class="banner-sub">精选好物，品质生活</view>
+    </view>
+  </view>
+
+  <!-- 分类Tab -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === index ? 'active' : ''}}" 
+          wx:for="{{tabs}}" wx:key="*this"
+          bindtap="switchTab" data-index="{{index}}">
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <scroll-view class="goods-list" scroll-y>
+    <view class="goods-grid">
+      <view class="goods-card" wx:for="{{peripheralGoods}}" wx:key="_id" bindtap="goDetail" data-item="{{item}}">
+        <view class="goods-img-wrap">
+          <image class="goods-img" src="{{item.img}}" mode="aspectFill"></image>
+          <view class="goods-tag" wx:if="{{item.tag}}">{{item.tag}}</view>
+        </view>
+        <view class="goods-info">
+          <view class="goods-name">{{item.name}}</view>
+          <view class="goods-desc">{{item.desc}}</view>
+          <view class="goods-bottom">
+            <view class="price-area">
+              <text class="current-price">¥{{item.price}}</text>
+              <text class="original-price">¥{{item.originalPrice}}</text>
+            </view>
+            <view class="buy-btn" catchtap="buyNow" data-item="{{item}}">立即购买</view>
+          </view>
+          <view class="sales">已售{{item.sales}}件</view>
+        </view>
+      </view>
+    </view>
+    <view class="list-bottom">— 古茗周边，好物不停 —</view>
+  </scroll-view>
+
+  <!-- 购买弹窗 -->
+  <view class="buy-mask" wx:if="{{showBuyPopup}}" bindtap="closeBuyPopup"></view>
+  <view class="buy-popup" wx:if="{{showBuyPopup}}">
+    <view class="buy-close" bindtap="closeBuyPopup">✕</view>
+    <view class="buy-goods-info">
+      <image class="buy-goods-img" src="{{currentGoods.img}}" mode="aspectFill"></image>
+      <view class="buy-goods-detail">
+        <view class="buy-goods-name">{{currentGoods.name}}</view>
+        <view class="buy-goods-price">¥<text>{{currentGoods.price}}</text></view>
+      </view>
+    </view>
+    <view class="buy-spec">
+      <view class="spec-label">数量</view>
+      <view class="num-ctrl">
+        <view class="ctrl-btn minus" bindtap="minusBuyNum">−</view>
+        <text class="ctrl-num">{{buyNum}}</text>
+        <view class="ctrl-btn plus" bindtap="plusBuyNum">+</view>
+      </view>
+    </view>
+    <view class="buy-footer">
+      <view class="buy-total">
+        <text class="total-label">合计：</text>
+        <text class="total-price">¥{{buyTotal}}</text>
+      </view>
+      <button class="confirm-buy-btn" bindtap="confirmBuy">立即购买</button>
+    </view>
+  </view>
+</view>

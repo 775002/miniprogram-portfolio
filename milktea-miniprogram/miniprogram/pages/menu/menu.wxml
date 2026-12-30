@@ -1,0 +1,171 @@
+<!--pages/menu/menu.wxml-->
+<view class="menu-page">
+  <!-- 顶部门店和搜索 -->
+  <view class="top-bar">
+    <view class="store-info" bindtap="selectStore">
+      <view class="store-name">{{storeInfo.name}}</view>
+      <view class="store-addr">{{storeInfo.distance}} · 到店取</view>
+    </view>
+    <view class="search-box" bindtap="showSearch">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索奶茶、鲜果茶...</text>
+    </view>
+  </view>
+
+  <!-- 主内容区 -->
+  <view class="main-content">
+    <!-- 左侧分类 -->
+    <scroll-view class="left-cate" scroll-y>
+      <view class="cate-item {{activeIndex === index ? 'active' : ''}}"
+            wx:for="{{categoryList}}" wx:key="_id"
+            bindtap="switchCategory" data-index="{{index}}">
+        <view class="cate-bar" wx:if="{{activeIndex === index}}"></view>
+        <text>{{item.name}}</text>
+      </view>
+    </scroll-view>
+
+    <!-- 右侧商品 -->
+    <scroll-view class="right-goods" scroll-y scroll-into-view="{{scrollIntoView}}">
+      <view class="cate-title">{{currentCateName}}</view>
+      <view class="goods-item" wx:for="{{currentGoodsList}}" wx:key="_id" id="goods-{{item._id}}">
+        <image class="goods-img" src="{{item.img}}" mode="aspectFill"></image>
+        <view class="goods-info">
+          <view class="goods-name">{{item.name}}</view>
+          <view class="goods-desc">{{item.desc}}</view>
+          <view class="goods-sales">月售 {{item.sales}}</view>
+          <view class="goods-bottom">
+            <text class="goods-price">¥<text class="price-num">{{item.price}}</text></text>
+            <view class="add-btn" bindtap="openSpec" data-goods="{{item}}">
+              <text class="add-icon">+</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="list-bottom">— 已经到底啦 —</view>
+    </scroll-view>
+  </view>
+
+  <!-- 底部购物车栏 -->
+  <view class="cart-bar">
+    <view class="cart-left" bindtap="toggleCartList">
+      <view class="cart-icon-wrap">
+        <text class="cart-icon">🛒</text>
+        <view class="cart-badge" wx:if="{{cartTotal > 0}}">{{cartTotal}}</view>
+      </view>
+      <view class="cart-info" wx:if="{{cartTotal > 0}}">
+        <view class="cart-amount">¥<text class="amount-num">{{cartAmount}}</text></view>
+        <view class="cart-tip">另需配送费 ¥0</view>
+      </view>
+      <view class="cart-info empty-cart" wx:else>
+        <view class="cart-empty-text">购物车是空的</view>
+        <view class="cart-tip">快去选购吧~</view>
+      </view>
+    </view>
+    <view class="cart-right">
+      <button class="checkout-btn {{cartTotal > 0 ? 'active' : ''}}" bindtap="goCheckout">
+        {{cartTotal > 0 ? '去结算' : '去选购'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 购物车展开遮罩 -->
+  <view class="cart-mask" wx:if="{{showCartList}}" bindtap="toggleCartList"></view>
+  
+  <!-- 购物车展开列表 -->
+  <view class="cart-popup" wx:if="{{showCartList}}">
+    <view class="cart-popup-header">
+      <text class="cart-popup-title">购物车</text>
+      <text class="clear-cart" bindtap="clearCart">清空</text>
+    </view>
+    <scroll-view class="cart-list" scroll-y>
+      <view class="cart-item" wx:for="{{cart}}" wx:key="specId">
+        <view class="cart-item-info">
+          <view class="cart-item-name">{{item.name}}</view>
+          <view class="cart-item-spec">{{item.spec}}</view>
+          <view class="cart-item-price">¥{{item.price}}</view>
+        </view>
+        <view class="cart-item-ctrl">
+          <view class="ctrl-btn minus" bindtap="minusCartItem" data-index="{{index}}">−</view>
+          <text class="ctrl-num">{{item.num}}</text>
+          <view class="ctrl-btn plus" bindtap="plusCartItem" data-index="{{index}}">+</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 规格选择弹窗 -->
+  <view class="spec-mask" wx:if="{{showSpecPopup}}" bindtap="closeSpec"></view>
+  <view class="spec-popup" wx:if="{{showSpecPopup}}">
+    <view class="spec-close" bindtap="closeSpec">✕</view>
+    <view class="spec-goods-info">
+      <image class="spec-goods-img" src="{{currentGoods.img}}" mode="aspectFill"></image>
+      <view class="spec-goods-detail">
+        <view class="spec-goods-name">{{currentGoods.name}}</view>
+        <view class="spec-goods-desc">{{currentGoods.desc}}</view>
+        <view class="spec-goods-price">¥<text class="price-num">{{currentPrice}}</text></view>
+      </view>
+    </view>
+    
+    <scroll-view class="spec-content" scroll-y>
+      <!-- 杯型 -->
+      <view class="spec-group">
+        <view class="spec-group-title">杯型</view>
+        <view class="spec-options">
+          <view class="spec-option {{selectedCup === index ? 'active' : ''}}" 
+                wx:for="{{cupList}}" wx:key="name"
+                bindtap="selectCup" data-index="{{index}}">
+            {{item.name}}
+            <text wx:if="{{item.price > 0}}">+¥{{item.price}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 冰度 -->
+      <view class="spec-group">
+        <view class="spec-group-title">冰度</view>
+        <view class="spec-options">
+          <view class="spec-option {{selectedIce === index ? 'active' : ''}}" 
+                wx:for="{{iceList}}" wx:key="*this"
+                bindtap="selectIce" data-index="{{index}}">
+            {{item}}
+          </view>
+        </view>
+      </view>
+      
+      <!-- 甜度 -->
+      <view class="spec-group">
+        <view class="spec-group-title">甜度</view>
+        <view class="spec-options">
+          <view class="spec-option {{selectedSugar === index ? 'active' : ''}}" 
+                wx:for="{{sugarList}}" wx:key="*this"
+                bindtap="selectSugar" data-index="{{index}}">
+            {{item}}
+          </view>
+        </view>
+      </view>
+      
+      <!-- 小料 -->
+      <view class="spec-group">
+        <view class="spec-group-title">小料 <text class="spec-tip">（可多选）</text></view>
+        <view class="spec-options">
+          <view class="spec-option {{selectedToppings.indexOf(item.name) > -1 ? 'active' : ''}}" 
+                wx:for="{{toppingList}}" wx:key="name"
+                bindtap="toggleTopping" data-name="{{item.name}}" data-price="{{item.price}}">
+            {{item.name}}
+            <text>+¥{{item.price}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+    
+    <!-- 底部数量和加购 -->
+    <view class="spec-footer">
+      <view class="spec-num-ctrl">
+        <view class="ctrl-btn minus" bindtap="minusNum">−</view>
+        <text class="ctrl-num">{{buyNum}}</text>
+        <view class="ctrl-btn plus" bindtap="plusNum">+</view>
+      </view>
+      <button class="add-cart-btn" bindtap="confirmAddCart">加入购物车</button>
+    </view>
+  </view>
+</view>

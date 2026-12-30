@@ -1,0 +1,299 @@
+/* pages/orderDetail/orderDetail.wxss */
+page {
+  background: #f5f5f5;
+  padding-bottom: 140rpx;
+}
+
+.detail-page {
+  padding: 20rpx;
+}
+
+/* 状态卡片 */
+.status-card {
+  background: linear-gradient(135deg, #00A862 0%, #00C070 100%);
+  border-radius: 16rpx;
+  padding: 40rpx 30rpx;
+  display: flex;
+  align-items: center;
+  color: #fff;
+}
+
+.status-icon {
+  font-size: 64rpx;
+  margin-right: 24rpx;
+}
+
+.status-text {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.status-desc {
+  font-size: 24rpx;
+  opacity: 0.9;
+  margin-top: 8rpx;
+}
+
+/* 取餐码卡片 */
+.pickup-code-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 40rpx 30rpx;
+  text-align: center;
+  margin-top: 20rpx;
+}
+
+.code-label {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 16rpx;
+}
+
+.code-number {
+  font-size: 72rpx;
+  font-weight: 700;
+  color: #00A862;
+  letter-spacing: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.code-tip {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 门店卡片 */
+.store-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-top: 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.store-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.store-info {
+  flex: 1;
+}
+
+.store-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.store-addr {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 6rpx;
+}
+
+.store-arrow {
+  font-size: 32rpx;
+  color: #ccc;
+}
+
+/* 通用卡片 */
+.goods-card,
+.money-card,
+.info-card {
+  background: #fff;
+  border-radius: 16rpx;
+  margin-top: 20rpx;
+  overflow: hidden;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  padding: 24rpx;
+  padding-bottom: 16rpx;
+}
+
+/* 商品列表 */
+.goods-item {
+  display: flex;
+  padding: 16rpx 24rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.goods-item:last-child {
+  border-bottom: none;
+  padding-bottom: 24rpx;
+}
+
+.goods-img {
+  width: 90rpx;
+  height: 90rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+  background: #f5f5f5;
+}
+
+.goods-info {
+  flex: 1;
+  margin-left: 16rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.goods-name {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.goods-spec {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+  line-height: 1.4;
+}
+
+.goods-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.goods-price {
+  font-size: 26rpx;
+  color: #FF6B35;
+  font-weight: 600;
+}
+
+.goods-num {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 金额明细 */
+.money-card {
+  padding: 24rpx;
+}
+
+.money-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.money-row:last-child {
+  margin-bottom: 0;
+}
+
+.money-row.total {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f0f0;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.discount {
+  color: #FF6B35;
+}
+
+.pay-money {
+  color: #FF6B35;
+  font-size: 36rpx;
+}
+
+/* 订单信息 */
+.info-card {
+  padding: 0 24rpx;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.info-value {
+  display: flex;
+  align-items: center;
+}
+
+.order-no {
+  font-size: 26rpx;
+  color: #333;
+  margin-right: 16rpx;
+}
+
+.copy-btn {
+  font-size: 24rpx;
+  color: #00A862;
+  padding: 4rpx 16rpx;
+  border: 1rpx solid #00A862;
+  border-radius: 20rpx;
+}
+
+.info-text {
+  font-size: 26rpx;
+  color: #333;
+  max-width: 400rpx;
+  text-align: right;
+}
+
+/* 底部按钮 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  box-sizing: border-box;
+  border-top: 1rpx solid #eee;
+  z-index: 100;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}
+
+.secondary-btn {
+  flex: 1;
+  height: 72rpx;
+  line-height: 72rpx;
+  background: #f5f5f5;
+  color: #666;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+  padding: 0;
+  border: none;
+  margin-right: 20rpx;
+}
+
+.primary-btn {
+  flex: 1;
+  height: 72rpx;
+  line-height: 72rpx;
+  background: #00A862;
+  color: #fff;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+  padding: 0;
+  border: none;
+}

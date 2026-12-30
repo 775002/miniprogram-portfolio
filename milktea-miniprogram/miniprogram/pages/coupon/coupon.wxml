@@ -1,0 +1,84 @@
+<!--pages/coupon/coupon.wxml-->
+<view class="coupon-page">
+  <!-- 顶部Banner -->
+  <view class="top-banner">
+    <view class="banner-title">优惠购</view>
+    <view class="banner-desc">超多优惠，省不停</view>
+  </view>
+
+  <!-- Tab切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0">
+      可使用 <text class="tab-count">({{availableCount}})</text>
+    </view>
+    <view class="tab-item {{activeTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-index="1">
+      已使用
+    </view>
+    <view class="tab-item {{activeTab === 2 ? 'active' : ''}}" bindtap="switchTab" data-index="2">
+      已过期
+    </view>
+  </view>
+
+  <!-- 优惠券列表 -->
+  <scroll-view class="coupon-list" scroll-y>
+    <view wx:if="{{currentList.length > 0}}">
+      <view class="coupon-item {{item.status !== 'available' ? 'disabled' : ''}}" 
+            wx:for="{{currentList}}" wx:key="_id"
+            bindtap="useCoupon" data-item="{{item}}">
+        <view class="coupon-left">
+          <view class="coupon-amount" wx:if="{{item.discount > 0}}">
+            <text class="symbol">¥</text>
+            <text class="num">{{item.discount}}</text>
+          </view>
+          <view class="coupon-amount special" wx:else>
+            <text class="num">第二杯</text>
+            <text class="desc">半价</text>
+          </view>
+          <view class="coupon-condition">满{{item.minAmount}}元可用</view>
+        </view>
+        <view class="coupon-right">
+          <view class="coupon-name">{{item.name}}</view>
+          <view class="coupon-type">{{item.type}}专享</view>
+          <view class="coupon-expire">有效期至 {{item.expireDate}}</view>
+          <view class="use-btn" wx:if="{{item.status === 'available'}}">立即使用</view>
+          <view class="used-tag" wx:elif="{{item.status === 'used'}}">已使用</view>
+          <view class="expired-tag" wx:else>已过期</view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">🎫</text>
+      <text class="empty-text">暂无优惠券</text>
+      <button class="get-coupon-btn" bindtap="getMoreCoupon">去领券中心</button>
+    </view>
+  </scroll-view>
+
+  <!-- 领券中心弹窗 -->
+  <view class="get-mask" wx:if="{{showGetPopup}}" bindtap="closeGetPopup"></view>
+  <view class="get-popup" wx:if="{{showGetPopup}}">
+    <view class="popup-header">
+      <text class="popup-title">领券中心</text>
+      <text class="popup-close" bindtap="closeGetPopup">✕</text>
+    </view>
+    <scroll-view class="get-list" scroll-y>
+      <view class="get-item" wx:for="{{canGetList}}" wx:key="_id">
+        <view class="get-left">
+          <view class="get-amount">
+            <text class="symbol">¥</text>
+            <text class="num">{{item.discount}}</text>
+          </view>
+          <view class="get-condition">满{{item.minAmount}}可用</view>
+        </view>
+        <view class="get-right">
+          <view class="get-name">{{item.name}}</view>
+          <view class="get-expire">有效期至 {{item.expireDate}}</view>
+          <button class="get-btn {{item.got ? 'got' : ''}}" 
+                  catchtap="getCoupon" data-id="{{item._id}}">
+            {{item.got ? '已领取' : '立即领取'}}
+          </button>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

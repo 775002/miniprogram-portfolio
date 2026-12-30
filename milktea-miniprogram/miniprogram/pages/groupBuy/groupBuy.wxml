@@ -1,0 +1,116 @@
+<!--pages/groupBuy/groupBuy.wxml-->
+<view class="group-page">
+  <!-- 顶部Banner -->
+  <view class="top-banner">
+    <view class="banner-text">
+      <view class="banner-title">多人拼单</view>
+      <view class="banner-sub">拼单更划算，一起省更多</view>
+    </view>
+    <view class="banner-badge">省5元</view>
+  </view>
+
+  <!-- 发起拼单按钮 -->
+  <view class="create-section">
+    <view class="create-card" bindtap="createGroup">
+      <view class="create-left">
+        <view class="create-title">发起拼单</view>
+        <view class="create-desc">邀请好友一起拼，享更多优惠</view>
+      </view>
+      <view class="create-btn">去发起</view>
+    </view>
+  </view>
+
+  <!-- 拼单列表 -->
+  <view class="list-section">
+    <view class="section-header">
+      <text class="section-title">🔥 进行中的拼单</text>
+      <text class="section-count">共{{groupList.length}}个</text>
+    </view>
+    
+    <view class="group-list">
+      <view class="group-item" wx:for="{{groupList}}" wx:key="_id" bindtap="joinGroup" data-item="{{item}}">
+        <view class="group-header">
+          <view class="sponsor-info">
+            <view class="sponsor-avatar">{{item.sponsor[0]}}</view>
+            <view class="sponsor-name">{{item.sponsor}}的拼单</view>
+          </view>
+          <view class="remain-time">
+            <text class="time-icon">⏰</text>
+            <text>{{item.remainTime}}</text>
+          </view>
+        </view>
+        
+        <view class="group-goods">
+          <text class="goods-label">拼单商品：</text>
+          <text class="goods-text">{{item.goods}}</text>
+        </view>
+        
+        <view class="group-footer">
+          <view class="people-info">
+            <view class="avatars">
+              <view class="mini-avatar" wx:for="{{item.peopleNum}}" wx:key="*this" wx:for-item="i">👤</view>
+            </view>
+            <text class="people-text">{{item.peopleNum}}/{{item.totalPeople}}人拼单</text>
+          </view>
+          <view class="amount-info">
+            <text class="amount-label">人均</text>
+            <text class="amount-price">¥{{item.amount}}</text>
+          </view>
+        </view>
+        
+        <view class="join-btn">
+          <text>去拼单</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 拼单规则 -->
+  <view class="rules-section">
+    <view class="rules-title">拼单规则</view>
+    <view class="rule-item">
+      <text class="rule-num">1</text>
+      <text class="rule-text">发起拼单后，邀请好友加入，达到人数即拼单成功</text>
+    </view>
+    <view class="rule-item">
+      <text class="rule-num">2</text>
+      <text class="rule-text">拼单成功可享满减优惠，最高立减15元</text>
+    </view>
+    <view class="rule-item">
+      <text class="rule-num">3</text>
+      <text class="rule-text">拼单失败将自动退款，请放心参与</text>
+    </view>
+  </view>
+
+  <!-- 参与拼单弹窗 -->
+  <view class="join-mask" wx:if="{{showJoinPopup}}" bindtap="closeJoinPopup"></view>
+  <view class="join-popup" wx:if="{{showJoinPopup}}">
+    <view class="join-close" bindtap="closeJoinPopup">✕</view>
+    <view class="join-header">
+      <text class="join-title">参与拼单</text>
+    </view>
+    <view class="join-info">
+      <view class="info-row">
+        <text class="info-label">发起人</text>
+        <text class="info-value">{{currentGroup.sponsor}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">拼单商品</text>
+        <text class="info-value">{{currentGroup.goods}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">拼单人数</text>
+        <text class="info-value">{{currentGroup.peopleNum}}/{{currentGroup.totalPeople}}人</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">剩余时间</text>
+        <text class="info-value highlight">{{currentGroup.remainTime}}</text>
+      </view>
+      <view class="info-row total-row">
+        <text class="info-label">人均支付</text>
+        <text class="info-value price">¥{{currentGroup.amount}}</text>
+      </view>
+    </view>
+    <button class="confirm-join-btn" bindtap="confirmJoin">立即参与拼单</button>
+  </view>
+</view>

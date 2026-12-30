@@ -1,0 +1,162 @@
+<!--pages/index/index.wxml-->
+<view class="index-page">
+  <!-- 顶部绿色区域 -->
+  <view class="top-area">
+    <!-- 门店信息 -->
+    <view class="store-bar" bindtap="selectStore">
+      <view class="store-left">
+        <text class="store-name">{{storeInfo.name}}</text>
+        <text class="store-arrow">▼</text>
+      </view>
+      <view class="store-right">
+        <text class="distance">{{storeInfo.distance}}</text>
+      </view>
+    </view>
+    
+    <!-- 搜索框 -->
+    <view class="search-box" bindtap="goSearch">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索奶茶、鲜果茶...</text>
+    </view>
+  </view>
+
+  <!-- 主内容区 -->
+  <scroll-view class="main-content" scroll-y>
+    <!-- Banner轮播 -->
+<view class="banner-section">
+  <swiper class="banner-swiper" autoplay indicator-dots circular 
+    indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#fff">
+    <swiper-item>
+      <view class="banner-item">
+        <!-- 本地背景图片 -->
+        <image class="banner-bg-img" src="/images/轮播图1.png" mode="aspectFill"></image>
+        <view class="banner-text">
+          <view class="banner-title">秋日限定</view>
+          <view class="banner-sub">桂花系列上新</view>
+          <view class="banner-btn" bindtap="goMenu">立即点单</view>
+        </view>
+      </view>
+    </swiper-item>
+    <swiper-item>
+      <view class="banner-item">
+        <image class="banner-bg-img" src="/images/轮播图2.png" mode="aspectFill"></image>
+        <view class="banner-text">
+          <view class="banner-title">会员专享</view>
+          <view class="banner-sub">首单立减5元</view>
+          <view class="banner-btn" bindtap="goMenu">去领取</view>
+        </view>
+      </view>
+    </swiper-item>
+    <swiper-item>
+      <view class="banner-item">
+        <image class="banner-bg-img" src="/images/轮播图3.png" mode="aspectFill"></image>
+        <view class="banner-text">
+          <view class="banner-title">买一送一</view>
+          <view class="banner-sub">指定饮品限时特惠</view>
+          <view class="banner-btn" bindtap="goMenu">去抢购</view>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+</view>
+
+
+
+    <!-- 功能入口 -->
+    <view class="func-section">
+      <view class="func-item" bindtap="goStorePickup">
+        <view class="func-icon">🏪</view>
+        <view class="func-name">到店取</view>
+        <view class="func-desc">不用等，到店取</view>
+      </view>
+      <view class="func-item" bindtap="goDelivery">
+        <view class="func-icon">🛵</view>
+        <view class="func-name">外卖送</view>
+        <view class="func-desc">30分钟送达</view>
+      </view>
+      <view class="func-item" bindtap="goPeripheral">
+        <view class="func-icon">🎁</view>
+        <view class="func-name">周边好物</view>
+        <view class="func-desc">精选周边</view>
+      </view>
+      <view class="func-item" bindtap="goCoupon">
+        <view class="func-icon">🎫</view>
+        <view class="func-name">优惠购</view>
+        <view class="func-desc">领券省钱</view>
+      </view>
+    </view>
+
+    <!-- 拼单入口 -->
+    <view class="group-entry" bindtap="goGroupBuy">
+      <view class="group-left">
+        <text class="group-icon">👥</text>
+        <view class="group-info">
+          <view class="group-title">多人拼单</view>
+          <view class="group-desc">一起拼，省更多，最高立减15元</view>
+        </view>
+      </view>
+      <view class="group-right">
+        <text class="group-btn">去拼单</text>
+        <text class="group-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 会员卡片 -->
+    <view class="member-card" bindtap="goMember">
+      <view class="member-left">
+        <view class="member-title">茗茗会员</view>
+        <view class="member-desc">积分当钱花，专属好礼等你来</view>
+      </view>
+      <view class="member-right">
+        <text class="member-points">1280积分</text>
+        <text class="member-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 爆款推荐 -->
+    <view class="goods-section">
+      <view class="section-header">
+        <text class="section-title">🔥 爆款推荐</text>
+        <view class="section-more" bindtap="goMenu">
+          <text>更多</text>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+      <scroll-view class="goods-scroll" scroll-x>
+        <view class="goods-card" wx:for="{{hotGoods}}" wx:key="_id" bindtap="goGoodsDetail" data-goods="{{item}}">
+          <image class="goods-img" src="{{item.img}}" mode="aspectFill"></image>
+          <view class="goods-name">{{item.name}}</view>
+          <view class="goods-desc">{{item.desc}}</view>
+          <view class="goods-bottom">
+            <text class="goods-price">¥{{item.price}}</text>
+            <view class="add-btn" catchtap="quickAdd" data-goods="{{item}}">+</view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 新品上市 -->
+    <view class="goods-section">
+      <view class="section-header">
+        <text class="section-title">✨ 新品上市</text>
+        <view class="section-more" bindtap="goMenu">
+          <text>更多</text>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+      <view class="new-goods-grid">
+        <view class="new-goods-item" wx:for="{{newGoods}}" wx:key="_id" bindtap="goGoodsDetail" data-goods="{{item}}">
+          <image class="new-goods-img" src="{{item.img}}" mode="aspectFill"></image>
+          <view class="new-goods-info">
+            <view class="new-goods-name">{{item.name}}</view>
+            <view class="new-goods-desc">{{item.desc}}</view>
+            <view class="new-goods-price">¥{{item.price}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部提示 -->
+    <view class="bottom-tip">— 古茗，每天一杯喝不腻 —</view>
+  </scroll-view>
+</view>

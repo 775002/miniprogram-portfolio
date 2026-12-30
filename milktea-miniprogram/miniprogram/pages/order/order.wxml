@@ -1,0 +1,122 @@
+<!--pages/order/order.wxml-->
+<view class="order-page">
+  <!-- 取餐方式 -->
+  <view class="pickup-card">
+    <view class="pickup-header">
+      <text class="pickup-title">取餐方式</text>
+    </view>
+    <view class="pickup-options">
+      <view class="pickup-option active">
+        <view class="option-icon">🏪</view>
+        <view class="option-info">
+          <view class="option-name">到店取餐</view>
+          <view class="option-desc">{{storeInfo.name}}</view>
+        </view>
+        <view class="option-check">✓</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 取餐时间 -->
+  <view class="time-card">
+    <view class="card-row" bindtap="selectTime">
+      <text class="row-label">取餐时间</text>
+      <view class="row-value">
+        <text class="time-text">{{pickupTime}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品清单 -->
+  <view class="goods-card">
+    <view class="card-header">
+      <text class="card-title">商品清单</text>
+    </view>
+    <view class="goods-item" wx:for="{{cartList}}" wx:key="specId">
+      <image class="goods-img" src="{{item.img}}" mode="aspectFill"></image>
+      <view class="goods-info">
+        <view class="goods-name">{{item.name}}</view>
+        <view class="goods-spec" wx:if="{{item.spec}}">{{item.spec}}</view>
+        <view class="goods-bottom">
+          <text class="goods-price">¥{{item.price}}</text>
+          <text class="goods-num">×{{item.num}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 优惠券 -->
+  <view class="coupon-card" bindtap="selectCoupon">
+    <text class="row-label">优惠券</text>
+    <view class="row-value">
+      <text class="coupon-text">{{selectedCoupon ? '已选1张，减¥5' : '5张可用'}}</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 金额明细 -->
+  <view class="money-card">
+    <view class="money-row">
+      <text>商品合计</text>
+      <text>¥{{totalMoney}}</text>
+    </view>
+    <view class="money-row">
+      <text>打包费</text>
+      <text>¥{{packFee}}</text>
+    </view>
+    <view class="money-row" wx:if="{{discount > 0}}">
+      <text>优惠券</text>
+      <text class="discount">-¥{{discount}}</text>
+    </view>
+    <view class="money-row total">
+      <text>实付</text>
+      <text class="pay-money">¥{{payMoney}}</text>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="remark-card">
+    <view class="card-header">
+      <text class="card-title">备注</text>
+    </view>
+    <textarea class="remark-input" placeholder="口味、打包等需求（选填）" 
+              bindinput="inputRemark" value="{{remark}}" maxlength="200"></textarea>
+  </view>
+
+  <!-- 底部结算栏 -->
+  <view class="bottom-bar">
+    <view class="total-info">
+      <text class="total-label">合计：</text>
+      <text class="total-price">¥{{payMoney}}</text>
+    </view>
+    <button class="pay-btn" bindtap="submitOrder">提交订单</button>
+  </view>
+
+  <!-- 支付弹窗 -->
+  <view class="pay-mask" wx:if="{{showPayPopup}}" bindtap="closePayPopup"></view>
+  <view class="pay-popup" wx:if="{{showPayPopup}}">
+    <view class="pay-header">
+      <text class="pay-title">选择支付方式</text>
+      <text class="pay-close" bindtap="closePayPopup">✕</text>
+    </view>
+    <view class="pay-amount">
+      <text class="amount-label">支付金额</text>
+      <text class="amount-value">¥{{payMoney}}</text>
+    </view>
+    <view class="pay-methods">
+      <view class="pay-method" bindtap="selectPayMethod" data-method="wechat">
+        <text class="method-icon">💚</text>
+        <text class="method-name">微信支付</text>
+        <view class="method-check {{payMethod === 'wechat' ? 'active' : ''}}"></view>
+      </view>
+      <view class="pay-method" bindtap="selectPayMethod" data-method="balance">
+        <text class="method-icon">💰</text>
+        <text class="method-name">余额支付</text>
+        <text class="method-balance">(余额¥100.00)</text>
+        <view class="method-check {{payMethod === 'balance' ? 'active' : ''}}"></view>
+      </view>
+    </view>
+    <button class="confirm-pay-btn" bindtap="confirmPay">确认支付</button>
+  </view>
+</view>

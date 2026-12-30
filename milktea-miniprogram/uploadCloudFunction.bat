@@ -1,0 +1,1 @@
+"D:\LZL\微信web开发者工具\cli.bat" cloud functions deploy --e cloud1-d3gcbi7q86604b5ea --n quickstartFunctions --r --project "D:\LZL\奶茶" --report_first --report

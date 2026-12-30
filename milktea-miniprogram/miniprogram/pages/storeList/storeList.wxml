@@ -1,0 +1,50 @@
+<!--pages/storeList/storeList.wxml-->
+<view class="store-page">
+  <!-- 顶部搜索 -->
+  <view class="search-bar">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索门店名称/地址" bindinput="onSearchInput" value="{{searchKey}}"/>
+    </view>
+  </view>
+
+  <!-- 定位信息 -->
+  <view class="location-bar">
+    <view class="location-left">
+      <text class="loc-icon">📍</text>
+      <text class="loc-text">当前位置：上海环球金融中心</text>
+    </view>
+    <view class="refresh-btn" bindtap="refreshLocation">
+      <text>重新定位</text>
+    </view>
+  </view>
+
+  <!-- 门店列表 -->
+  <scroll-view class="store-list" scroll-y>
+    <view class="store-item" wx:for="{{filteredStores}}" wx:key="_id" bindtap="selectStore" data-store="{{item}}">
+      <view class="store-main">
+        <view class="store-name-row">
+          <text class="store-name">{{item.name}}</text>
+          <view class="store-status {{item.status === '营业中' ? 'open' : 'close'}}">{{item.status}}</view>
+        </view>
+        <view class="store-address">{{item.address}}</view>
+        <view class="store-info-row">
+          <text class="store-distance">{{item.distance}}</text>
+          <text class="store-time">营业时间：{{item.openTime}}</text>
+        </view>
+      </view>
+      <view class="store-right">
+        <view class="nav-btn" catchtap="navigateTo" data-store="{{item}}">
+          <text>导航</text>
+        </view>
+        <view class="select-btn {{item._id === currentStoreId ? 'selected' : ''}}" catchtap="selectStore" data-store="{{item}}">
+          {{item._id === currentStoreId ? '已选' : '选择'}}
+        </view>
+      </view>
+    </view>
+    
+    <view class="no-more" wx:if="{{filteredStores.length === 0}}">
+      <text>暂无符合条件的门店</text>
+    </view>
+  </scroll-view>
+</view>
