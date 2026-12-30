@@ -1,0 +1,78 @@
+<nav-bar title="我的" />
+
+<view class="me">
+
+  <view class="head">
+    <view class="ava serif">{{letter}}</view>
+    <view class="info">
+      <view class="nick serif">{{profile.nickname}}</view>
+      <view class="bio">{{profile.bio}}</view>
+      <view class="since num">在佳事百科的第 {{days}} 天 · 全站 {{total}} 条</view>
+    </view>
+  </view>
+
+  <view class="stats">
+    <view class="st">
+      <view class="st-n num">{{stats.collect}}</view>
+      <view class="st-l">收集的光</view>
+    </view>
+    <view class="st-line"></view>
+    <view class="st">
+      <view class="st-n num">{{stats.written}}</view>
+      <view class="st-l">写下的</view>
+    </view>
+    <view class="st-line"></view>
+    <view class="st">
+      <view class="st-n num">{{stats.warm}}</view>
+      <view class="st-l">给出的暖</view>
+    </view>
+  </view>
+
+  <view class="sec">
+    <view class="sec-dot"></view>
+    <text class="sec-title serif">我的投稿</text>
+    <text class="sec-more" bindtap="goWrite">再写一条 +</text>
+  </view>
+
+  <view wx:if="{{mine.length}}" class="mine-list">
+    <view class="m-it" wx:for="{{mine}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="m-top">
+        <text class="m-no num">№ {{item.no}}</text>
+        <text class="m-cat">{{item.catName}}</text>
+      </view>
+      <view class="m-t serif">{{item.title}}</view>
+      <view class="m-m">
+        <text>{{item.dateText}} · 暖 {{item.warmthText}}</text>
+        <text wx:if="{{item.hasMedia}}" class="m-tag">影像</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="m-empty" bindtap="goWrite">
+    还没有写过。第一条总是最难的。
+  </view>
+
+  <view class="menu">
+    <view class="mi" bindtap="goJar">
+      <text class="mi-t">拾光罐</text>
+      <text class="mi-x num">{{stats.collect}}</text>
+      <view class="chev"></view>
+    </view>
+    <view class="mi" bindtap="goExplore">
+      <text class="mi-t">去逛六个抽屉</text>
+      <view class="chev"></view>
+    </view>
+    <view class="mi" bindtap="about">
+      <text class="mi-t">关于佳事百科</text>
+      <view class="chev"></view>
+    </view>
+    <view class="mi" bindtap="clearAll">
+      <text class="mi-t">清除本机数据</text>
+      <view class="chev"></view>
+    </view>
+  </view>
+
+  <view class="ver serif">佳事百科 v1.0</view>
+  <view class="ver-sub">本地版 · 所有内容存在你自己的手机上</view>
+
+</view>

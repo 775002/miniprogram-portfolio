@@ -1,0 +1,96 @@
+<view class="page bks">
+  <view class="stage">
+
+    <view class="bks-hd pad">
+      <view class="col">
+        <text class="bks-k">BOOKS &amp; RECURRING</text>
+        <text class="bks-t">账本与周期账</text>
+      </view>
+      <text class="bks-sub">临时账本用完可归档</text>
+    </view>
+
+    <view class="pad">
+      <view class="bk2 {{item.archived ? 'arch' : ''}}" wx:for="{{books}}" wx:key="id">
+        <view class="bk2-top" style="background: linear-gradient(140deg, {{item.c1}} 0%, {{item.c2}} 100%)">
+          <view class="bk2-en">{{item.en}}</view>
+          <view class="row between">
+            <text class="bk2-name">{{item.name}}</text>
+            <text class="bk2-tag">{{item.archived ? '已归档' : '进行中'}}</text>
+          </view>
+          <text class="bk2-desc">{{item.desc}}</text>
+          <view class="bk2-nums">
+            <text class="bk2-spent num">¥{{item.spentText}}</text>
+            <text class="bk2-budget">/ 预算 ¥{{item.budgetText}}</text>
+          </view>
+          <view class="bk2-bar"><view class="bk2-fill" style="width: {{item.pct}}%"></view></view>
+        </view>
+        <view class="bk2-foot">
+          <text class="bk2-meta">{{item.count}} 笔 · {{item.members}} 人可见 · 已用 {{item.pct}}%</text>
+          <text class="bk2-act tap" data-id="{{item.id}}" data-arch="{{item.archived}}" bindtap="archive">{{item.archived ? '恢复' : '归档'}}</text>
+        </view>
+      </view>
+
+      <view class="bks-new tap" bindtap="openNew">
+        <view class="bks-new-plus"></view>
+        <view class="col">
+          <text class="bks-new-t">新建一个临时账本</text>
+          <text class="bks-new-s">装修、旅行、孩子学费……各记各的</text>
+        </view>
+      </view>
+
+      <!-- 周期账 -->
+      <view class="sec">
+        <view class="col">
+          <text class="sec-k">RECURRING</text>
+          <text class="sec-t">周期账</text>
+        </view>
+        <text class="sec-more">{{monthTitle}}</text>
+      </view>
+
+      <view class="rc2-card">
+        <view class="rc2 {{item.on ? '' : 'off'}}" wx:for="{{rules}}" wx:key="id">
+          <image class="rc2-ico" src="{{item.icon}}" mode="aspectFit"></image>
+          <view class="rc2-mid">
+            <view class="row">
+              <text class="rc2-n">{{item.name}}</text>
+              <text class="rc2-tag" wx:if="{{item.made}}">本月已生成</text>
+            </view>
+            <text class="rc2-s">每月 {{item.day}} 日 · {{item.catName}} · {{item.kind === 'in' ? '收入' : '支出'}}</text>
+          </view>
+          <text class="rc2-amt num {{item.kind}}">{{item.kind === 'in' ? '+' : '-'}}{{item.amountText}}</text>
+          <switch class="rc2-sw" checked="{{item.on}}" color="#6F9C8E" data-id="{{item.id}}" bindchange="toggleRule"></switch>
+        </view>
+      </view>
+
+      <view class="rc2-tip">
+        <text>打开开关后点下面按钮，就能补记本月还没生成的周期账——相当于把服务端每天 1 点的定时任务手动跑一次。</text>
+      </view>
+      <view class="btn btn-main bks-run tap" bindtap="runRecurring">补记本月周期账</view>
+
+      <view class="bks-foot">
+        <text class="bks-foot-t">归档的账本不计入总览与预算，但每一笔都留着</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 新建账本 -->
+  <view class="sheet-mask" wx:if="{{creating}}" bindtap="closeNew">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-bar"></view>
+      <text class="sheet-t">新建账本</text>
+      <text class="sheet-s">临时账本有自己的预算与进度，不影响家庭日常</text>
+      <view class="sheet-field">
+        <text class="sheet-k">账本名称</text>
+        <input class="sheet-in" value="{{newName}}" placeholder="比如：春季装修" placeholder-class="sheet-ph" bindinput="onName" maxlength="10"></input>
+      </view>
+      <view class="sheet-field">
+        <text class="sheet-k">预算（元）</text>
+        <input class="sheet-in" value="{{newBudget}}" type="digit" placeholder="不填按 3000 算" placeholder-class="sheet-ph" bindinput="onBudget"></input>
+      </view>
+      <view class="sheet-acts">
+        <view class="btn btn-ghost sheet-btn tap" bindtap="closeNew">取消</view>
+        <view class="btn btn-main sheet-btn tap" bindtap="create">建好了</view>
+      </view>
+    </view>
+  </view>
+</view>

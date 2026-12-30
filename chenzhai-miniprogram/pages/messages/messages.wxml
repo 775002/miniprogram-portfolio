@@ -1,0 +1,65 @@
+<view class="page ms">
+  <view class="stage">
+    <view class="ms-hd pad">
+      <view class="ms-hd-l">
+        <text class="ms-title serif">消息中心</text>
+        <text class="ms-sub">{{unread ? unread + ' 条未读 · 共 ' + total + ' 条通知' : '全部看过了 · 共 ' + total + ' 条通知'}}</text>
+      </view>
+      <view class="ms-readall {{unread ? '' : 'off'}}" bindtap="readAll">
+        <view class="ms-tick"></view>
+        <text>全部已读</text>
+      </view>
+    </view>
+
+    <scroll-view class="ms-kinds" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="ms-kindsw">
+        <view wx:for="{{kinds}}" wx:key="key" class="ms-kind {{kind === item.key ? 'on' : ''}}" data-k="{{item.key}}" bindtap="pickKind">
+          <text>{{item.label}}</text>
+          <text class="ms-kind-n num">{{item.count}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="pad ms-list" wx:if="{{!loading}}">
+      <view wx:for="{{list}}" wx:key="id" class="ms-item paper {{item.unread ? 'unread' : ''}} {{sweepId === item.id ? 'sweep' : ''}}" data-id="{{item.id}}" bindtap="openMsg">
+        <view class="ms-seal ms-seal-{{item.kindCls}}">
+          <text>{{item.seal}}</text>
+        </view>
+        <view class="ms-mid">
+          <view class="ms-top">
+            <text class="ms-t">{{item.title}}</text>
+            <view class="ms-dot" wx:if="{{item.unread}}"></view>
+          </view>
+          <text class="ms-d">{{item.desc}}</text>
+          <view class="ms-ft">
+            <text class="ms-tag ms-tag-{{item.kindCls}}">{{item.kindLabel}}</text>
+            <text class="ms-time">{{item.time}}</text>
+            <view class="ms-go" wx:if="{{item.kind !== 'system'}}">
+              <text>{{item.kind === 'group' ? '去拼团' : item.kind === 'promo' ? '去看看' : '看订单'}}</text>
+              <view class="ms-go-arr"></view>
+            </view>
+            <text class="ms-read" wx:else>知道了</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty" wx:if="{{!list.length}}">
+        <view class="empty-orb"></view>
+        <text class="empty-t">这一栏暂时没有消息</text>
+        <text class="empty-s">新到的货、成团进展、骑手出发，都会第一时间放在这里。</text>
+        <view class="btn btn-line btn-sm" bindtap="pickAll">看全部消息</view>
+      </view>
+
+      <view class="ms-foot" wx:if="{{list.length}}">
+        <text>通知保留 7 天 · 配送进度以订单页为准</text>
+      </view>
+    </view>
+
+    <view class="pad" wx:if="{{loading}}">
+      <view class="sk" style="height:168rpx;border-radius:28rpx;margin-bottom:18rpx;margin-top:20rpx"></view>
+      <view class="sk" style="height:168rpx;border-radius:28rpx;margin-bottom:18rpx"></view>
+      <view class="sk" style="height:168rpx;border-radius:28rpx"></view>
+    </view>
+    <view class="safe-b"></view>
+  </view>
+</view>

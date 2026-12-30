@@ -1,0 +1,160 @@
+<view class="page kt">
+  <view class="stage">
+    <view class="kt-hd pad">
+      <view class="kt-hd-l">
+        <text class="kt-title serif">厨房窍门</text>
+        <text class="kt-sub">菜怎么放、笋怎么煮 · 编辑部和街坊一起试过</text>
+      </view>
+    </view>
+
+    <view class="pad" wx:if="{{loading}}">
+      <view class="sk" style="height:600rpx;border-radius:36rpx;margin-top:24rpx"></view>
+      <view class="sk" style="height:190rpx;border-radius:28rpx;margin-top:22rpx"></view>
+      <view class="sk" style="height:190rpx;border-radius:28rpx;margin-top:18rpx"></view>
+    </view>
+
+    <block wx:if="{{!loading}}">
+      <!-- 主推视频食谱 -->
+      <view class="pad">
+        <view class="kt-feat" bindtap="togglePlay">
+          <image class="kt-feat-img {{playing ? 'run' : ''}}" src="{{featured.cover}}" mode="aspectFill" />
+          <view class="kt-feat-shade"></view>
+
+          <view class="kt-feat-top">
+            <view class="kt-chip glass">
+              <view class="kt-chip-dot"></view>
+              <text>{{featured.tag}} · 本周主推</text>
+            </view>
+            <view class="kt-dur glass">
+              <view class="kt-dur-tri"></view>
+              <text class="num">{{featured.duration}}</text>
+            </view>
+          </view>
+
+          <view class="kt-play" wx:if="{{playing}}">
+            <view class="kt-pause"><view class="kt-pause-bar"></view><view class="kt-pause-bar"></view></view>
+          </view>
+          <view class="kt-play" wx:elif="{{!done}}">
+            <view class="kt-tri"></view>
+          </view>
+
+          <view class="kt-feat-bot">
+            <text class="kt-feat-k">{{featured.video ? '视频食谱' : '图文食谱'}} · {{featured.author}} 试做</text>
+            <text class="kt-feat-t serif">{{featured.title}}</text>
+            <text class="kt-feat-s">{{featured.intro}}</text>
+
+            <view class="kt-stepnow" wx:if="{{playing || done}}">
+              <text class="kt-stepnow-n num">0{{activeStep + 1}}</text>
+              <text class="kt-stepnow-t">{{featured.steps[activeStep]}}</text>
+            </view>
+
+            <view class="kt-prog">
+              <view class="kt-prog-bar">
+                <view class="kt-prog-in" style="width:{{progress}}%"></view>
+              </view>
+              <view class="kt-prog-dots">
+                <view wx:for="{{featured.steps}}" wx:key="*this" class="kt-pdot {{index <= activeStep && (playing || done) ? 'on' : ''}}"></view>
+              </view>
+            </view>
+
+            <view class="kt-feat-cta">
+              <text>{{playing ? '再点一下，停下' : (done ? '再跟着做一遍' : '点一下，四步过一遍')}}</text>
+              <text class="kt-feat-likes num">{{featured.likesText}} 人看过</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 全部食谱 -->
+      <view class="sec">
+        <view class="sec-l">
+          <text class="sec-t">全部窍门</text>
+          <text class="sec-s">五条 · 点开看完整步骤</text>
+        </view>
+      </view>
+      <view class="pad kt-list">
+        <view wx:for="{{recipes}}" wx:key="id" class="kt-card paper rim {{openId === item.id ? 'open' : ''}}">
+          <view class="kt-card-hd" data-id="{{item.id}}" bindtap="toggleStep">
+            <view class="kt-thumb">
+              <image class="kt-thumb-img" src="{{item.cover}}" mode="aspectFill" />
+              <view class="kt-thumb-play" wx:if="{{item.video}}"><view class="kt-thumb-tri"></view></view>
+            </view>
+            <view class="kt-card-mid">
+              <text class="kt-card-t serif">{{item.title}}</text>
+              <view class="kt-card-meta">
+                <text class="kt-kind {{item.video ? 'v' : ''}}">{{item.video ? '视频' : '图文'}}</text>
+                <text class="kt-meta-dot">·</text>
+                <text class="kt-meta-t num">{{item.duration}}</text>
+                <text class="kt-meta-dot">·</text>
+                <text class="kt-meta-t">{{item.tag}}</text>
+              </view>
+              <text class="kt-card-by">{{item.author}} · {{item.likesText}} 人看过</text>
+            </view>
+            <view class="kt-card-arr {{openId === item.id ? 'up' : ''}}"></view>
+          </view>
+
+          <view class="kt-body" wx:if="{{openId === item.id}}">
+            <text class="kt-intro">{{item.intro}}</text>
+            <view class="kt-steps">
+              <view wx:for="{{item.steps}}" wx:for-item="s" wx:for-index="si" wx:key="si" class="kt-step">
+                <text class="kt-step-n num">{{si + 1 < 10 ? '0' : ''}}{{si + 1}}</text>
+                <text class="kt-step-t">{{s}}</text>
+              </view>
+            </view>
+            <view class="kt-body-ft">
+              <text>{{item.steps.length}} 步做完 · {{item.author}}</text>
+              <text class="kt-body-likes">街坊点了 {{item.likesText}} 次</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 街坊晒单 -->
+      <view class="sec">
+        <view class="sec-l">
+          <text class="sec-t">街坊晒单</text>
+          <text class="sec-s">同一批菜，各家有各家的做法</text>
+        </view>
+      </view>
+      <view class="pad kt-posts">
+        <view wx:for="{{posts}}" wx:key="id" class="kt-post paper rim">
+          <view class="kt-post-hd">
+            <image class="kt-post-ava" src="{{item.avatar}}" mode="aspectFill" />
+            <view class="kt-post-u">
+              <text class="kt-post-name">{{item.name}}</text>
+              <text class="kt-post-time">{{item.time}}</text>
+            </view>
+            <view class="kt-post-like">
+              <view class="kt-heart"></view>
+              <text class="num">{{item.likes}}</text>
+            </view>
+          </view>
+          <view class="kt-post-main">
+            <text class="kt-post-text">{{item.text}}</text>
+            <image class="kt-post-img" src="{{item.img}}" mode="aspectFill" data-pid="{{item.productId}}" bindtap="goDetail" />
+          </view>
+          <view class="kt-post-ft">
+            <view class="kt-used" data-pid="{{item.productId}}" bindtap="goDetail">
+              <text class="kt-used-k">用的</text>
+              <text class="kt-used-n">{{item.productName}}</text>
+              <view class="kt-used-arr"></view>
+            </view>
+            <text class="kt-post-tag">晒单</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="kt-foot">
+        <text class="serif">好好吃饭，从好好放菜开始</text>
+        <text>晨摘厨房 · 每条窍门都在西湖区前置仓试过</text>
+      </view>
+      <view class="safe-b"></view>
+    </block>
+  </view>
+
+  <view class="kt-fab glass-strong" wx:if="{{!loading}}" bindtap="goCart">
+    <view class="kt-fab-ico"><view class="kt-fab-hand"></view></view>
+    <text>菜篮</text>
+    <text class="kt-fab-n num" wx:if="{{cartCount}}">{{cartCount}}</text>
+  </view>
+</view>

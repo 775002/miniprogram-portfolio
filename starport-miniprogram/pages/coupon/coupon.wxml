@@ -1,0 +1,83 @@
+<view class="page cp">
+  <view class="stage">
+    <view class="cp-hd pad">
+      <text class="hud">COUPON VAULT</text>
+      <text class="cp-title grad-t">优惠券</text>
+      <text class="cp-sub">{{pickMode ? '本单可用 ' + usableCount + ' 张，点一张直接抵扣' : '寄件前先看一眼，能省一点是一点'}}</text>
+    </view>
+
+    <view class="pad">
+      <view class="cp-tabs glass">
+        <view class="cp-tab {{tab === 'usable' ? 'on' : ''}}" data-tab="usable" bindtap="onTab">
+          <text>可使用</text>
+          <text class="cp-tab-n num">{{usable.length}}</text>
+          <view wx:if="{{tab === 'usable'}}" class="cp-tab-bar"></view>
+        </view>
+        <view class="cp-tab {{tab === 'used' ? 'on' : ''}}" data-tab="used" bindtap="onTab">
+          <text>已使用</text>
+          <text class="cp-tab-n num">{{used.length}}</text>
+          <view wx:if="{{tab === 'used'}}" class="cp-tab-bar"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="pad">
+      <block wx:if="{{loading}}">
+        <view class="cp-sk glass">
+          <view class="sk cp-sk-a"></view>
+          <view class="sk cp-sk-b"></view>
+        </view>
+      </block>
+
+      <block wx:elif="{{viewList.length}}">
+        <view
+          wx:for="{{viewList}}"
+          wx:key="id"
+          class="cp-card glass edge tap {{(pickMode && !item.usable) ? 'dim' : ''}} {{item.used ? 'used' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="select"
+        >
+          <view class="cp-left">
+            <view class="row cp-amt-row">
+              <text class="cp-cur">¥</text>
+              <text class="cp-amt num">{{item.amount}}</text>
+            </view>
+            <text class="cp-min">{{item.min > 0 ? '满 ' + item.min + ' 元可用' : '无门槛'}}</text>
+          </view>
+          <view class="cp-cut"></view>
+          <view class="cp-right grow">
+            <text class="cp-name">{{item.title}}</text>
+            <text class="cp-desc">{{item.desc}}</text>
+            <text class="cp-expire num">有效期至 {{item.expire}}</text>
+          </view>
+          <view class="cp-side">
+            <text wx:if="{{item.used}}" class="cp-stamp">已使用</text>
+            <text wx:elif="{{pickMode && !item.usable}}" class="cp-reason">{{item.reason}}</text>
+            <view wx:elif="{{pickMode}}" class="cp-use">使用</view>
+            <view wx:else class="cp-dot-cap"></view>
+          </view>
+        </view>
+      </block>
+
+      <empty-tip
+        wx:else
+        title="{{tab === 'usable' ? '没有可用的优惠券' : '还没有用掉的券'}}"
+        sub="{{tab === 'usable' ? '去寄一件，或者留意后续活动' : '用过的券会收在这里'}}"
+        action-text="{{tab === 'usable' ? '去寄件' : ''}}"
+        bind:action="goShip"
+      ></empty-tip>
+    </view>
+
+    <view wx:if="{{!pickMode && tab === 'usable' && viewList.length}}" class="pad">
+      <view class="cp-cta glass edge between rise">
+        <view class="col grow">
+          <text class="cp-cta-t">券已备好，就差一个包裹</text>
+          <text class="cp-cta-s">下单时在费用明细里选券，自动抵扣</text>
+        </view>
+        <view class="cp-cta-btn tap" bindtap="goShip">去寄件</view>
+      </view>
+    </view>
+
+    <text class="cp-foot">优惠券仅演示用途 · 每单限用一张</text>
+  </view>
+</view>

@@ -1,0 +1,242 @@
+.page.cp {
+  padding-bottom: 90rpx;
+}
+
+.cp-hd {
+  padding-top: 30rpx;
+}
+
+.cp-title {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 56rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+  line-height: 1.24;
+}
+
+.cp-sub {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: var(--sub);
+  letter-spacing: 1rpx;
+}
+
+.cp-tabs {
+  display: flex;
+  margin-top: 26rpx;
+  padding: 8rpx;
+  border-radius: 100rpx;
+}
+
+.cp-tab {
+  position: relative;
+  flex: 1;
+  height: 74rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: var(--dim);
+  letter-spacing: 1rpx;
+}
+
+.cp-tab.on {
+  color: #DDFBFF;
+}
+
+.cp-tab-n {
+  margin-left: 10rpx;
+  font-size: 20rpx;
+  color: var(--cyan);
+}
+
+.cp-tab-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 4rpx;
+  width: 44rpx;
+  height: 4rpx;
+  margin-left: -22rpx;
+  border-radius: 4rpx;
+  background: linear-gradient(90deg, rgba(92, 255, 200, 0), #23E6FF, rgba(92, 255, 200, 0));
+  box-shadow: 0 0 14rpx rgba(35, 230, 255, 0.8);
+}
+
+.cp-sk {
+  margin-top: 24rpx;
+  padding: 30rpx;
+  border-radius: 28rpx;
+}
+
+.cp-sk-a { width: 30%; height: 54rpx; margin-bottom: 20rpx; }
+.cp-sk-b { width: 80%; height: 32rpx; }
+
+.cp-card {
+  display: flex;
+  align-items: center;
+  margin-top: 22rpx;
+  padding: 26rpx 24rpx;
+  border-radius: 28rpx;
+}
+
+.cp-card.dim {
+  opacity: 0.55;
+}
+
+.cp-left {
+  width: 150rpx;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cp-amt-row {
+  align-items: baseline;
+}
+
+.cp-cur {
+  font-size: 22rpx;
+  color: var(--cyan);
+  margin-right: 4rpx;
+}
+
+.cp-amt {
+  font-size: 60rpx;
+  font-weight: 700;
+  line-height: 1;
+  color: #CFFAFF;
+  text-shadow: 0 0 24rpx rgba(35, 230, 255, 0.45);
+}
+
+.cp-min {
+  margin-top: 10rpx;
+  font-size: 19rpx;
+  color: var(--dim);
+  letter-spacing: 0.5rpx;
+}
+
+.cp-cut {
+  width: 2rpx;
+  height: 92rpx;
+  margin: 0 22rpx;
+  background-image: linear-gradient(180deg, rgba(112, 196, 255, 0.3) 50%, rgba(0, 0, 0, 0) 50%);
+  background-size: 2rpx 10rpx;
+  flex-shrink: 0;
+}
+
+.cp-right {
+  min-width: 0;
+}
+
+.cp-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.cp-desc {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: var(--sub);
+}
+
+.cp-expire {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 18rpx;
+  color: var(--dim);
+  letter-spacing: 0.5rpx;
+}
+
+.cp-side {
+  margin-left: 14rpx;
+  flex-shrink: 0;
+}
+
+.cp-use {
+  height: 58rpx;
+  line-height: 58rpx;
+  padding: 0 26rpx;
+  border-radius: 100rpx;
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+  color: #02131B;
+  background: linear-gradient(100deg, #5CFFC8, #23E6FF);
+  box-shadow: 0 8rpx 20rpx rgba(35, 230, 255, 0.26);
+}
+
+.cp-reason {
+  display: block;
+  max-width: 130rpx;
+  font-size: 19rpx;
+  color: var(--dim);
+  text-align: right;
+  line-height: 1.4;
+}
+
+.cp-stamp {
+  font-size: 19rpx;
+  color: var(--dim);
+  border: 1rpx solid var(--line);
+  border-radius: 100rpx;
+  padding: 6rpx 16rpx;
+  transform: rotate(-8deg);
+}
+
+.cp-foot {
+  display: block;
+  margin-top: 40rpx;
+  text-align: center;
+  font-size: 18rpx;
+  color: var(--dim);
+  letter-spacing: 1rpx;
+}
+
+/* 未使用券的右侧小灯 */
+.cp-dot-cap {
+  display: block;
+  width: 14rpx;
+  height: 14rpx;
+  margin: 22rpx 14rpx 0 0;
+  border-radius: 50%;
+  background: rgba(35, 230, 255, 0.3);
+  box-shadow: 0 0 16rpx rgba(35, 230, 255, 0.45);
+}
+
+/* 去寄件引导卡 */
+.cp-cta {
+  margin-top: 28rpx;
+  padding: 26rpx 28rpx;
+  border-radius: 28rpx;
+}
+
+.cp-cta-t {
+  font-size: 26rpx;
+  color: var(--ink);
+  letter-spacing: 1rpx;
+}
+
+.cp-cta-s {
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: var(--dim);
+}
+
+.cp-cta-btn {
+  flex-shrink: 0;
+  margin-left: 20rpx;
+  height: 62rpx;
+  line-height: 62rpx;
+  padding: 0 30rpx;
+  border-radius: 100rpx;
+  font-size: 23rpx;
+  letter-spacing: 2rpx;
+  color: #02131B;
+  background: linear-gradient(100deg, #5CFFC8, #23E6FF);
+  box-shadow: 0 8rpx 22rpx rgba(35, 230, 255, 0.26);
+}

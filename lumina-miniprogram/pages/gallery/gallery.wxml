@@ -1,0 +1,75 @@
+<view class="page has-tab">
+  <view class="stage">
+    <!-- 头部 -->
+    <view class="pad ga-hd">
+      <text class="ga-k">GALLERY · 灵感画廊</text>
+      <text class="ga-t">别人画下的天气</text>
+      <text class="ga-s">每一幅都带着一句没说出口的话，点开慢慢看</text>
+    </view>
+
+    <!-- 分类 -->
+    <scroll-view scroll-x class="ga-tabs-wrap" enhanced show-scrollbar="{{false}}">
+      <view class="ga-tabs">
+        <view
+          wx:for="{{tabs}}"
+          wx:key="key"
+          class="ga-tab tap {{active === item.key ? 'on' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onTab"
+        >
+          <text class="ga-tab-l">{{item.label}}</text>
+          <text class="ga-tab-n num">{{item.count}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="pad">
+      <view class="row between ga-count">
+        <text class="ga-c-t">{{active}} · <text class="num">{{total}}</text> 幅</text>
+        <text class="ga-c-s" wx:if="{{active === '我的'}}">都是你亲手画的</text>
+        <text class="ga-c-s" wx:else>下拉可以刷新</text>
+      </view>
+
+      <!-- 骨架 -->
+      <view wx:if="{{loading}}" class="ga-grid">
+        <view class="ga-card" wx:for="{{[1,2,3,4]}}" wx:key="*this">
+          <view class="sk" style="height: 320rpx; border-radius: 30rpx"></view>
+          <view class="sk" style="height: 30rpx; margin-top: 16rpx; width: 70%"></view>
+        </view>
+      </view>
+
+      <!-- 网格 -->
+      <view wx:elif="{{list.length}}" class="ga-grid">
+        <view
+          wx:for="{{list}}"
+          wx:key="id"
+          class="ga-card tap rise {{index < 4 ? 'd' + (index + 1) : ''}}"
+          data-id="{{item.id}}"
+          bindtap="open"
+        >
+          <view class="ga-pic" style="background: {{item.sceneBg}}">
+            <image wx:if="{{item.img}}" class="ga-img" src="{{item.img}}" mode="aspectFill"></image>
+            <view wx:else class="ga-img" style="background: linear-gradient(140deg, {{item.colors[0]}}, {{item.colors[1]}} 55%, {{item.colors[2]}})"></view>
+            <view class="ga-tag">{{item.tag}}</view>
+            <view wx:if="{{item.key}}" class="ga-lock">◈ 有密钥</view>
+          </view>
+          <view class="ga-meta">
+            <text class="ga-title ellipsis">{{item.title}}</text>
+            <view class="row between ga-sub">
+              <text class="ga-author ellipsis">{{item.author}} · {{item.moodName}}</text>
+              <text class="ga-like">♡ {{item.likes}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空 -->
+      <view wx:else class="glass empty-box">
+        <view class="ga-empty-orb breathe"></view>
+        <text class="empty-t">{{active === '我的' ? '你还没有画下第一笔' : '这一类还空着'}}</text>
+        <text class="empty-s">{{active === '我的' ? '画布一直给你留着' : '要不要来当第一个画下它的人'}}</text>
+        <view class="btn btn-main sm-btn" style="margin-top: 28rpx" bindtap="goStudio">去画一幅</view>
+      </view>
+    </view>
+  </view>
+</view>

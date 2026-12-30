@@ -1,0 +1,64 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: rgba(251, 247, 240, 0.93);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 34rpx;
+}
+
+.back {
+  width: 64rpx;
+  height: 64rpx;
+  margin-left: -14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chev {
+  width: 20rpx;
+  height: 20rpx;
+  border-left: 3rpx solid #2E2A24;
+  border-bottom: 3rpx solid #2E2A24;
+  transform: rotate(45deg);
+  margin-left: 6rpx;
+}
+
+.title {
+  font-size: 32rpx;
+  color: #2E2A24;
+  letter-spacing: 2rpx;
+}
+
+.title.mid {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 30rpx;
+  color: #6C6154;
+}
+
+.title.left {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: 40rpx;
+  letter-spacing: 3rpx;
+  font-weight: 500;
+}
+
+.tap:active {
+  opacity: 0.7;
+}

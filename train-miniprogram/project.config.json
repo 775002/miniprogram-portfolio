@@ -1,0 +1,35 @@
+{
+  "description": "火车票小程序 · 查票 / 预订 / 电子客票 / 行程管理",
+  "packOptions": {
+    "ignore": [
+      { "type": "file", "value": "README.md" }
+    ]
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true,
+    "coverView": true,
+    "nodeModules": false,
+    "autoAudits": false,
+    "showShadowRootInWxmlPanel": true,
+    "scopeDataCheck": false,
+    "compileHotReLoad": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.5.5",
+  "appid": "touristappid",
+  "projectname": "train-ticket",
+  "condition": {
+    "miniprogram": {
+      "list": [
+        { "name": "购票", "pathName": "pages/index/index", "query": "", "scene": null },
+        { "name": "车次列表", "pathName": "pages/list/list", "query": "from=北京南&to=上海虹桥", "scene": null },
+        { "name": "车次详情", "pathName": "pages/detail/detail", "query": "code=G1&from=北京南&to=上海虹桥", "scene": null }
+      ]
+    }
+  }
+}

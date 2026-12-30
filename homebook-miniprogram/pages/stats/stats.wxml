@@ -1,0 +1,67 @@
+<view class="page st has-tab">
+  <view class="stage">
+
+    <view class="st-hd pad">
+      <view class="col">
+        <text class="st-k">INSIGHTS</text>
+        <text class="st-t">钱都花到哪儿了</text>
+      </view>
+      <view class="st-seg">
+        <view class="st-seg-i {{range === r.k ? 'on' : ''}}" wx:for="{{ranges}}" wx:for-item="r" wx:key="k" data-k="{{r.k}}" bindtap="setRange">{{r.n}}</view>
+      </view>
+    </view>
+
+    <view class="pad">
+      <view class="st-card">
+        <view class="st-card-hd">
+          <text class="st-rt">{{rangeText}}支出</text>
+          <text class="st-ct">{{count}} 笔 · 家庭日常</text>
+        </view>
+        <view class="st-donut-wrap" bindtouchstart="donutTouch" bindtouchmove="donutTouch" bindtouchend="donutEnd" bindtouchcancel="donutEnd">
+          <canvas type="2d" id="donut" class="st-donut"></canvas>
+        </view>
+        <text class="st-tip">按住圆环，看每个分类的数字</text>
+
+        <view class="st-legend">
+          <view class="st-lg {{active === index ? 'on' : ''}}" wx:for="{{cats}}" wx:key="id" data-i="{{index}}" bindtap="pickLegend">
+            <view class="st-lg-dot" style="background: {{item.color}}"></view>
+            <text class="st-lg-n">{{item.name}}</text>
+            <view class="st-lg-bar"><view class="st-lg-fill" style="width: {{item.pct}}%; background: {{item.color}}"></view></view>
+            <text class="st-lg-v num">{{item.amountText}}</text>
+            <text class="st-lg-p num">{{item.pct}}%</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="st-card">
+        <view class="st-card-hd">
+          <text class="st-rt">家庭净资产</text>
+          <view class="row">
+            <text class="st-asset num">¥{{assetText}}</text>
+            <text class="st-asset-s">截至今天</text>
+          </view>
+        </view>
+        <view class="st-line-wrap" bindtouchstart="lineTouch" bindtouchmove="lineTouch" bindtouchend="lineEnd" bindtouchcancel="lineEnd">
+          <canvas type="2d" id="line" class="st-line"></canvas>
+          <view class="st-bubble" wx:if="{{assetHi.show}}">
+            <text class="st-bubble-k">{{assetHi.label}}</text>
+            <text class="st-bubble-v num">{{assetHi.value}}</text>
+          </view>
+        </view>
+        <view class="st-months">
+          <text class="st-m" wx:for="{{months}}" wx:key="i">{{item.label}}</text>
+        </view>
+        <text class="st-tip">在曲线上滑动，看每个月的变化</text>
+      </view>
+
+      <view class="st-ins">
+        <view class="st-ins-mark">✦</view>
+        <text class="st-ins-k">一句洞察</text>
+        <text class="st-ins-t">{{insight}}</text>
+        <view class="st-ins-go tap" bindtap="goLedger">去流水看看 ›</view>
+      </view>
+    </view>
+  </view>
+
+  <fast-add />
+</view>

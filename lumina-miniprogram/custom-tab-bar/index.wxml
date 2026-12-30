@@ -1,0 +1,15 @@
+<view class="dock {{hidden ? 'hide' : ''}}">
+  <view
+    wx:for="{{list}}"
+    wx:key="text"
+    class="dock-item {{selected === index ? 'on' : ''}}"
+    data-index="{{index}}"
+    bindtap="select"
+    hover-class="dock-hover"
+    hover-stay-time="80"
+  >
+    <view wx:if="{{selected === index}}" class="dock-pill"></view>
+    <image class="dock-ico" src="/images/tab/{{item.icon}}-{{selected === index ? 'on' : 'off'}}.png" mode="aspectFit"></image>
+    <text class="dock-txt">{{item.text}}</text>
+  </view>
+</view>

@@ -1,0 +1,516 @@
+.page.st {
+  height: 100vh;
+  min-height: 0;
+  padding-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition: background 0.4s ease;
+}
+
+.page.st::before { display: none; }
+
+/* ---------- 顶栏 ---------- */
+.st-top {
+  flex-shrink: 0;
+  height: 108rpx;
+  padding: 0 34rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.st-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+}
+
+.st-scene {
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  line-height: 1.15;
+}
+
+.st-scene-en {
+  font-size: 16rpx;
+  letter-spacing: 3rpx;
+  opacity: 0.45;
+  margin-top: 2rpx;
+}
+
+.st-acts { position: relative; z-index: 3; }
+
+.st-act {
+  height: 60rpx;
+  line-height: 60rpx;
+  padding: 0 22rpx;
+  margin-left: 10rpx;
+  border-radius: 100rpx;
+  font-size: 22rpx;
+  letter-spacing: 1rpx;
+  color: #2B3A46;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 6rpx 16rpx rgba(30, 44, 60, 0.1);
+}
+
+.st-act.off { opacity: 0.34; box-shadow: none; }
+
+/* 深色场景时顶栏按钮用浅玻璃 */
+.page.st.dark .st-act:not(.off) {
+  background: rgba(255, 255, 255, 0.14);
+  color: #EAF2FB;
+}
+
+/* ---------- 画布 ---------- */
+.st-canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0 24rpx;
+  border-radius: 40rpx;
+  overflow: hidden;
+  box-shadow: 0 18rpx 50rpx rgba(24, 38, 52, 0.18);
+}
+
+.cv {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.st-canvas.alive .cv {
+  animation: aliveBreathe 4.2s ease-in-out infinite;
+}
+
+@keyframes aliveBreathe {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.022); filter: brightness(1.06); }
+}
+
+.st-hud {
+  position: absolute;
+  left: 28rpx;
+  top: 24rpx;
+  display: flex;
+  flex-direction: column;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.st-hud-k { font-size: 16rpx; letter-spacing: 4rpx; }
+.st-hud-v { font-size: 19rpx; margin-top: 4rpx; letter-spacing: 1rpx; }
+
+.st-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.st-hint-ring {
+  width: 170rpx;
+  height: 170rpx;
+  border-radius: 50%;
+  border: 3rpx dashed;
+  opacity: 0.36;
+  margin-bottom: 30rpx;
+}
+
+.st-hint-t {
+  font-size: 28rpx;
+  opacity: 0.6;
+  letter-spacing: 2rpx;
+}
+
+.st-hint-s {
+  margin-top: 10rpx;
+  font-size: 21rpx;
+  opacity: 0.38;
+  letter-spacing: 1rpx;
+}
+
+.st-mood {
+  position: absolute;
+  left: 24rpx;
+  bottom: 22rpx;
+  max-width: 76%;
+  display: flex;
+  align-items: center;
+  height: 56rpx;
+  padding: 0 20rpx;
+  border-radius: 100rpx;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12rpx);
+  -webkit-backdrop-filter: blur(12rpx);
+}
+
+.st-mood-t { font-size: 20rpx; opacity: 0.82; flex: 1; min-width: 0; }
+.st-mood-x { font-size: 20rpx; opacity: 0.6; margin-left: 12rpx; }
+
+.st-alive {
+  position: absolute;
+  right: 24rpx;
+  bottom: 22rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  padding: 0 22rpx;
+  border-radius: 100rpx;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12rpx);
+  -webkit-backdrop-filter: blur(12rpx);
+}
+
+.st-alive-t {
+  font-size: 20rpx;
+  color: #FFFFFF;
+  letter-spacing: 1rpx;
+}
+
+/* ---------- 工具面板 ---------- */
+.st-panel {
+  flex-shrink: 0;
+  height: 0;
+  padding: 0 24rpx;
+  overflow: hidden;
+  transition: height 0.24s ease;
+}
+
+.st-panel.open {
+  height: 318rpx;
+  padding-top: 16rpx;
+}
+
+.pn {
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: 34rpx;
+  background: rgba(255, 253, 249, 0.97);
+  box-shadow: 0 12rpx 34rpx rgba(24, 38, 52, 0.14);
+  overflow: hidden;
+}
+
+/* 笔刷 */
+.pn-brushes { width: 100%; white-space: nowrap; }
+
+.pn-brush-row { display: inline-flex; padding: 18rpx 18rpx 0; }
+
+.pn-brush {
+  width: 166rpx;
+  height: 264rpx;
+  margin-right: 14rpx;
+  padding: 20rpx 18rpx;
+  box-sizing: border-box;
+  border-radius: 26rpx;
+  background: rgba(72, 96, 112, 0.045);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pn-brush.on {
+  background: rgba(62, 157, 174, 0.12);
+  box-shadow: inset 0 0 0 2rpx rgba(62, 157, 174, 0.42);
+}
+
+.pn-brush-prev {
+  width: 90rpx;
+  height: 90rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.pn-brush-dot { border-radius: 50%; }
+
+.prev-flow .pn-brush-dot { width: 56rpx; height: 56rpx; opacity: 0.55; filter: blur(5rpx); }
+.prev-glow .pn-brush-dot { width: 28rpx; height: 28rpx; box-shadow: 0 0 26rpx currentColor; }
+.prev-ink .pn-brush-dot { width: 62rpx; height: 62rpx; opacity: 0.32; filter: blur(8rpx); }
+.prev-star .pn-brush-dot { width: 18rpx; height: 18rpx; box-shadow: 0 0 18rpx currentColor; }
+.prev-petal .pn-brush-dot { width: 30rpx; height: 30rpx; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+
+.pn-brush-n {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 1rpx;
+}
+
+.pn-brush-s {
+  margin-top: 8rpx;
+  font-size: 19rpx;
+  line-height: 1.45;
+  color: var(--dim);
+  white-space: normal;
+}
+
+/* 颜色 */
+.pn-groups {
+  height: 78rpx;
+  padding: 0 22rpx;
+  box-sizing: border-box;
+}
+
+.pn-group {
+  height: 50rpx;
+  line-height: 50rpx;
+  padding: 0 20rpx;
+  margin-right: 12rpx;
+  border-radius: 100rpx;
+  font-size: 21rpx;
+  color: var(--sub);
+  background: rgba(72, 96, 112, 0.05);
+}
+
+.pn-group.on {
+  color: #1F5E6B;
+  background: rgba(62, 157, 174, 0.14);
+  font-weight: 600;
+}
+
+.pn-cur { margin-right: 6rpx; }
+.pn-cur-dot { width: 24rpx; height: 24rpx; border-radius: 50%; margin-right: 8rpx; }
+.pn-cur-n { font-size: 21rpx; color: var(--ink2); }
+
+.pn-colors {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 4rpx 12rpx 0;
+}
+
+.cl {
+  width: 20%;
+  padding: 8rpx 0 6rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cl-dot {
+  width: 62rpx;
+  height: 62rpx;
+  border-radius: 50%;
+  box-shadow: inset 0 -6rpx 14rpx rgba(60, 80, 100, 0.14);
+  transition: box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.cl.on .cl-dot {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 4rpx #FFFFFF, 0 0 0 7rpx #3E9DAE;
+}
+
+.cl-n {
+  margin-top: 6rpx;
+  font-size: 18rpx;
+  color: var(--sub);
+}
+
+/* 粗细 */
+.pn-size {
+  height: 100%;
+  padding: 28rpx 30rpx;
+  box-sizing: border-box;
+}
+
+.pn-size-prev {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 34rpx;
+  background: rgba(72, 96, 112, 0.045);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 30rpx;
+  flex-shrink: 0;
+}
+
+.pn-size-dot { border-radius: 50%; opacity: 0.8; }
+
+.pn-slider { margin: 18rpx 6rpx 10rpx; }
+
+.pn-size-meta { padding: 0 10rpx; }
+
+/* 场景 */
+.pn-scenes { width: 100%; white-space: nowrap; }
+.pn-scene-row { display: inline-flex; padding: 18rpx 18rpx 0; }
+
+.pn-scene {
+  position: relative;
+  width: 236rpx;
+  height: 262rpx;
+  margin-right: 16rpx;
+  padding: 22rpx;
+  box-sizing: border-box;
+  border-radius: 28rpx;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pn-scene.on { box-shadow: 0 0 0 4rpx #FFFFFF, 0 0 0 7rpx #3E9DAE; }
+
+.pn-scene-orb {
+  position: absolute;
+  right: -30rpx;
+  top: -30rpx;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  opacity: 0.36;
+}
+
+.pn-scene-n {
+  position: relative;
+  font-size: 26rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.pn-scene-s {
+  position: relative;
+  margin-top: 8rpx;
+  font-size: 19rpx;
+  opacity: 0.62;
+}
+
+.pn-scene-on {
+  position: relative;
+  margin-top: auto;
+  align-self: flex-start;
+  height: 40rpx;
+  line-height: 40rpx;
+  padding: 0 16rpx;
+  border-radius: 100rpx;
+  font-size: 18rpx;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* ---------- 底部工具条 ---------- */
+.st-bar {
+  flex-shrink: 0;
+  height: 154rpx;
+  margin: 16rpx 24rpx calc(18rpx + env(safe-area-inset-bottom));
+  padding: 0 12rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  border-radius: 46rpx;
+  background: rgba(255, 253, 249, 0.97);
+  box-shadow: 0 16rpx 44rpx rgba(24, 38, 52, 0.2);
+}
+
+.st-tool {
+  flex: 1;
+  min-width: 0;
+  height: 116rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 32rpx;
+}
+
+.st-tool.on { background: rgba(62, 157, 174, 0.1); }
+
+.st-tool-ico {
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ico-brush {
+  width: 44rpx;
+  height: 40rpx;
+  align-items: center;
+}
+
+.ico-brush-line {
+  width: 44rpx;
+  height: 14rpx;
+  border-radius: 10rpx;
+  opacity: 0.75;
+  transform: rotate(-24deg);
+}
+
+.ico-color {
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  box-shadow: inset 0 -5rpx 10rpx rgba(60, 80, 100, 0.16), 0 0 0 4rpx rgba(255, 255, 255, 0.9), 0 0 0 6rpx rgba(72, 96, 112, 0.12);
+}
+
+.ico-size { border-radius: 50%; opacity: 0.85; }
+
+.ico-scene {
+  width: 30rpx;
+  height: 30rpx;
+  border-radius: 10rpx 50% 50% 50%;
+  border: 4rpx solid;
+  transform: rotate(45deg);
+  box-sizing: border-box;
+}
+
+.st-tool-k {
+  margin-top: 2rpx;
+  font-size: 19rpx;
+  color: var(--dim);
+  letter-spacing: 1rpx;
+}
+
+.st-tool-v {
+  max-width: 130rpx;
+  font-size: 21rpx;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 2rpx;
+}
+
+.st-tool.on .st-tool-k,
+.st-tool.on .st-tool-v { color: #1F5E6B; }
+
+.st-save {
+  flex-shrink: 0;
+  width: 126rpx;
+  height: 116rpx;
+  margin-left: 8rpx;
+  border-radius: 34rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(140deg, #3FA5B4, #2A7F90);
+  box-shadow: 0 10rpx 24rpx rgba(42, 127, 144, 0.3);
+}
+
+.st-save-t {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: 2rpx;
+}
+
+/* 隐藏的缩略图画布 */
+.thumb-cv {
+  position: fixed;
+  left: -999rpx;
+  top: -999rpx;
+  width: 360px;
+  height: 432px;
+  opacity: 0;
+  pointer-events: none;
+}

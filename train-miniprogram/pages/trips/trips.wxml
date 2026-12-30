@@ -1,0 +1,103 @@
+<view class="page">
+
+  <!-- ============ 头部 ============ -->
+  <view class="head">
+    <view class="head-row">
+      <view class="hr-item">
+        <text class="hr-num mono">{{stat.count}}</text>
+        <text class="hr-label">待出行</text>
+      </view>
+      <view class="hr-line"></view>
+      <view class="hr-item">
+        <text class="hr-num mono">{{stat.km}}</text>
+        <text class="hr-label">累计里程 km</text>
+      </view>
+    </view>
+    <text class="head-tip">行程会自动同步，改签退票请到车票详情</text>
+  </view>
+
+  <!-- ============ 分段 ============ -->
+  <view class="seg">
+    <view
+      class="seg-item {{tab === item.k ? 'on' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="k"
+      bindtap="switchTab"
+      data-k="{{item.k}}"
+    >
+      <text>{{item.n}}</text>
+      <view class="seg-dot" wx:if="{{tab === item.k}}"></view>
+    </view>
+  </view>
+
+  <!-- ============ 行程列表 ============ -->
+  <view class="list">
+    <view
+      class="trip fade-up"
+      wx:for="{{current}}"
+      wx:key="id"
+      bindtap="openTicket"
+      data-id="{{item.id}}"
+    >
+      <view class="tp-head">
+        <view class="tp-code-row">
+          <text class="tp-code">{{item.trainCode}}</text>
+          <text class="tp-type">{{item.type}}</text>
+          <text class="tp-date">{{item.dateShort}} {{item.week}}</text>
+        </view>
+        <text class="tp-status {{item.status === 'canceled' ? 'mute' : (item.countdown && !item.countdown.passed ? 'ok' : 'mute')}}">
+          {{item.status === 'canceled' ? '已退票' : (item.countdown ? (item.countdown.passed ? '已发车' : '待出行') : '已完成')}}
+        </text>
+      </view>
+
+      <view class="tp-main">
+        <view class="tp-end">
+          <text class="tp-time mono">{{item.depart}}</text>
+          <text class="tp-st">{{item.from}}</text>
+        </view>
+
+        <view class="tp-mid">
+          <text class="tp-dur">{{item.duration}}</text>
+          <view class="tp-bar">
+            <view class="tpb-dot"></view>
+            <view class="tpb-dash"></view>
+            <view class="tpb-tri"></view>
+          </view>
+          <text class="tp-seat">{{item.seatType}}</text>
+        </view>
+
+        <view class="tp-end right">
+          <text class="tp-time mono">{{item.arrive}}</text>
+          <text class="tp-st">{{item.to}}</text>
+        </view>
+      </view>
+
+      <view class="tp-foot">
+        <view class="tp-count {{item.countdown && item.countdown.urgent ? 'urgent' : ''}}" wx:if="{{item.countdown}}">
+          <view class="tc-pulse" wx:if="{{!item.countdown.passed}}"></view>
+          <text>{{item.countdown.text}}</text>
+        </view>
+        <view class="tp-count" wx:else>
+          <text>{{item.carriage}} 车 {{item.seatNo}} · {{item.count}} 人</text>
+        </view>
+
+        <view class="tp-more">
+          <text>车票详情</text>
+          <text class="tp-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-wrap" wx:if="{{empty}}">
+      <image class="empty-img" src="/images/empty.jpg" mode="aspectFit" />
+      <text class="empty-t">{{tab === 'upcoming' ? '还没有待出行的行程' : '这里还是空的'}}</text>
+      <text class="empty-s">{{tab === 'upcoming' ? '查一张车票，开始一段旅程' : '完成的行程会出现在这里'}}</text>
+      <view class="empty-btn" bindtap="goSearch" wx:if="{{tab === 'upcoming'}}">
+        <text>去查票</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

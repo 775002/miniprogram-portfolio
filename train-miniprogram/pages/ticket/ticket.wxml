@@ -1,0 +1,124 @@
+<view class="page">
+
+  <!-- ============ 购票成功 ============ -->
+  <view class="success" wx:if="{{showSuccess}}">
+    <view class="succ-check pop">
+      <view class="sc-inner">✓</view>
+    </view>
+    <text class="succ-t">购票成功</text>
+    <text class="succ-s">祝您旅途愉快，一路顺风</text>
+  </view>
+
+  <!-- ============ 车票 ============ -->
+  <view class="ticket fade-up" wx:if="{{order}}">
+    <view class="tk-top">
+      <view class="tk-code-row">
+        <text class="tk-code">{{order.trainCode}}</text>
+        <text class="tk-type">{{order.type}}</text>
+      </view>
+      <view class="tk-status {{statusClass}}">{{statusText}}</view>
+    </view>
+
+    <view class="tk-route">
+      <view class="tk-end">
+        <text class="tk-time mono">{{order.depart}}</text>
+        <text class="tk-st">{{order.from}}</text>
+      </view>
+
+      <view class="tk-mid">
+        <text class="tk-dur">{{order.duration}}</text>
+        <view class="tk-line">
+          <view class="tk-dot"></view>
+          <view class="tk-dash"></view>
+          <view class="tk-tri"></view>
+        </view>
+        <text class="tk-date">{{order.dateText}}</text>
+      </view>
+
+      <view class="tk-end right">
+        <text class="tk-time mono">{{order.arrive}}</text>
+        <text class="tk-st">{{order.to}}</text>
+      </view>
+    </view>
+
+    <view class="tk-grid">
+      <view class="tg">
+        <text class="tg-k">车厢</text>
+        <text class="tg-v mono">{{order.carriage}}</text>
+      </view>
+      <view class="tg">
+        <text class="tg-k">座位</text>
+        <text class="tg-v mono">{{order.seatNo}}</text>
+      </view>
+      <view class="tg">
+        <text class="tg-k">检票口</text>
+        <text class="tg-v mono">{{order.gate}}</text>
+      </view>
+      <view class="tg">
+        <text class="tg-k">站台</text>
+        <text class="tg-v mono">{{order.platform}}</text>
+      </view>
+    </view>
+
+    <!-- 撕票口 -->
+    <view class="tear">
+      <view class="notch"></view>
+      <view class="tear-line"></view>
+      <view class="notch"></view>
+    </view>
+
+    <!-- 二维码 -->
+    <view class="qr-area">
+      <view class="qr-frame">
+        <canvas type="2d" id="qr" class="qr-canvas"></canvas>
+      </view>
+      <text class="qr-tip">检票口刷码进站 · 请保持屏幕常亮</text>
+
+      <view class="order-row" bindtap="copyNo">
+        <text class="or-label">订单号</text>
+        <text class="or-val mono">{{ticketNo}}</text>
+        <text class="or-copy">复制</text>
+      </view>
+    </view>
+
+    <!-- 乘客 -->
+    <view class="psg-area">
+      <view class="psg" wx:for="{{order.passengers}}" wx:key="id">
+        <view class="psg-avatar">
+          <text>{{item.initial}}</text>
+        </view>
+        <view class="psg-info">
+          <text class="psg-name">{{item.name}}</text>
+          <text class="psg-id">{{item.idType}} {{item.idNo}}</text>
+        </view>
+        <text class="psg-type">{{item.type}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============ 操作 ============ -->
+  <view class="actions" wx:if="{{order && order.status === 'paid'}}">
+    <view class="act act-ghost" bindtap="changeTicket">
+      <text>改签</text>
+    </view>
+    <view class="act act-danger" bindtap="refund">
+      <text>退票</text>
+    </view>
+  </view>
+
+  <!-- ============ 提示 ============ -->
+  <view class="tips">
+    <text class="tips-t">乘车提示</text>
+    <text class="tips-l">· 请提前 40 分钟到站，凭购票身份证件直接刷证进站</text>
+    <text class="tips-l">· 车站停止检票时间为开车前 5 分钟</text>
+    <text class="tips-l">· 报销凭证可在开车前 180 天内到车站窗口打印</text>
+    <text class="tips-l">· 电子客票与纸质车票具有同等效力</text>
+  </view>
+
+  <view class="back" bindtap="backTrips">
+    <text>查看我的全部行程</text>
+    <text class="back-arrow">›</text>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

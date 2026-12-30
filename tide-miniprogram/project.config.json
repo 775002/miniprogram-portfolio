@@ -1,0 +1,31 @@
+{
+  "description": "潮间 TIDELINE · 潮汐观测与赶海手账小程序",
+  "packOptions": { "ignore": [], "include": [] },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true,
+    "ignoreUploadUnusedFiles": true,
+    "babelSetting": { "ignore": [], "disablePlugins": [], "outputPath": "" }
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.5.5",
+  "appid": "touristappid",
+  "projectname": "tide-miniprogram",
+  "condition": {
+    "miniprogram": {
+      "list": [
+        { "name": "潮汐首页", "pathName": "pages/index/index", "query": "", "launchMode": "default", "scene": null },
+        { "name": "海错图鉴", "pathName": "pages/atlas/atlas", "query": "", "launchMode": "default", "scene": null },
+        { "name": "赶海", "pathName": "pages/shore/shore", "query": "", "launchMode": "default", "scene": null },
+        { "name": "手账", "pathName": "pages/journal/journal", "query": "", "launchMode": "default", "scene": null },
+        { "name": "我的", "pathName": "pages/profile/profile", "query": "", "launchMode": "default", "scene": null },
+        { "name": "物种详情", "pathName": "pages/species/species", "query": "id=fiddler", "launchMode": "default", "scene": null },
+        { "name": "写手账", "pathName": "pages/logEdit/logEdit", "query": "", "launchMode": "default", "scene": null }
+      ]
+    }
+  }
+}

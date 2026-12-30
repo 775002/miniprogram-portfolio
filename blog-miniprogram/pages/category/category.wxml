@@ -1,0 +1,61 @@
+<view class="page {{theme === 'dark' ? 'dark' : ''}} has-tab">
+
+  <view class="cat-hd pad">
+    <view class="aurora"></view>
+    <text class="cat-t serif">分类</text>
+    <text class="cat-s">六个抽屉，各装一类</text>
+  </view>
+
+  <view class="cat-body">
+    <!-- 左侧抽屉 -->
+    <scroll-view scroll-y="{{true}}" class="rail">
+      <view
+        wx:for="{{cats}}"
+        wx:key="id"
+        class="rail-item {{active === item.id ? 'on' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onPick"
+      >
+        <view class="rail-bar" style="background:{{item.color}}"></view>
+        <text class="rail-g serif">{{item.glyph}}</text>
+        <text class="rail-n">{{item.name}}</text>
+        <text class="rail-c num">{{item.count}}</text>
+      </view>
+      <view class="rail-pad"></view>
+    </scroll-view>
+
+    <!-- 右侧列表 -->
+    <view class="pane">
+      <view class="pane-hd">
+        <view class="pane-title">
+          <text class="pane-name serif">{{cur.name}}</text>
+          <text class="pane-desc">{{cur.desc}}</text>
+        </view>
+        <view class="sort tap" bindtap="toggleSort">
+          <text class="sort-t">{{sort === 'new' ? '按时间' : '按热度'}}</text>
+          <view class="sort-ar {{sort === 'new' ? '' : 'up'}}"></view>
+        </view>
+      </view>
+
+      <block wx:if="{{loading}}">
+        <view wx:for="{{[1,2]}}" wx:key="*this" class="sk-row">
+          <view class="sk sk-l1"></view>
+          <view class="sk sk-l2"></view>
+          <view class="sk sk-l3"></view>
+        </view>
+      </block>
+
+      <block wx:else>
+        <post-card
+          wx:for="{{list}}"
+          wx:key="id"
+          item="{{item}}"
+          show-cover="{{false}}"
+          class="rise"
+          style="animation-delay:{{index * 60}}ms"
+        ></post-card>
+        <empty-tip wx:if="{{!list.length}}" text="这个抽屉暂时是空的" sub="去别的分类看看，或者自己写一篇"></empty-tip>
+      </block>
+    </view>
+  </view>
+</view>

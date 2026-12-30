@@ -1,0 +1,36 @@
+<view class="pc tap" bindtap="go">
+  <view class="pc-main">
+    <view class="pc-top">
+      <view class="pc-cat" style="color:{{item.catColor}}">
+        <view class="pc-cat-dot" style="background:{{item.catColor}}"></view>
+        <text class="pc-cat-t">{{item.catName}}</text>
+      </view>
+      <text class="pc-date num">{{item.md}}</text>
+    </view>
+
+    <view class="pc-title serif">
+      <text wx:for="{{tSeg}}" wx:for-item="seg" wx:key="index" class="{{seg.hit ? 'hl' : ''}}">{{seg.s}}</text>
+    </view>
+
+    <view class="pc-sum">
+      <text wx:for="{{sSeg}}" wx:for-item="seg" wx:key="index" class="{{seg.hit ? 'hl' : ''}}">{{seg.s}}</text>
+    </view>
+
+    <view class="pc-foot">
+      <text class="pc-meta num">{{item.readMin}} 分钟 · {{item.viewsText}} 阅读</text>
+      <view class="pc-likes">
+        <view class="pc-heart {{item.liked ? 'on' : ''}}"></view>
+        <text class="pc-like-n num">{{item.likes}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showCover}}" class="pc-cover" style="background:{{item.catColor}}">
+    <image wx:if="{{item.cover}}" class="pc-cover-img" src="{{item.cover}}" mode="aspectFill"></image>
+    <block wx:else>
+      <view class="pc-cover-glow"></view>
+      <text class="pc-glyph serif">{{item.glyph}}</text>
+      <view class="pc-cover-rule"></view>
+    </block>
+  </view>
+</view>

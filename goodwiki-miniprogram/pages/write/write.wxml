@@ -1,0 +1,67 @@
+<nav-bar title="写一条" back="{{true}}" />
+
+<view class="w">
+
+  <view class="w-q serif">今天，遇到了</view>
+  <view class="w-q serif">什么好事？</view>
+  <view class="w-tip">不用重大，不用感人，一件小事就够。</view>
+
+  <view class="field">
+    <input class="w-input serif" placeholder="给它起个名字" placeholder-class="ph"
+           value="{{title}}" bindinput="onTitle" maxlength="18" />
+    <view class="w-count num">{{title.length}}/18</view>
+  </view>
+
+  <view class="w-label">放进哪个抽屉</view>
+  <view class="cats">
+    <view class="cat {{cat === item.key ? 'on' : ''}}" wx:for="{{cats}}" wx:key="key"
+          data-k="{{item.key}}" bindtap="pickCat">{{item.name}}</view>
+  </view>
+
+  <view class="w-label">慢慢写，不用急</view>
+  <view class="ta-wrap">
+    <textarea class="ta" placeholder="那天我在……" placeholder-class="ph"
+              value="{{text}}" bindinput="onText" maxlength="500"
+              auto-height show-confirm-bar="{{false}}" />
+    <view class="ta-count num">{{text.length}}/500</view>
+  </view>
+
+  <view class="w-label">当时的心情（可多选）</view>
+  <view class="moods">
+    <view class="mood {{item.on ? 'on' : ''}}" wx:for="{{moods}}" wx:key="name"
+          data-i="{{index}}" bindtap="pickMood">{{item.name}}</view>
+  </view>
+
+  <view class="w-label">带一张照片，或一段视频</view>
+  <view class="media">
+    <view class="m-item" wx:for="{{media}}" wx:key="key">
+      <image class="m-img" src="{{item.poster}}" mode="aspectFill"></image>
+      <view wx:if="{{item.kind === 'video'}}" class="m-play"><view class="mp"></view></view>
+      <view wx:if="{{item.kind === 'video'}}" class="m-dur num">{{item.durText}}</view>
+      <view class="m-del" data-i="{{index}}" catchtap="delMedia">×</view>
+    </view>
+
+    <view wx:if="{{canAdd}}" class="m-add" bindtap="addMedia">
+      <view class="m-plus"></view>
+      <text class="m-add-t">照片 / 视频</text>
+    </view>
+  </view>
+  <view class="m-tip">{{mediaTip}}</view>
+
+  <view class="anon" bindtap="toggleAnon">
+    <view class="anon-txt">
+      <view class="anon-l">匿名收进来</view>
+      <view class="anon-s">打开后，作者会显示「一位读者」</view>
+    </view>
+    <view class="switch {{anon ? 'on' : ''}}">
+      <view class="knob"></view>
+    </view>
+  </view>
+
+  <view class="w-note">只存在本机，随时可以在「我的」里看到</view>
+
+</view>
+
+<view class="wbar">
+  <view class="w-btn {{canSubmit ? '' : 'is-off'}}" bindtap="submit">收 进 佳 事</view>
+</view>

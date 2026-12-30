@@ -1,0 +1,60 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/category/category",
+    "pages/cart/cart",
+    "pages/profile/profile",
+    "pages/detail/detail",
+    "pages/checkout/checkout",
+    "pages/orders/orders",
+    "pages/group/group",
+    "pages/kitchen/kitchen",
+    "pages/messages/messages"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F4F1E4",
+    "navigationBarTitleText": "晨摘鲜果",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F4F1E4",
+    "backgroundColorTop": "#F4F1E4",
+    "backgroundColorBottom": "#F4F1E4",
+    "backgroundTextStyle": "dark",
+    "onReachBottomDistance": 100
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8C9A90",
+    "selectedColor": "#1F4636",
+    "backgroundColor": "#FBF9EF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab/home-off.png",
+        "selectedIconPath": "images/tab/home-on.png"
+      },
+      {
+        "pagePath": "pages/category/category",
+        "text": "分类",
+        "iconPath": "images/tab/cat-off.png",
+        "selectedIconPath": "images/tab/cat-on.png"
+      },
+      {
+        "pagePath": "pages/cart/cart",
+        "text": "菜篮",
+        "iconPath": "images/tab/cart-off.png",
+        "selectedIconPath": "images/tab/cart-on.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab/me-off.png",
+        "selectedIconPath": "images/tab/me-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

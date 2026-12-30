@@ -1,0 +1,70 @@
+<view class="page {{theme === 'dark' ? 'dark' : ''}} sr">
+
+  <view class="sr-bar pad">
+    <view class="sr-box">
+      <view class="mag"></view>
+      <input
+        class="sr-input"
+        value="{{kw}}"
+        placeholder="搜标题、摘要、标签"
+        placeholder-class="sr-ph"
+        focus="{{true}}"
+        confirm-type="search"
+        bindinput="onInput"
+        bindconfirm="onConfirm"
+        maxlength="24"
+      ></input>
+      <view wx:if="{{kw}}" class="sr-clear" bindtap="onClear"></view>
+    </view>
+    <text class="sr-cancel" bindtap="goBack">取消</text>
+  </view>
+
+  <!-- 还没搜 -->
+  <block wx:if="{{!searched}}">
+    <view class="pad sr-sec" wx:if="{{history.length}}">
+      <view class="sr-sec-h">
+        <text class="sr-sec-t">最近搜过</text>
+        <text class="sr-sec-a" bindtap="clearHistory">清空</text>
+      </view>
+      <view class="sr-tags">
+        <text wx:for="{{history}}" wx:key="*this" class="sr-tag" data-k="{{item}}" bindtap="onTag">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="pad sr-sec">
+      <view class="sr-sec-h">
+        <text class="sr-sec-t">试试这些</text>
+      </view>
+      <view class="sr-tags">
+        <text wx:for="{{hot}}" wx:key="*this" class="sr-tag hot" data-k="{{item}}" bindtap="onTag">{{item}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 结果 -->
+  <block wx:else>
+    <view class="pad sr-res-h">
+      <text class="sr-res-n">找到 <text class="num accent">{{total}}</text> 篇和「{{lastKw}}」有关的</text>
+    </view>
+
+    <view class="pad">
+      <block wx:if="{{loading}}">
+        <view wx:for="{{[1,2]}}" wx:key="*this" class="sk-row">
+          <view class="sk sk-l1"></view>
+          <view class="sk sk-l2"></view>
+          <view class="sk sk-l3"></view>
+        </view>
+      </block>
+      <block wx:else>
+        <post-card
+          wx:for="{{list}}"
+          wx:key="id"
+          item="{{item}}"
+          kw="{{lastKw}}"
+          class="rise"
+        ></post-card>
+        <empty-tip wx:if="{{!list.length}}" text="没有找到相关的文章" sub="换个词试试，比如「包体积」「图书馆」"></empty-tip>
+      </block>
+    </view>
+  </block>
+</view>

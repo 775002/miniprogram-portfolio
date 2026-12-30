@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "合记",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "fast-add": "/components/fast-add/fast-add"
+  }
+}

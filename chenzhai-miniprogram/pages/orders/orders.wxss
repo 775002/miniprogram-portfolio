@@ -1,0 +1,87 @@
+.od { padding-bottom: calc(56rpx + env(safe-area-inset-bottom)); }
+.od-hd { display: flex; flex-direction: column; padding-top: 28rpx; }
+.od-title { font-size: 50rpx; font-weight: 700; letter-spacing: 5rpx; color: #17271F; line-height: 1.15; }
+.od-sub { font-size: 22rpx; color: #8C9A90; margin-top: 10rpx; letter-spacing: 0.5rpx; }
+
+/* 状态标签 */
+.od-tabs { display: flex; align-items: center; margin-top: 26rpx; }
+.od-tab {
+  display: flex; align-items: center;
+  height: 64rpx;
+  padding: 0 24rpx;
+  margin-right: 12rpx;
+  border-radius: 32rpx;
+  background: rgba(255, 253, 244, 0.56);
+  border: 1rpx solid rgba(255, 255, 255, 0.8);
+  font-size: 24rpx;
+  color: #6C7C71;
+  letter-spacing: 1rpx;
+  transition: all 0.24s ease;
+}
+.od-tab.on { background: #234C3C; border-color: #234C3C; color: #F8F4E6; font-weight: 600; box-shadow: 0 8rpx 20rpx rgba(23, 53, 41, 0.24); }
+.od-tab-n { margin-left: 8rpx; font-size: 20rpx; opacity: 0.72; }
+
+/* 配送中卡片 */
+.od-live { margin-top: 8rpx; border-radius: 32rpx; overflow: hidden; }
+.od-live-hd { display: flex; align-items: flex-end; justify-content: space-between; padding: 26rpx 26rpx 16rpx; }
+.od-live-l { display: flex; flex-direction: column; }
+.od-live-k { align-self: flex-start; font-size: 20rpx; color: #8F5A12; background: rgba(229, 162, 58, 0.18); padding: 5rpx 14rpx; border-radius: 14rpx; letter-spacing: 1rpx; }
+.od-live-t { font-size: 34rpx; font-weight: 700; color: #17271F; letter-spacing: 1rpx; margin-top: 12rpx; }
+.od-eta { display: flex; flex-direction: column; align-items: flex-end; }
+.od-eta-n { font-size: 40rpx; font-weight: 700; color: #B84A2F; line-height: 1; }
+.od-eta-l { font-size: 19rpx; color: #9AA69B; margin-top: 6rpx; letter-spacing: 1rpx; }
+.od-mapwrap { position: relative; margin: 6rpx 16rpx 0; border-radius: 24rpx; overflow: hidden; background: linear-gradient(160deg, #EEF2DE, #DEE8CE); }
+.od-map { width: 100%; height: 300rpx; display: block; }
+.od-map-chip { position: absolute; right: 16rpx; bottom: 14rpx; display: flex; align-items: center; font-size: 19rpx; color: #34523F; background: rgba(252, 250, 240, 0.78); padding: 7rpx 14rpx; border-radius: 16rpx; backdrop-filter: blur(8rpx); }
+.od-map-dot { width: 10rpx; height: 10rpx; border-radius: 50%; background: #D2553B; margin-right: 8rpx; animation: pulse 1.4s infinite; }
+
+.od-steps { padding: 20rpx 26rpx 4rpx; }
+.od-step { display: flex; align-items: flex-start; }
+.od-step-rail { width: 34rpx; flex: none; position: relative; display: flex; justify-content: center; align-self: stretch; }
+.od-step-dot { width: 14rpx; height: 14rpx; border-radius: 50%; margin-top: 10rpx; background: #D5DCD2; box-sizing: border-box; transition: all 0.25s ease; }
+.od-step-line { position: absolute; top: 28rpx; bottom: -2rpx; width: 2rpx; background: rgba(23, 39, 31, 0.12); }
+.od-step-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-bottom: 22rpx; }
+.od-step-l { font-size: 25rpx; color: #8C9A90; font-weight: 600; }
+.od-step-n { font-size: 21rpx; color: #A3ADA4; margin-top: 3rpx; line-height: 1.5; }
+.od-step-t { font-size: 20rpx; color: #A3ADA4; margin-left: 12rpx; padding-top: 4rpx; flex: none; }
+.od-step.done .od-step-dot { background: #3C7658; }
+.od-step.done .od-step-l { color: #34483C; }
+.od-step.done .od-step-n, .od-step.done .od-step-t { color: #8C9A90; }
+.od-step.now .od-step-dot { background: #E5A23A; box-shadow: 0 0 0 8rpx rgba(229, 162, 58, 0.2); animation: pulse 1.6s infinite; }
+.od-step.now .od-step-l { color: #17271F; }
+.od-step.now .od-step-n { color: #8F5A12; }
+.od-step.now .od-step-t { color: #B84A2F; font-weight: 600; }
+
+.od-live-foot { display: flex; align-items: center; justify-content: space-between; padding: 18rpx 24rpx 24rpx; border-top: 1rpx dashed rgba(23, 39, 31, 0.12); }
+.od-courier { display: flex; align-items: center; }
+.od-courier-ava { width: 64rpx; height: 64rpx; border-radius: 50%; background: linear-gradient(140deg, #3C7658, #1F4636); color: #F8F4E6; font-size: 26rpx; display: flex; align-items: center; justify-content: center; flex: none; }
+.od-courier-mid { display: flex; flex-direction: column; margin-left: 14rpx; }
+.od-courier-n { font-size: 25rpx; font-weight: 600; color: #17271F; }
+.od-courier-s { font-size: 19rpx; color: #8C9A90; margin-top: 3rpx; }
+.od-confirm { height: 68rpx; line-height: 68rpx; padding: 0 28rpx; border-radius: 34rpx; background: linear-gradient(135deg, #E9A63C, #C67F1F); color: #2A1B05; font-size: 24rpx; font-weight: 600; letter-spacing: 1rpx; box-shadow: 0 8rpx 20rpx rgba(198, 127, 31, 0.26); }
+
+/* 订单卡 */
+.od-list { padding-top: 22rpx; }
+.od-card { padding: 22rpx 22rpx 18rpx; margin-bottom: 20rpx; border-radius: 28rpx; }
+.od-card-hd { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16rpx; border-bottom: 1rpx solid rgba(23, 39, 31, 0.08); }
+.od-no { font-size: 22rpx; color: #8C9A90; letter-spacing: 0.5rpx; }
+.od-st { font-size: 22rpx; font-weight: 600; padding: 4rpx 14rpx; border-radius: 14rpx; }
+.od-st-waiting { background: rgba(229, 162, 58, 0.16); color: #8F5A12; }
+.od-st-delivering { background: rgba(60, 118, 88, 0.14); color: #2A5C44; }
+.od-st-done { background: rgba(23, 39, 31, 0.06); color: #7C8A80; }
+.od-items { padding: 8rpx 0; }
+.od-good { display: flex; align-items: center; padding: 12rpx 0; }
+.od-good-img { width: 96rpx; height: 96rpx; border-radius: 18rpx; flex: none; background: #EFEAD9; }
+.od-good-mid { flex: 1; min-width: 0; margin-left: 16rpx; display: flex; flex-direction: column; }
+.od-good-name { font-size: 26rpx; font-weight: 600; color: #17271F; }
+.od-good-spec { font-size: 20rpx; color: #8C9A90; margin-top: 5rpx; }
+.od-card-ft { display: flex; align-items: center; justify-content: space-between; padding-top: 14rpx; border-top: 1rpx dashed rgba(23, 39, 31, 0.12); }
+.od-sum { display: flex; flex-direction: column; }
+.od-count { font-size: 20rpx; color: #8C9A90; }
+.od-total { font-size: 22rpx; color: #4C5E52; margin-top: 2rpx; }
+.od-total-v { font-size: 32rpx; font-weight: 700; color: #17271F; margin-left: 4rpx; }
+.od-acts { display: flex; align-items: center; }
+.od-act { height: 60rpx; line-height: 60rpx; padding: 0 24rpx; border-radius: 30rpx; font-size: 23rpx; color: #34483C; border: 1rpx solid rgba(23, 39, 31, 0.18); margin-left: 10rpx; background: rgba(255, 253, 244, 0.6); }
+.od-act.primary { background: #234C3C; color: #F8F4E6; border-color: #234C3C; }
+.od-meta { display: flex; flex-wrap: wrap; align-items: center; padding-top: 14rpx; font-size: 19rpx; color: #9AA69B; line-height: 1.6; }
+.od-meta-dot { margin: 0 8rpx; }

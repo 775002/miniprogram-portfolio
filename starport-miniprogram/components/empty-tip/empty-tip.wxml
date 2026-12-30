@@ -1,0 +1,12 @@
+<view class="empty-box">
+  <view class="empty-orb">
+    <view class="empty-ring"></view>
+    <view class="empty-ring inner"></view>
+    <view class="empty-core"></view>
+    <view class="empty-spark s1"></view>
+    <view class="empty-spark s2"></view>
+  </view>
+  <text class="empty-t">{{title}}</text>
+  <text class="empty-s">{{sub}}</text>
+  <view wx:if="{{actionText}}" class="et-btn tap" bindtap="onAction">{{actionText}}</view>
+</view>

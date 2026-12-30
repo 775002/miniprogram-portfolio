@@ -1,0 +1,141 @@
+.ex {
+  padding: 10rpx 40rpx 60rpx;
+}
+
+.ex-desc {
+  padding: 18rpx 0 28rpx;
+  font-size: 27rpx;
+  line-height: 1.7;
+  letter-spacing: 1rpx;
+  color: var(--ink-2);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 6rpx;
+}
+
+.chips .chip {
+  margin: 0 14rpx 14rpx 0;
+}
+
+.sortbar {
+  display: flex;
+  align-items: center;
+  margin: 24rpx 0 6rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.cnt {
+  font-size: 20rpx;
+  letter-spacing: 1rpx;
+  color: var(--ink-3);
+}
+
+.sorts {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.sort {
+  font-size: 22rpx;
+  letter-spacing: 1rpx;
+  color: var(--ink-3);
+  padding: 4rpx 0;
+}
+
+.sort.on {
+  color: var(--ink);
+  border-bottom: 2rpx solid var(--clay);
+}
+
+.sort-dot {
+  margin: 0 14rpx;
+  font-size: 20rpx;
+  color: var(--line);
+}
+
+.it {
+  padding: 34rpx 0 32rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.it-top {
+  display: flex;
+  align-items: center;
+}
+
+.it-no {
+  font-size: 18rpx;
+  letter-spacing: 2rpx;
+  color: var(--ink-3);
+}
+
+.it-cat {
+  margin-left: 14rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 4rpx;
+  background: var(--paper-2);
+  font-size: 18rpx;
+  letter-spacing: 1rpx;
+  color: var(--ink-2);
+}
+
+.it-warm {
+  margin-left: auto;
+  font-size: 18rpx;
+  color: var(--ink-3);
+}
+
+.it-title {
+  margin-top: 16rpx;
+  font-size: 36rpx;
+  line-height: 1.42;
+  letter-spacing: 2rpx;
+  color: var(--ink);
+}
+
+.it-ex {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  line-height: 1.76;
+  color: var(--ink-2);
+}
+
+.it-meta {
+  margin-top: 14rpx;
+  font-size: 19rpx;
+  letter-spacing: 1rpx;
+  color: var(--ink-3);
+}
+
+.empty {
+  padding: 90rpx 0 40rpx;
+  text-align: center;
+}
+
+.empty-img {
+  width: 300rpx;
+  height: 300rpx;
+  opacity: 0.94;
+}
+
+.empty-t {
+  margin-top: 10rpx;
+  font-size: 27rpx;
+  letter-spacing: 1rpx;
+  color: var(--ink-2);
+}
+
+.empty-s {
+  margin-top: 10rpx;
+  font-size: 21rpx;
+  color: var(--ink-3);
+}
+
+.foot-space {
+  height: 40rpx;
+}

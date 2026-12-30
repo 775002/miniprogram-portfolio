@@ -1,0 +1,350 @@
+.mm {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 40rpx;
+}
+
+/* 飘着的小光点 */
+.mm-sparks {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sp {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.16;
+  animation: floaty 6s ease-in-out infinite;
+}
+
+.s1 { left: 8%; top: 16%; width: 14rpx; height: 14rpx; }
+.s2 { left: 82%; top: 8%; width: 10rpx; height: 10rpx; animation-delay: 1.2s; }
+.s3 { left: 70%; top: 34%; width: 18rpx; height: 18rpx; animation-delay: 2.4s; opacity: 0.1; }
+.s4 { left: 14%; top: 48%; width: 8rpx; height: 8rpx; animation-delay: 0.6s; }
+.s5 { left: 90%; top: 60%; width: 12rpx; height: 12rpx; animation-delay: 3.1s; }
+.s6 { left: 6%; top: 76%; width: 16rpx; height: 16rpx; animation-delay: 1.8s; opacity: 0.1; }
+
+.mm-hd {
+  position: relative;
+  z-index: 2;
+  padding-top: 46rpx;
+}
+
+.mm-t {
+  display: block;
+  font-size: 52rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+  color: var(--ink);
+}
+
+.mm-s {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+
+.mm-stage {
+  position: relative;
+  z-index: 2;
+  padding: 46rpx 56rpx 10rpx;
+}
+
+.mm-card {
+  position: relative;
+  background: var(--paper);
+  border-radius: 10rpx;
+  padding: 18rpx 18rpx 30rpx;
+  box-shadow: 0 22rpx 50rpx rgba(110, 80, 45, 0.16);
+  transform: translateY(24rpx) rotate(-2.4deg) scale(0.97);
+  opacity: 0;
+  transition: transform 0.52s cubic-bezier(0.2, 0.8, 0.25, 1), opacity 0.42s ease;
+}
+
+.mm-card.in {
+  transform: translateY(0) rotate(-1.2deg) scale(1);
+  opacity: 1;
+}
+
+.mm-tape {
+  position: absolute;
+  left: 50%;
+  top: -22rpx;
+  width: 150rpx;
+  height: 46rpx;
+  margin-left: -75rpx;
+  background: rgba(226, 196, 148, 0.55);
+  transform: rotate(-3deg);
+  border-radius: 4rpx;
+}
+
+.mm-img {
+  display: block;
+  width: 100%;
+  height: 380rpx;
+  border-radius: 4rpx;
+}
+
+.mm-veil {
+  position: absolute;
+  left: 18rpx;
+  top: 18rpx;
+  right: 18rpx;
+  height: 380rpx;
+  border-radius: 4rpx;
+  background: linear-gradient(180deg, rgba(40, 26, 12, 0.02) 40%, rgba(40, 26, 12, 0.45) 100%);
+}
+
+.mm-quote-bg {
+  position: relative;
+  height: 260rpx;
+  border-radius: 4rpx;
+  background: linear-gradient(140deg, var(--soft), var(--paper-2));
+  overflow: hidden;
+}
+
+.mm-q {
+  position: absolute;
+  left: 26rpx;
+  top: -10rpx;
+  font-size: 220rpx;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.18;
+}
+
+.mm-quote-line {
+  position: absolute;
+  left: 50%;
+  bottom: 40rpx;
+  width: 120rpx;
+  height: 2rpx;
+  margin-left: -60rpx;
+  background: var(--line-2);
+}
+
+.mm-body {
+  padding: 30rpx 16rpx 4rpx;
+}
+
+.mm-body.on-img {
+  padding-top: 26rpx;
+}
+
+.mm-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14rpx;
+}
+
+.mm-date {
+  font-size: 21rpx;
+  color: var(--ink-3);
+  letter-spacing: 2rpx;
+}
+
+.mm-mood {
+  margin-left: auto;
+  font-size: 20rpx;
+  color: var(--accent);
+  background: var(--soft);
+  padding: 2rpx 16rpx;
+  border-radius: 100rpx;
+}
+
+.mm-title {
+  display: block;
+  font-size: 38rpx;
+  line-height: 1.4;
+  color: var(--ink);
+  margin-bottom: 14rpx;
+}
+
+.mm-text {
+  display: block;
+  font-size: 26rpx;
+  line-height: 1.85;
+  color: var(--ink-2);
+}
+
+.mm-ops {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding: 40rpx 0 10rpx;
+}
+
+.mm-btn {
+  display: flex;
+  align-items: center;
+  height: 78rpx;
+  padding: 0 40rpx;
+  border-radius: 100rpx;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.mm-shuffle {
+  width: 26rpx;
+  height: 26rpx;
+  margin-right: 14rpx;
+  border: 2rpx solid var(--bg);
+  border-radius: 6rpx;
+  position: relative;
+}
+
+.mm-shuffle::before,
+.mm-shuffle::after {
+  content: "";
+  position: absolute;
+  left: 3rpx;
+  right: 3rpx;
+  height: 2rpx;
+  background: var(--bg);
+}
+
+.mm-shuffle::before { top: 7rpx; }
+.mm-shuffle::after { bottom: 7rpx; }
+
+.mm-btn text {
+  font-size: 26rpx;
+  letter-spacing: 2rpx;
+}
+
+.mm-wall {
+  position: relative;
+  z-index: 2;
+  margin-top: 44rpx;
+}
+
+.mm-wall-h {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 24rpx;
+}
+
+.mm-wall-t {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.mm-wall-n {
+  margin-left: auto;
+  font-size: 21rpx;
+  color: var(--ink-3);
+}
+
+.mm-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.mm-mini {
+  width: 48.6%;
+  margin-bottom: 20rpx;
+  padding: 24rpx 22rpx;
+  border-radius: 18rpx;
+  background: var(--paper);
+  border: 1rpx solid var(--line);
+  min-height: 210rpx;
+  transition: border-color 0.25s ease, transform 0.2s ease;
+}
+
+.mm-mini.on {
+  border-color: var(--accent);
+  box-shadow: 0 10rpx 26rpx rgba(160, 90, 50, 0.12);
+}
+
+.mm-mini-d {
+  display: block;
+  font-size: 19rpx;
+  color: var(--ink-3);
+  letter-spacing: 1rpx;
+  margin-bottom: 8rpx;
+}
+
+.mm-mini-t {
+  display: block;
+  font-size: 26rpx;
+  line-height: 1.45;
+  color: var(--ink);
+  margin-bottom: 8rpx;
+}
+
+.mm-mini-x {
+  font-size: 21rpx;
+  line-height: 1.62;
+  color: var(--ink-3);
+}
+
+.mm-end {
+  padding: 40rpx 0 20rpx;
+  text-align: center;
+  font-size: 23rpx;
+  color: var(--ink-3);
+  letter-spacing: 2rpx;
+}
+
+/* ================= 视觉升级 v2 ================= */
+
+.mm-t {
+  font-size: 54rpx;
+  letter-spacing: 8rpx;
+}
+
+.mm-card {
+  border-radius: 8rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 2rpx 6rpx rgba(110, 80, 45, 0.08), 0 28rpx 60rpx rgba(110, 80, 45, 0.2);
+}
+
+.dark .mm-card {
+  border-color: rgba(255, 246, 230, 0.06);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.3), 0 30rpx 64rpx rgba(0, 0, 0, 0.55);
+}
+
+.mm-card.in {
+  box-shadow: 0 2rpx 6rpx rgba(110, 80, 45, 0.08), 0 34rpx 70rpx rgba(110, 80, 45, 0.24);
+}
+
+.mm-img {
+  filter: saturate(0.94) contrast(1.03);
+}
+
+.mm-tape {
+  background: linear-gradient(90deg, rgba(228, 198, 150, 0.42), rgba(238, 214, 172, 0.62), rgba(228, 198, 150, 0.42));
+  box-shadow: 0 2rpx 6rpx rgba(110, 80, 45, 0.1);
+  z-index: 3;
+}
+
+.mm-title {
+  font-size: 40rpx;
+  letter-spacing: 1rpx;
+}
+
+.mm-text {
+  line-height: 1.88;
+  letter-spacing: 0.3rpx;
+}
+
+.mm-btn {
+  background: var(--ink);
+  box-shadow: 0 14rpx 32rpx rgba(30, 27, 22, 0.22);
+}
+
+.mm-btn text {
+  letter-spacing: 3rpx;
+}
+
+.mm-wall-t {
+  letter-spacing: 2rpx;
+}

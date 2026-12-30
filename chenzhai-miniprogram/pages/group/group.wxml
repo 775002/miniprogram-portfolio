@@ -1,0 +1,147 @@
+<view class="page gr">
+  <view class="stage">
+    <view class="gr-hd pad">
+      <view class="gr-hd-l">
+        <text class="gr-title serif">拼团</text>
+        <text class="gr-sub">同一批货，三个人分，价降一截</text>
+      </view>
+      <view class="gr-act glass" bindtap="openSheet">
+        <view class="gr-plus"></view>
+        <text>开个团</text>
+      </view>
+    </view>
+
+    <view class="pad">
+      <view class="gr-stat glass">
+        <view class="gr-stat-i">
+          <text class="gr-stat-n num">{{activeCount}}</text>
+          <text class="gr-stat-k">个团在拼</text>
+        </view>
+        <view class="gr-stat-sep"></view>
+        <view class="gr-stat-i">
+          <text class="gr-stat-n num">{{mine.length}}</text>
+          <text class="gr-stat-k">个我参与的</text>
+        </view>
+        <text class="gr-stat-tip">成团后统一配送到家</text>
+      </view>
+    </view>
+
+    <view class="sec">
+      <view class="sec-l">
+        <text class="sec-t">正在拼的团</text>
+        <text class="sec-s">差一个人也能成，别让团黄了</text>
+      </view>
+    </view>
+
+    <view class="pad gr-list">
+      <view wx:for="{{list}}" wx:key="id" class="gr-card paper {{item.joinedByMe ? 'mine' : ''}}">
+        <view class="gr-top" data-pid="{{item.pid}}" bindtap="goDetail">
+          <view class="gr-imgwrap">
+            <image class="gr-img" src="{{item.product.img}}" mode="aspectFill" />
+            <view class="gr-img-tag">{{item.product.badge}}</view>
+          </view>
+          <view class="gr-info">
+            <view class="gr-info-hd">
+              <text class="gr-name serif ellipsis">{{item.product.name}}</text>
+              <text class="gr-mine" wx:if="{{item.joinedByMe}}">我已参团</text>
+            </view>
+            <text class="gr-spec ellipsis">{{item.product.spec}} · {{item.product.origin}}</text>
+            <view class="gr-prow">
+              <view class="gr-price">
+                <text class="gr-y">¥</text>
+                <text class="gr-p num">{{item.priceText}}</text>
+                <text class="gr-size">/{{item.product.unit}}</text>
+              </view>
+              <text class="gr-orig num">单买 ¥{{item.product.priceText}}</text>
+            </view>
+            <text class="gr-saved">{{item.savedText}}</text>
+          </view>
+        </view>
+        <view class="gr-mid">
+          <view class="gr-slots">
+            <view wx:for="{{item.slots}}" wx:for-item="s" wx:for-index="si" wx:key="si" class="gr-slot {{s.filled ? 'on' : ''}}">
+              <image wx:if="{{s.filled}}" class="gr-ava" src="{{s.avatar}}" mode="aspectFill" />
+              <view wx:else class="gr-empty"><view class="gr-plus sm"></view></view>
+            </view>
+            <view class="gr-need" wx:if="{{item.need > 0}}">还差 <text class="num">{{item.need}}</text> 人</view>
+            <view class="gr-need full" wx:else>人齐了</view>
+          </view>
+          <view class="gr-timer {{item.urgent ? 'urgent' : ''}}">
+            <view class="gr-tdot"></view>
+            <text class="num">{{item.leftText}}</text>
+          </view>
+        </view>
+        <view class="gr-ft">
+          <text class="gr-size-note">{{item.size}} 人团 · 24 小时成团</text>
+          <view class="gr-join {{item.joinedByMe || item.full ? 'off' : ''}}" data-id="{{item.id}}" bindtap="join">
+            {{item.joinedByMe ? '等成团' : item.full ? '已满员' : '参团 ¥' + item.priceText}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="sec">
+      <view class="sec-l">
+        <text class="sec-t">怎么拼</text>
+      </view>
+    </view>
+    <view class="pad">
+      <view class="gr-rule">
+        <view class="gr-rule-i">
+          <view class="gr-rule-dot"></view>
+          <text>选一个团参进去，或者自己开一个，把链接甩给家人朋友。</text>
+        </view>
+        <view class="gr-rule-i">
+          <view class="gr-rule-dot"></view>
+          <text>24 小时内凑齐人，按拼团价结算；没凑齐自动原路退回。</text>
+        </view>
+        <view class="gr-rule-i">
+          <view class="gr-rule-dot"></view>
+          <text>成团后和当天批次一起分拣，第二天早上送到家门口。</text>
+        </view>
+      </view>
+    </view>
+    <view class="safe-b"></view>
+  </view>
+
+  <!-- 开团弹层 -->
+  <view class="sheet-mask {{sheet ? 'on' : ''}}" bindtap="closeSheet">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-grip"></view>
+      <view class="gr-sheet-hd">
+        <text class="sheet-t">选一样开团</text>
+        <text class="sheet-sub">开团后 24 小时内满 3 人成团，没成就原路退</text>
+      </view>
+      <view wx:for="{{list}}" wx:key="id" class="gr-pick" data-pid="{{item.pid}}" bindtap="start">
+        <image class="gr-pick-img" src="{{item.product.img}}" mode="aspectFill" />
+        <view class="gr-pick-mid">
+          <text class="gr-pick-name ellipsis">{{item.product.name}}</text>
+          <text class="gr-pick-sub">开团价 ¥{{item.priceText}} · {{item.size}} 人团</text>
+        </view>
+        <view class="gr-pick-btn">开团</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 成团光爆 -->
+  <view class="burst" wx:if="{{burst}}">
+    <view class="burst-rays"></view>
+    <view class="burst-ring b1"></view>
+    <view class="burst-ring b2"></view>
+    <view class="burst-ring b3"></view>
+    <view class="burst-card">
+      <view class="burst-check"><view class="burst-tick"></view></view>
+      <text class="burst-k">成团了</text>
+      <text class="burst-name serif">{{burstName}}</text>
+      <view class="burst-price">
+        <text class="burst-y">¥</text>
+        <text class="num">{{burstPrice}}</text>
+      </view>
+      <text class="burst-s">明天 08:00–10:00 送到 · 已加进配送单</text>
+      <view class="burst-btns">
+        <view class="btn btn-ghost btn-sm" bindtap="closeBurst">继续看看</view>
+        <view class="btn btn-leaf btn-sm" bindtap="goOrders">看订单</view>
+      </view>
+    </view>
+  </view>
+</view>

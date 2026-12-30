@@ -1,0 +1,55 @@
+<nav-bar title="拾光罐" />
+
+<view class="jp">
+
+  <view class="jp-head">
+    <view class="jp-l1 serif">你收好了</view>
+    <view class="jp-l2">
+      <text class="jp-n num">{{count}}</text>
+      <text class="jp-u">件好事</text>
+    </view>
+    <view class="jp-sub">{{subText}}</view>
+  </view>
+
+  <view class="jar-wrap" bindtap="shake">
+    <view class="jar {{shaking ? 'shaking' : ''}}">
+      <view class="jar-lid"></view>
+      <view class="jar-neck"></view>
+      <view class="jar-body">
+        <view class="glow" wx:for="{{dots}}" wx:key="index"
+              style="left:{{item.x}}%;top:{{item.y}}%;width:{{item.w}}rpx;height:{{item.w}}rpx;opacity:{{item.o}};animation-delay:{{item.d}}s"></view>
+        <view wx:if="{{count === 0}}" class="jar-tip">还 空 着</view>
+        <view class="jar-seal serif"><text>拾</text><text>光</text></view>
+      </view>
+      <view class="jar-shine"></view>
+    </view>
+    <view class="jar-hint">{{count ? '轻触摇一摇，随便翻一条' : '轻触摇一摇'}}</view>
+  </view>
+
+  <block wx:if="{{count > 0}}">
+    <view class="sec">
+      <view class="sec-dot"></view>
+      <text class="sec-title serif">罐子里的</text>
+      <text class="sec-more" bindtap="clearAll">全部倒掉</text>
+    </view>
+
+    <view class="items">
+      <view class="it" wx:for="{{items}}" wx:key="id">
+        <view class="it-l" data-id="{{item.id}}" bindtap="goDetail">
+          <view class="it-no num">第 {{item.idx}} 件</view>
+          <view class="it-t serif">{{item.title}}</view>
+          <view class="it-m">{{item.catName}} · {{item.dateText}}</view>
+        </view>
+        <view class="it-x" data-id="{{item.id}}" catchtap="take">取出</view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="empty">
+    <image class="empty-img" src="/images/empty.jpg" mode="aspectFit"></image>
+    <view class="empty-t">罐子还是空的</view>
+    <view class="empty-s">读到哪一条觉得暖，就把它收进来</view>
+    <view class="empty-btn" bindtap="goExplore">去逛一逛</view>
+  </view>
+
+</view>

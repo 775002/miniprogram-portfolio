@@ -1,0 +1,100 @@
+<view class="page ld has-tab">
+  <view class="stage">
+
+    <view class="ld-hd pad">
+      <picker mode="date" fields="month" value="{{month}}" bindchange="onMonth">
+        <view class="ld-month tap">
+          <text class="ld-month-t">{{monthTitle}}</text>
+          <view class="ld-caret"></view>
+        </view>
+      </picker>
+      <text class="ld-count">共 {{count}} 笔</text>
+    </view>
+
+    <view class="pad">
+      <view class="ld-sum">
+        <view class="ld-sum-i">
+          <text class="ld-sum-k">收入</text>
+          <text class="ld-sum-v num in">+{{summary.incomeText}}</text>
+        </view>
+        <view class="ld-sum-i">
+          <text class="ld-sum-k">支出</text>
+          <text class="ld-sum-v num out">-{{summary.expenseText}}</text>
+        </view>
+        <view class="ld-sum-i">
+          <text class="ld-sum-k">结余</text>
+          <text class="ld-sum-v num">{{summary.balanceText}}</text>
+        </view>
+      </view>
+
+      <view class="ld-filter">
+        <view class="ld-seg">
+          <view class="ld-seg-i {{type === 'all' ? 'on' : ''}}" data-v="all" bindtap="onType">全部</view>
+          <view class="ld-seg-i {{type === 'out' ? 'on' : ''}}" data-v="out" bindtap="onType">支出</view>
+          <view class="ld-seg-i {{type === 'in' ? 'on' : ''}}" data-v="in" bindtap="onType">收入</view>
+        </view>
+        <view class="ld-sort tap" bindtap="toggleSort">
+          <text>{{sort === 'time' ? '按时间' : '按金额'}}</text>
+          <view class="ld-sort-ico"></view>
+        </view>
+      </view>
+      <view class="ld-hint">左滑删除，右滑编辑，长按也能唤出菜单</view>
+    </view>
+
+    <block wx:if="{{!loading && !empty}}">
+      <view class="pad" wx:for="{{groups}}" wx:key="date" wx:for-index="gi" wx:for-item="g">
+        <view class="ld-day">
+          <view class="row">
+            <text class="ld-day-t">{{g.label}}</text>
+            <text class="ld-day-w">{{g.weekday}}</text>
+          </view>
+          <text class="ld-day-s num">{{g.totalLabel}}</text>
+        </view>
+
+        <view class="ld-wrap" wx:for="{{g.items}}" wx:key="id" wx:for-index="ii" wx:for-item="b">
+          <view class="ld-acts">
+            <view class="ld-act ld-act-edit tap" data-id="{{b.id}}" bindtap="onEdit">编辑</view>
+            <view class="ld-act ld-act-del tap" data-id="{{b.id}}" bindtap="onDel">删除</view>
+          </view>
+          <view class="ld-item {{b.type}}" style="transform: translateX({{b.dx}}px)"
+                data-id="{{b.id}}" data-gi="{{gi}}" data-ii="{{ii}}"
+                bindtouchstart="swStart" bindtouchmove="swMove" bindtouchend="swEnd" bindtouchcancel="swEnd"
+                bindtap="onItemTap" bindlongpress="onLongPress">
+            <image class="ld-ico" src="{{b.icon}}" mode="aspectFit"></image>
+            <view class="ld-mid">
+              <view class="row">
+                <text class="ld-n ellipsis">{{b.note}}</text>
+                <text class="ld-auto" wx:if="{{b.auto}}">周期</text>
+              </view>
+              <text class="ld-s">{{b.catName}} · {{b.byName}} · {{b.time}}</text>
+            </view>
+            <view class="ld-right">
+              <text class="ld-a num {{b.type}}">{{b.sign}}{{b.amountText}}</text>
+              <text class="ld-book">{{b.bookName}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="ld-pad-end"></view>
+    </block>
+
+    <view class="empty-box" wx:if="{{!loading && empty}}">
+      <view class="ld-empty-orb">
+        <view class="ld-empty-ring"></view>
+      </view>
+      <text class="empty-t">这个月还没有记一笔</text>
+      <text class="empty-s">点右下角的按钮，或者换个月份看看</text>
+      <view class="btn btn-main sm-btn ld-empty-btn tap" bindtap="goAdd">记第一笔</view>
+    </view>
+
+    <view wx:if="{{loading}}">
+      <view class="pad">
+        <view class="sk ld-sk"></view>
+        <view class="sk ld-sk"></view>
+        <view class="sk ld-sk"></view>
+      </view>
+    </view>
+  </view>
+
+  <fast-add />
+</view>

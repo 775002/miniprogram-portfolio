@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "文章",
+  "usingComponents": {
+    "post-body": "../../components/post-body/post-body",
+    "comment-list": "../../components/comment-list/comment-list",
+    "empty-tip": "../../components/empty-tip/empty-tip"
+  }
+}

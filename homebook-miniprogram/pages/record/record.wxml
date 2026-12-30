@@ -1,0 +1,111 @@
+<view class="page rc">
+  <view class="stage rc-body">
+
+    <view class="rc-top">
+      <view class="rc-seg">
+        <view class="rc-seg-i out {{type === 'out' ? 'on' : ''}}" data-v="out" bindtap="setType">支出</view>
+        <view class="rc-seg-i in {{type === 'in' ? 'on' : ''}}" data-v="in" bindtap="setType">收入</view>
+      </view>
+      <text class="rc-del tap" wx:if="{{editing}}" bindtap="remove">删除这笔</text>
+    </view>
+
+    <view class="rc-amt {{type}}">
+      <text class="rc-amt-y">¥</text>
+      <text class="rc-amt-v num {{amount === '' ? 'zero' : ''}}">{{amountText}}</text>
+      <view class="rc-caret"></view>
+    </view>
+    <view class="rc-sub">{{catName || '还没选分类'}} · {{dateLabel}} · {{bookName}}</view>
+
+    <view class="rc-smart" wx:if="{{smart}}">
+      <view class="rc-smart-dot"></view>
+      <text class="rc-smart-t">{{smart}}</text>
+      <text class="rc-smart-x" bindtap="clearSmart">收起</text>
+    </view>
+
+    <scroll-view scroll-y class="rc-cats">
+      <view class="rc-grid">
+        <view class="rc-cat {{cat === c.id ? 'on' : ''}}" wx:for="{{cats}}" wx:key="id" data-id="{{c.id}}" bindtap="pickCat">
+          <image class="rc-cat-i" src="/images/cat/{{c.id}}.png" mode="aspectFit"></image>
+          <text class="rc-cat-n">{{c.name}}</text>
+        </view>
+      </view>
+      <view class="rc-grid-end"></view>
+    </scroll-view>
+
+    <view class="rc-meta">
+      <view class="rc-chips">
+        <view class="rc-chip {{date === q.date ? 'on' : ''}}" wx:for="{{quick}}" wx:for-item="q" wx:key="date" data-d="{{q.date}}" bindtap="pickDate">{{q.label}}</view>
+        <picker mode="date" value="{{date}}" bindchange="onDate">
+          <view class="rc-chip">选日期</view>
+        </picker>
+      </view>
+      <view class="rc-note-row">
+        <input class="rc-note" value="{{note}}" placeholder="加点备注，比如“楼下面馆”" placeholder-class="rc-ph" bindinput="onNote" maxlength="24" confirm-type="done"></input>
+      </view>
+      <scroll-view scroll-x class="rc-books">
+        <view class="rc-book {{book === b.id ? 'on' : ''}}" wx:for="{{books}}" wx:for-item="b" wx:key="id" data-id="{{b.id}}" bindtap="pickBook">{{b.name}}</view>
+      </scroll-view>
+    </view>
+
+    <view class="rc-ai">
+      <view class="rc-ai-btn {{rec ? 'rec' : ''}}" bindtouchstart="voiceStart" bindtouchend="voiceEnd" catchtouchcancel="voiceEnd">
+        <view class="rc-mic"></view>
+        <text>{{rec ? '正在听…' : '按住说话'}}</text>
+      </view>
+      <view class="rc-ai-btn" bindtap="scan">
+        <view class="rc-scan-ico"></view>
+        <text>扫小票</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="rc-pad">
+    <view class="rc-keys">
+      <view class="rc-key" data-k="1" bindtap="key">1</view>
+      <view class="rc-key" data-k="2" bindtap="key">2</view>
+      <view class="rc-key" data-k="3" bindtap="key">3</view>
+      <view class="rc-key fn" data-k="del" bindtap="key">⌫</view>
+      <view class="rc-key" data-k="4" bindtap="key">4</view>
+      <view class="rc-key" data-k="5" bindtap="key">5</view>
+      <view class="rc-key" data-k="6" bindtap="key">6</view>
+      <view class="rc-key fn" data-k="clear" bindtap="key">清</view>
+      <view class="rc-key" data-k="7" bindtap="key">7</view>
+      <view class="rc-key" data-k="8" bindtap="key">8</view>
+      <view class="rc-key" data-k="9" bindtap="key">9</view>
+      <view class="rc-key save" bindtap="save">
+        <text class="rc-key-save-t">保存</text>
+      </view>
+      <view class="rc-key fn" data-k="today" bindtap="key">今</view>
+      <view class="rc-key" data-k="0" bindtap="key">0</view>
+      <view class="rc-key" data-k="." bindtap="key">.</view>
+    </view>
+  </view>
+
+  <!-- 小票识别过程 -->
+  <view class="sc" wx:if="{{scanning}}" bindtap="closeScan">
+    <view class="sc-card">
+      <view class="sc-imgwrap">
+        <image class="sc-img" src="/images/art/receipt.jpg" mode="widthFix"></image>
+        <view class="sc-line"></view>
+        <view class="sc-frame"></view>
+      </view>
+      <text class="sc-t">正在识别小票…</text>
+      <text class="sc-s">OCR 行项目 → 合计 / 分类</text>
+    </view>
+  </view>
+
+  <!-- 保存成功：金币掉落 -->
+  <view class="done" wx:if="{{saving}}">
+    <view class="done-card">
+      <view class="done-circle">
+        <view class="done-check"></view>
+      </view>
+      <text class="done-t">已记下</text>
+      <text class="done-s">{{type === 'in' ? '这笔收入' : '这笔支出'}}已经进账本</text>
+      <view class="coin c1"></view>
+      <view class="coin c2"></view>
+      <view class="coin c3"></view>
+      <view class="coin c4"></view>
+    </view>
+  </view>
+</view>

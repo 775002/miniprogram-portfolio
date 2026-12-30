@@ -1,0 +1,35 @@
+<view class="oc glass edge tap" bindtap="open">
+  <view class="oc-top">
+    <view class="oc-status" style="color:{{item.statusColor}};border-color:{{item.statusColor}}">
+      <view class="oc-dot" style="background:{{item.statusColor}};box-shadow:0 0 12rpx {{item.statusColor}}"></view>
+      <text>{{item.statusText}}</text>
+    </view>
+    <text class="oc-no mono">{{item.no}}</text>
+  </view>
+
+  <view class="oc-route">
+    <view class="oc-end">
+      <text class="oc-city">{{item.fromShort}}</text>
+      <text class="oc-tag">寄</text>
+    </view>
+    <view class="oc-track">
+      <view class="oc-track-bg"></view>
+      <view class="oc-track-fill" style="width:{{item.percent}}%;background:{{item.statusColor}}"></view>
+      <view wx:if="{{item.percent > 0}}" class="oc-track-head" style="left:{{item.percent}}%;background:{{item.statusColor}}"></view>
+    </view>
+    <view class="oc-end right">
+      <text class="oc-city">{{item.toShort}}</text>
+      <text class="oc-tag to">收</text>
+    </view>
+  </view>
+
+  <view class="oc-to">
+    <text class="oc-name">{{item.to.name}}</text>
+    <text class="oc-detail ellipsis">{{item.to.detail}}</text>
+  </view>
+
+  <view class="oc-foot">
+    <text class="oc-item ellipsis">{{item.item.name}} · {{item.item.weight}}kg</text>
+    <text class="oc-eta" style="color:{{item.statusColor}}">{{item.status === 'signed' ? '已送达' : (item.status === 'canceled' ? '已取消' : item.etaText)}}</text>
+  </view>
+</view>

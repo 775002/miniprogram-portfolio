@@ -1,0 +1,66 @@
+<view class="page em">
+  <view class="stage">
+    <view class="pad em-hd">
+      <text class="em-k">MOOD TICKET</text>
+      <text class="em-t">今天的心情</text>
+      <text class="em-s">不用说得太清楚，选一个颜色就够</text>
+    </view>
+
+    <view class="pad">
+      <!-- 画签 -->
+      <view class="em-card glass hot {{swapping ? 'swapping' : ''}}">
+        <view class="em-orb-wrap">
+          <view class="em-orb-ring spin"></view>
+          <view class="em-orb breathe" style="background: radial-gradient(circle at 36% 30%, #FFFFFF, {{mood.color}})"></view>
+          <text class="em-orb-en">{{mood.en}}</text>
+        </view>
+
+        <text class="em-name">{{mood.name}}</text>
+        <text class="em-sub">{{mood.sub}}</text>
+
+        <view class="em-quote">“{{mood.quote}}”</view>
+
+        <view class="em-info row">
+          <view class="em-info-i col">
+            <text class="em-info-k">配色</text>
+            <view class="row em-dots">
+              <view wx:for="{{colors}}" wx:key="hex" class="em-dot" style="background: {{item.hex}}"></view>
+            </view>
+            <text class="em-info-v">{{colorNames}}</text>
+          </view>
+          <view class="em-info-sep"></view>
+          <view class="em-info-i col">
+            <text class="em-info-k">推荐笔刷</text>
+            <text class="em-info-v">{{brushName}}</text>
+          </view>
+          <view class="em-info-sep"></view>
+          <view class="em-info-i col">
+            <text class="em-info-k">推荐场景</text>
+            <text class="em-info-v">{{sceneName}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 五张画签 -->
+      <view class="em-pick row">
+        <view
+          wx:for="{{moods}}"
+          wx:key="id"
+          class="em-pick-i tap {{mood.id === item.id ? 'on' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="pick"
+        >
+          <view class="em-pick-dot" style="background: {{item.color}}"></view>
+          <text class="em-pick-n">{{item.name}}</text>
+        </view>
+      </view>
+
+      <view class="em-acts row">
+        <view class="btn btn-ghost em-act tap" bindtap="draw">换一张</view>
+        <view class="btn btn-main em-act em-go tap" bindtap="go">带着它去画</view>
+      </view>
+
+      <text class="em-foot">画签会替你选好配色、笔刷和场景，进入画板后都能再改</text>
+    </view>
+  </view>
+</view>

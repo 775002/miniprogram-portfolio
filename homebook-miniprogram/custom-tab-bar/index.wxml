@@ -1,0 +1,8 @@
+<view class="dock {{hidden ? 'hide' : ''}}">
+  <view class="dock-item {{selected === index ? 'on' : ''}}" wx:for="{{list}}" wx:key="pagePath" data-i="{{index}}" bindtap="select">
+    <view class="dock-ico-wrap">
+      <image class="dock-ico" src="/images/tab/{{item.icon}}-{{selected === index ? 'on' : 'off'}}.png" mode="aspectFit"></image>
+    </view>
+    <text class="dock-txt">{{item.text}}</text>
+  </view>
+</view>

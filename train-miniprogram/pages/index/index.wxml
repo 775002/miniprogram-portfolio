@@ -1,0 +1,216 @@
+<view class="page">
+
+  <!-- ================= 顶部主视觉 ================= -->
+  <view class="hero">
+    <image class="hero-img" src="/images/hero.jpg" mode="aspectFill" />
+    <view class="hero-mask"></view>
+    <view class="hero-inner">
+      <text class="greet">{{greet}}</text>
+      <text class="greet-sub">今天想坐哪趟车？</text>
+      <view class="hero-row">
+        <view class="hero-badge">
+          <text class="hb-dot"></text>
+          <text class="hb-txt">全国 2800+ 车站实时余票</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ================= 查票卡片 ================= -->
+  <view class="search-card fade-up">
+    <view class="od">
+      <view class="st" bindtap="openPicker" data-type="from">
+        <text class="st-name">{{from}}</text>
+        <text class="st-label">出发站</text>
+      </view>
+
+      <view class="swap {{swapped ? 'spin' : ''}}" bindtap="swapStation">
+        <view class="swap-bg"></view>
+        <text class="swap-txt">⇄</text>
+      </view>
+
+      <view class="st right" bindtap="openPicker" data-type="to">
+        <text class="st-name">{{to}}</text>
+        <text class="st-label">到达站</text>
+      </view>
+    </view>
+
+    <view class="od-rule"></view>
+
+    <scroll-view class="date-bar" scroll-x show-scrollbar="{{false}}" enhanced>
+      <view
+        class="date-item {{item.active ? 'on' : ''}} {{item.isWeekend ? 'weekend' : ''}}"
+        wx:for="{{days}}"
+        wx:key="date"
+        bindtap="chooseDate"
+        data-date="{{item.date}}"
+      >
+        <text class="d-top">{{item.isToday ? '今天' : item.week}}</text>
+        <text class="d-md">{{item.month}}/{{item.day}}</text>
+        <text class="d-price">{{item.count ? '¥' + item.minPrice : '无车'}}</text>
+      </view>
+    </scroll-view>
+
+    <view class="search-btn" bindtap="search">
+      <text class="sb-main">查询车票</text>
+      <text class="sb-sub">{{from}} 至 {{to}} · {{dateLabel}}</text>
+    </view>
+  </view>
+
+  <!-- ================= 快捷入口 ================= -->
+  <view class="quick">
+    <view
+      class="q-item"
+      wx:for="{{quickEntries}}"
+      wx:key="key"
+      bindtap="tapQuick"
+      data-key="{{item.key}}"
+    >
+      <view class="q-icon q-{{item.key}}">
+        <text class="q-glyph">{{item.key === 'single' ? '→' : item.key === 'return' ? '⇄' : item.key === 'transfer' ? '⇉' : 'A'}}</text>
+      </view>
+      <text class="q-name">{{item.name}}</text>
+      <text class="q-sub">{{item.sub}}</text>
+    </view>
+  </view>
+
+  <!-- ================= 即将出行 ================= -->
+  <view class="sec" wx:if="{{trip}}">
+    <view class="sec-head">
+      <text class="sec-t">即将出行</text>
+      <text class="sec-more" bindtap="goTrips">全部行程 ›</text>
+    </view>
+
+    <view class="trip-card fade-up" bindtap="openTrip">
+      <view class="tc-top">
+        <view class="tc-left">
+          <text class="tc-code">{{trip.trainCode}}</text>
+          <text class="tc-type">{{trip.type}}</text>
+        </view>
+        <view class="tc-badge">待出行</view>
+      </view>
+
+      <view class="tc-main">
+        <view class="tc-end">
+          <text class="tc-time mono">{{trip.depart}}</text>
+          <text class="tc-name">{{trip.from}}</text>
+        </view>
+
+        <view class="tc-mid">
+          <text class="tc-dur">{{trip.duration}}</text>
+          <view class="tc-bar">
+            <view class="tc-dot"></view>
+            <view class="tc-dash"></view>
+            <view class="tc-arrow"></view>
+          </view>
+          <text class="tc-date">{{trip.dateText}}</text>
+        </view>
+
+        <view class="tc-end right">
+          <text class="tc-time mono">{{trip.arrive}}</text>
+          <text class="tc-name">{{trip.to}}</text>
+        </view>
+      </view>
+
+      <view class="tc-foot">
+        <text class="tc-count">{{trip.countdown.text}}</text>
+        <text class="tc-seat">{{trip.seatType}} · {{trip.carriage}}车{{trip.seatNo}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ================= 热门线路 ================= -->
+  <view class="sec">
+    <view class="sec-head">
+      <text class="sec-t">热门线路</text>
+      <text class="sec-more">今日起售</text>
+    </view>
+
+    <view class="hot-grid">
+      <view
+        class="hot"
+        wx:for="{{hotLines}}"
+        wx:key="index"
+        bindtap="tapHotLine"
+        data-index="{{index}}"
+      >
+        <view class="hot-od">
+          <text class="hot-city">{{item.from}}</text>
+          <text class="hot-arrow">→</text>
+          <text class="hot-city">{{item.to}}</text>
+        </view>
+        <view class="hot-meta">
+          <text class="hot-price mono">¥{{item.price}}</text>
+          <text class="hot-count">{{item.count}} 趟</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ================= 出行服务 ================= -->
+  <view class="sec">
+    <view class="sec-head">
+      <text class="sec-t">出行服务</text>
+    </view>
+
+    <view class="service-card">
+      <view
+        class="sv"
+        wx:for="{{services}}"
+        wx:key="key"
+        bindtap="tapService"
+        data-key="{{item.key}}"
+        data-title="{{item.title}}"
+      >
+        <view class="sv-icon sv-{{item.key}}">
+          <text class="sv-glyph">{{item.key === 'gt' ? '签' : item.key === 'tk' ? '退' : item.key === 'ps' ? '证' : '寻'}}</text>
+        </view>
+        <text class="sv-title">{{item.title}}</text>
+        <text class="sv-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot-tip">
+    <text>数据为演示所用 · 实际以 12306 为准</text>
+  </view>
+</view>
+
+<!-- ================= 车站选择 ================= -->
+<view class="sheet-mask {{pickerShow ? 'on' : ''}}" bindtap="closePicker"></view>
+
+<view class="sheet {{pickerShow ? 'on' : ''}}">
+  <view class="sheet-bar"></view>
+  <view class="sheet-head">
+    <text class="sheet-title">{{pickerType === 'from' ? '选择出发站' : '选择到达站'}}</text>
+    <view class="sheet-close" bindtap="closePicker">
+      <text>✕</text>
+    </view>
+  </view>
+
+  <view class="sheet-search">
+    <text class="ss-icon">⌕</text>
+    <input
+      class="ss-input"
+      placeholder="城市名 / 拼音首字母，如 bj"
+      placeholder-class="ss-ph"
+      value="{{keyword}}"
+      bindinput="onKeyword"
+      confirm-type="search"
+    />
+  </view>
+
+  <scroll-view class="station-scroll" scroll-y>
+    <view class="st-group" wx:for="{{stationList}}" wx:key="name" bindtap="chooseStation" data-name="{{item.name}}">
+      <view class="st-row">
+        <text class="st-row-name">{{item.name}}</text>
+        <text class="st-row-city">{{item.city}}</text>
+      </view>
+      <text class="st-row-arrow">›</text>
+    </view>
+    <view class="st-empty" wx:if="{{!stationList.length}}">
+      <text>没有找到该车站</text>
+    </view>
+    <view class="safe-bottom"></view>
+  </scroll-view>
+</view>

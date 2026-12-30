@@ -1,0 +1,139 @@
+<view class="page moments-page">
+  <view class="nav" style="padding-top:{{statusBarHeight}}px">
+    <view class="nav-inner">
+      <text class="nav-en">OUR STORY</text>
+      <text class="nav-cn">美好时光</text>
+    </view>
+  </view>
+
+  <!-- 视频播放器 -->
+  <view class="player">
+    <video
+      id="story"
+      class="video"
+      src="{{videoSrc}}"
+      poster="{{poster}}"
+      object-fit="cover"
+      controls="{{false}}"
+      show-center-play-btn="{{false}}"
+      show-play-btn="{{false}}"
+      show-fullscreen-btn="{{false}}"
+      show-progress="{{false}}"
+      enable-progress-gesture="{{false}}"
+      autoplay="{{false}}"
+      loop="{{false}}"
+      bindplay="onPlay"
+      bindpause="onPause"
+      bindended="onEnded"
+      bindwaiting="onWaiting"
+      bindtimeupdate="onTimeUpdate"
+    ></video>
+
+    <view class="video-veil"></view>
+
+    <!-- 中央播放键 -->
+    <view class="big-play {{playing ? 'hide' : ''}}" bindtap="togglePlay">
+      <view class="bp-ring"></view>
+      <view class="bp-tri" wx:if="{{!ended}}"></view>
+      <view class="bp-replay" wx:else>
+        <text class="bp-replay-icon">↻</text>
+      </view>
+    </view>
+
+    <!-- 底部控制条 -->
+    <view class="controls">
+      <view class="ctrl-row">
+        <view class="ctrl-btn" bindtap="togglePlay">
+          <text class="ctrl-icon">{{playing ? '❚❚' : '▶'}}</text>
+        </view>
+        <view class="time">{{currentText}}</view>
+        <view class="slider-wrap">
+          <slider
+            class="slider"
+            min="0"
+            max="{{duration}}"
+            value="{{currentTime}}"
+            step="0.1"
+            block-size="14"
+            activeColor="#F2D9CF"
+            backgroundColor="rgba(255,255,255,0.28)"
+            bindchanging="onSeeking"
+            bindchange="onSeek"
+          />
+        </view>
+        <view class="time">{{durationText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 当前章节说明 -->
+  <view class="now">
+    <view class="now-tag">
+      <view class="now-pulse"></view>
+      <text class="now-year serif">{{chapters[activeChapter].year}}</text>
+    </view>
+    <text class="now-title serif">{{chapters[activeChapter].title}}</text>
+    <text class="now-desc">{{activeDesc}}</text>
+  </view>
+
+  <!-- 章节时间轴 -->
+  <scroll-view class="chap-scroll" scroll-x show-scrollbar="{{false}}">
+    <view class="chap-inner">
+      <view
+        class="chap {{activeChapter === index ? 'on' : ''}}"
+        wx:for="{{chapters}}"
+        wx:key="year"
+        data-index="{{index}}"
+        bindtap="jumpChapter"
+      >
+        <text class="chap-year serif">{{item.year}}</text>
+        <view class="chap-dot"></view>
+        <text class="chap-name">{{item.title}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="divider-dot">✦</view>
+
+  <!-- 历程列表 -->
+  <view class="timeline">
+    <view class="tl-head">
+      <text class="sec-en">MILESTONES</text>
+      <text class="sec-cn serif">我 们 的 里 程 碑</text>
+    </view>
+
+    <view
+      class="tl-item {{activeChapter === index ? 'on' : ''}}"
+      wx:for="{{chapters}}"
+      wx:key="year"
+      data-index="{{index}}"
+      bindtap="jumpChapter"
+    >
+      <view class="tl-left">
+        <text class="tl-year serif">{{item.year}}</text>
+        <view class="tl-axis">
+          <view class="tl-dot"></view>
+          <view class="tl-line" wx:if="{{index !== chapters.length - 1}}"></view>
+        </view>
+      </view>
+      <view class="tl-body">
+        <text class="tl-title serif">{{item.title}}</text>
+        <text class="tl-desc">{{item.desc}}</text>
+        <view class="tl-play {{activeChapter === index ? 'show' : ''}}">
+          <text>正在播放</text>
+          <view class="tp-bars">
+            <view class="bar b1"></view>
+            <view class="bar b2"></view>
+            <view class="bar b3"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="end-card" bindtap="goGuest">
+    <text class="ec-t serif">故事还在继续</text>
+    <text class="ec-s">下一章，希望有你 —— 来留下祝福吧</text>
+    <view class="ec-btn">写 下 祝 福 ›</view>
+  </view>
+</view>

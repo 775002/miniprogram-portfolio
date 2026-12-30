@@ -1,0 +1,76 @@
+<view class="page tech wp">
+
+  <view wx:if="{{loading}}" class="wp-loading">
+    <view class="sk wp-sk1"></view>
+    <view class="sk wp-sk2"></view>
+    <view class="sk wp-sk3"></view>
+  </view>
+
+  <block wx:else>
+    <view class="wp-hero">
+      <image class="wp-img" src="{{work.cover}}" mode="aspectFill" style="transform: translate3d(0, {{shift}}px, 0) scale(1.05)"></image>
+      <view class="wp-hero-shade"></view>
+      <view class="wp-hero-hud mono">
+        <text>CASE / {{work.indexText}}</text>
+        <text>{{work.year}}</text>
+      </view>
+      <text class="wp-glyph serif">{{work.glyph}}</text>
+      <view class="wp-hero-t">
+        <text class="wp-name">{{work.name}}</text>
+        <text class="wp-en mono">{{work.en}}</text>
+      </view>
+    </view>
+
+    <view class="wp-body">
+      <text class="wp-brief">{{work.brief}}</text>
+
+      <view class="wp-stack">
+        <text wx:for="{{work.stack}}" wx:key="index" class="wp-chip mono">{{item}}</text>
+      </view>
+
+      <view class="wp-metrics">
+        <view wx:for="{{work.metrics}}" wx:key="index" class="wp-m">
+          <text class="wp-mv num">{{item.v}}</text>
+          <text class="wp-mk">{{item.k}}</text>
+        </view>
+      </view>
+
+      <view class="wp-sec">
+        <view class="wp-sec-h">
+          <text class="wp-sec-i mono">01</text>
+          <text class="wp-sec-t">为什么做它</text>
+          <view class="wp-sec-line"></view>
+        </view>
+        <post-body blocks="{{work.story}}"></post-body>
+      </view>
+
+      <view class="wp-sec">
+        <view class="wp-sec-h">
+          <text class="wp-sec-i mono">02</text>
+          <text class="wp-sec-t">做了哪些</text>
+          <view class="wp-sec-line"></view>
+        </view>
+        <view wx:for="{{work.highlights}}" wx:key="index" class="wp-hi">
+          <text class="wp-hi-n mono">0{{index + 1}}</text>
+          <text class="wp-hi-t">{{item}}</text>
+        </view>
+      </view>
+
+      <view class="wp-next tap" data-id="{{work.next.id}}" bindtap="goNext">
+        <text class="wp-next-k mono">NEXT CASE</text>
+        <view class="wp-next-row">
+          <image class="wp-next-img" src="{{work.next.cover}}" mode="aspectFill"></image>
+          <view class="wp-next-m">
+            <text class="wp-next-n">{{work.next.name}}</text>
+            <text class="wp-next-b clamp2">{{work.next.brief}}</text>
+          </view>
+          <view class="wp-next-ar"></view>
+        </view>
+      </view>
+
+      <view class="wp-end">
+        <text class="mono">— END OF CASE —</text>
+      </view>
+    </view>
+  </block>
+</view>

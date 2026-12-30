@@ -1,0 +1,60 @@
+.dt-stage { padding-top: 34rpx; padding-bottom: 80rpx; }
+.dt-hero {
+  position: relative;
+  padding: 40rpx 30rpx 34rpx;
+  border-radius: 44rpx;
+  background: rgba(255, 253, 249, 0.94);
+  border: 1rpx solid var(--line);
+  box-shadow: var(--sh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+.dt-hero-glow {
+  position: absolute;
+  top: -160rpx;
+  width: 460rpx;
+  height: 300rpx;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(217, 174, 106, 0.22), rgba(217, 174, 106, 0));
+}
+.dt-ico { width: 128rpx; height: 128rpx; position: relative; }
+.dt-cat { font-size: 24rpx; color: var(--sub); margin-top: 20rpx; letter-spacing: 1rpx; }
+.dt-amt { display: flex; align-items: baseline; margin-top: 12rpx; color: var(--ink); }
+.dt-amt.in { color: var(--green2); }
+.dt-amt.out { color: var(--clay2); }
+.dt-sign { font-size: 40rpx; margin-right: 4rpx; }
+.dt-y { font-size: 34rpx; margin-right: 6rpx; }
+.dt-v { font-size: 80rpx; font-weight: 600; letter-spacing: -1rpx; line-height: 1.1; }
+.dt-tag { margin-left: 12rpx; }
+.dt-note { font-size: 26rpx; color: var(--ink2); margin-top: 22rpx; }
+
+.dt-card {
+  margin-top: 24rpx;
+  padding: 8rpx 28rpx;
+  background: rgba(255, 253, 249, 0.94);
+  border: 1rpx solid var(--line);
+  border-radius: 36rpx;
+  box-shadow: var(--sh);
+}
+.dt-row { display: flex; align-items: center; justify-content: space-between; padding: 24rpx 0; border-bottom: 1rpx solid var(--line); }
+.dt-row:last-child { border-bottom: none; }
+.dt-k { font-size: 24rpx; color: var(--sub); }
+.dt-v-s { font-size: 26rpx; color: var(--ink); }
+
+.dt-acts { display: flex; margin-top: 34rpx; }
+.dt-btn { flex: 1; }
+.dt-btn + .dt-btn { margin-left: 20rpx; }
+.dt-del { color: var(--red); }
+.dt-hint { display: block; text-align: center; font-size: 20rpx; color: var(--dim); margin-top: 22rpx; }
+.dt-miss-orb {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #E3D3BE 0%, #CBB498 80%);
+  box-shadow: 0 16rpx 34rpx rgba(170, 140, 110, 0.24);
+}
+.dt-back { margin-top: 30rpx; }
+.dt-sk { height: 320rpx; border-radius: 40rpx; }
+.dt-sk2 { height: 340rpx; border-radius: 36rpx; margin-top: 24rpx; }

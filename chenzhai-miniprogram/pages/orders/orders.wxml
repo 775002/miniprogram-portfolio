@@ -1,0 +1,111 @@
+<view class="page od">
+  <view class="stage">
+    <view class="od-hd pad">
+      <text class="od-title serif">我的订单</text>
+      <text class="od-sub">按送达时间排 · 共 {{total}} 笔</text>
+    </view>
+
+    <view class="od-tabs pad">
+      <view wx:for="{{tabs}}" wx:key="key" class="od-tab {{status === item.key ? 'on' : ''}}" data-k="{{item.key}}" bindtap="pickTab">
+        <text>{{item.label}}</text>
+        <text class="od-tab-n num" wx:if="{{item.count}}">{{item.count}}</text>
+      </view>
+    </view>
+
+    <!-- 配送中 -->
+    <view class="pad" wx:if="{{showActive && active}}">
+      <view class="od-live paper rim">
+        <view class="od-live-hd">
+          <view class="od-live-l">
+            <text class="od-live-k">配送中</text>
+            <text class="od-live-t serif">{{active.courier}}正往你家骑</text>
+          </view>
+          <view class="od-eta">
+            <text class="od-eta-n num">{{active.eta}}</text>
+            <text class="od-eta-l">预计送达</text>
+          </view>
+        </view>
+        <view class="od-mapwrap">
+          <canvas type="2d" id="routeMap" class="od-map"></canvas>
+          <view class="od-map-chip">
+            <view class="od-map-dot"></view>
+            <text>距你 1.2 公里 · 保温箱 4℃</text>
+          </view>
+        </view>
+        <view class="od-steps">
+          <view wx:for="{{active.steps}}" wx:key="label" class="od-step {{item.state}}">
+            <view class="od-step-rail">
+              <view class="od-step-dot"></view>
+              <view class="od-step-line" wx:if="{{index < active.steps.length - 1}}"></view>
+            </view>
+            <view class="od-step-mid">
+              <text class="od-step-l">{{item.label}}</text>
+              <text class="od-step-n">{{item.note}}</text>
+            </view>
+            <text class="od-step-t num">{{item.t}}</text>
+          </view>
+        </view>
+        <view class="od-live-foot">
+          <view class="od-courier">
+            <view class="od-courier-ava">陈</view>
+            <view class="od-courier-mid">
+              <text class="od-courier-n">{{active.courier}}</text>
+              <text class="od-courier-s">{{active.courierPhone}} · 晨摘自营配送</text>
+            </view>
+          </view>
+          <view class="od-confirm press" data-id="{{active.id}}" bindtap="confirm">确认收货</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 订单列表 -->
+    <view class="pad od-list" wx:if="{{list.length}}">
+      <view wx:for="{{list}}" wx:key="id" class="od-card paper">
+        <view class="od-card-hd">
+          <text class="od-no num">{{item.id}}</text>
+          <text class="od-st od-st-{{item.status}}">{{item.statusText}}</text>
+        </view>
+        <view class="od-items">
+          <view wx:for="{{item.items}}" wx:for-item="g" wx:key="id" class="od-good" data-id="{{g.id}}" bindtap="goProduct">
+            <image class="od-good-img" src="{{g.img}}" mode="aspectFill" />
+            <view class="od-good-mid">
+              <text class="od-good-name ellipsis">{{g.name}}</text>
+              <text class="od-good-spec ellipsis">{{g.spec}} · ¥{{g.priceText}} ×{{g.qty}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="od-card-ft">
+          <view class="od-sum">
+            <text class="od-count">{{item.countText}}</text>
+            <text class="od-total">实付 <text class="od-total-v num">¥{{item.totalText}}</text></text>
+          </view>
+          <view class="od-acts">
+            <view class="od-act" wx:if="{{item.status === 'waiting'}}" bindtap="remind">催一下</view>
+            <view class="od-act" wx:if="{{item.canConfirm}}" data-id="{{item.id}}" bindtap="confirm">确认收货</view>
+            <view class="od-act primary" wx:if="{{item.status === 'done'}}" data-id="{{item.id}}" bindtap="reorder">再来一单</view>
+          </view>
+        </view>
+        <view class="od-meta">
+          <text>{{item.slot}} 送达</text>
+          <text class="od-meta-dot">·</text>
+          <text>{{item.createdAt}} 下单</text>
+          <text class="od-meta-dot">·</text>
+          <text>{{item.note ? '备注：' + item.note : '无备注'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{!loading && !list.length}}">
+      <view class="empty-orb"></view>
+      <text class="empty-t">这一栏还没有订单</text>
+      <text class="empty-s">今晨的草莓和冬笋都在店里，下一单很快就能到。</text>
+      <view class="btn btn-leaf btn-sm" bindtap="goHome">去逛逛</view>
+    </view>
+
+    <view class="pad" wx:if="{{loading}}">
+      <view class="sk" style="height:220rpx;border-radius:28rpx;margin-bottom:20rpx"></view>
+      <view class="sk" style="height:320rpx;border-radius:28rpx"></view>
+    </view>
+    <view class="safe-b"></view>
+  </view>
+</view>

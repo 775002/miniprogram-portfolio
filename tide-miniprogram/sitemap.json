@@ -1,0 +1,6 @@
+{
+  "desc": "潮间 TIDELINE 页面索引配置",
+  "rules": [
+    { "action": "allow", "page": "*" }
+  ]
+}

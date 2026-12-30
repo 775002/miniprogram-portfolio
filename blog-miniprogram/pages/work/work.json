@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "作品",
+  "usingComponents": {
+    "post-body": "../../components/post-body/post-body"
+  }
+}

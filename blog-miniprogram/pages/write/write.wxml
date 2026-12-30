@@ -1,0 +1,170 @@
+<view class="page {{theme === 'dark' ? 'dark' : ''}} wr">
+
+  <view class="wr-seg pad">
+    <view class="seg">
+      <view class="seg-item {{type === 'post' ? 'on' : ''}}" data-t="post" bindtap="onType">写文章</view>
+      <view class="seg-item {{type === 'work' ? 'on' : ''}}" data-t="work" bindtap="onType">传作品</view>
+      <view class="seg-ink" style="transform: translateX({{type === 'post' ? 0 : 100}}%)"></view>
+    </view>
+  </view>
+
+  <!-- 文章 -->
+  <block wx:if="{{type === 'post'}}">
+    <view class="pad wr-form">
+      <input
+        class="wr-title serif"
+        placeholder="起一个标题"
+        placeholder-class="wr-ph-title"
+        value="{{title}}"
+        bindinput="onTitle"
+        maxlength="40"
+      ></input>
+      <view class="wr-rule"></view>
+
+      <view class="wr-label">分类</view>
+      <view class="wr-cats">
+        <view
+          wx:for="{{cats}}"
+          wx:key="id"
+          class="wr-cat {{cat === item.id ? 'on' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onCat"
+        >
+          <view class="wc-dot" style="background:{{item.color}}"></view>
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+
+      <view class="wr-label">摘要<text class="wr-count">{{summary.length}} / 80</text></view>
+      <textarea
+        class="wr-area"
+        placeholder="一两句话，说说这篇写了什么"
+        placeholder-class="wr-ph"
+        value="{{summary}}"
+        bindinput="onSummary"
+        maxlength="80"
+        auto-height="{{true}}"
+      ></textarea>
+
+      <view class="wr-label">正文<text class="wr-count">{{chars}} 字 · 约 {{mins}} 分钟</text></view>
+      <textarea
+        class="wr-area wr-body"
+        placeholder="支持 # 小标题、> 引用、``` 代码块、- 列表，其余按段落"
+        placeholder-class="wr-ph"
+        value="{{body}}"
+        bindinput="onBody"
+        maxlength="6000"
+        auto-height="{{true}}"
+      ></textarea>
+
+      <view class="wr-label">标签<text class="wr-count">用空格隔开</text></view>
+      <input
+        class="wr-field"
+        placeholder="小程序 复盘 生活"
+        placeholder-class="wr-ph"
+        value="{{tags}}"
+        bindinput="onTags"
+        maxlength="40"
+      ></input>
+
+      <view class="wr-label">封面<text class="wr-count">不选就用分类色块</text></view>
+      <view class="wr-cover-wrap">
+        <view wx:if="{{cover}}" class="wr-cover">
+          <image class="wr-cover-img" src="{{cover}}" mode="aspectFill"></image>
+          <view class="wr-cover-del" catchtap="delCover">×</view>
+        </view>
+        <view wx:else class="wr-cover add" bindtap="chooseCover">
+          <view class="wr-plus"></view>
+          <text>选一张</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="pad wr-pv-h">
+      <view class="wr-pv-btn tap" bindtap="togglePreview">{{preview ? '收起预览' : '实时预览'}}</view>
+      <text class="wr-pv-t">{{preview ? '这就是读者看到的样子' : '写完可以先看一眼效果'}}</text>
+    </view>
+
+    <view class="pad wr-pv" wx:if="{{preview}}">
+      <text class="wr-pv-title serif">{{title || '标题会出现在这里'}}</text>
+      <text class="wr-pv-sum" wx:if="{{summary}}">{{summary}}</text>
+      <post-body blocks="{{blocks}}" wx:if="{{blocks.length}}"></post-body>
+      <text wx:else class="wr-pv-empty">正文还空着，写几段试试。</text>
+    </view>
+  </block>
+
+  <!-- 作品 -->
+  <block wx:else>
+    <view class="pad wr-form">
+      <input
+        class="wr-title serif"
+        placeholder="作品叫什么"
+        placeholder-class="wr-ph-title"
+        value="{{wName}}"
+        bindinput="onWName"
+        maxlength="16"
+      ></input>
+      <view class="wr-rule"></view>
+
+      <view class="wr-label">一句话介绍</view>
+      <textarea
+        class="wr-area"
+        placeholder="它是什么、为谁做的"
+        placeholder-class="wr-ph"
+        value="{{wBrief}}"
+        bindinput="onWBrief"
+        maxlength="60"
+        auto-height="{{true}}"
+      ></textarea>
+
+      <view class="wr-label">技术栈<text class="wr-count">用空格隔开</text></view>
+      <input
+        class="wr-field"
+        placeholder="小程序 Canvas 本地存储"
+        placeholder-class="wr-ph"
+        value="{{wStack}}"
+        bindinput="onWStack"
+        maxlength="60"
+      ></input>
+
+      <view class="wr-label">年份</view>
+      <input
+        class="wr-field"
+        placeholder="2026 · 大三上"
+        placeholder-class="wr-ph"
+        value="{{wYear}}"
+        bindinput="onWYear"
+        maxlength="20"
+      ></input>
+
+      <view class="wr-label">做了哪些<text class="wr-count">一行一条</text></view>
+      <textarea
+        class="wr-area"
+        placeholder="第一行写一条亮点，回车写第二条"
+        placeholder-class="wr-ph"
+        value="{{wHighlights}}"
+        bindinput="onWHighlights"
+        maxlength="400"
+        auto-height="{{true}}"
+      ></textarea>
+
+      <view class="wr-label">封面</view>
+      <view class="wr-cover-wrap">
+        <view wx:if="{{cover}}" class="wr-cover">
+          <image class="wr-cover-img" src="{{cover}}" mode="aspectFill"></image>
+          <view class="wr-cover-del" catchtap="delCover">×</view>
+        </view>
+        <view wx:else class="wr-cover add" bindtap="chooseCover">
+          <view class="wr-plus"></view>
+          <text>选一张</text>
+        </view>
+      </view>
+    </view>
+    <view class="pad wr-tip">作品封面会出现在「作品集」的第一屏，16:10 左右最好看。</view>
+  </block>
+
+  <view class="wr-bar">
+    <view class="wr-btn ghost tap" bindtap="saveDraft">存草稿</view>
+    <view class="wr-btn main tap" bindtap="submit">{{isAuthor ? '发布' : '提交审核'}}</view>
+  </view>
+</view>

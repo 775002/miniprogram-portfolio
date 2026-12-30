@@ -1,0 +1,181 @@
+<view class="page has-tab">
+  <aura-bg density="16" tone="cool"></aura-bg>
+
+  <view class="stage">
+    <!-- 身份 -->
+    <view class="pad mn-top row between">
+      <text class="mn-k">LUMINA · MY CANVAS</text>
+      <view class="mn-online row"><view class="mn-online-dot"></view><text>创作中</text></view>
+    </view>
+
+    <view class="pad mn-id row">
+      <view class="mn-ava-wrap">
+        <view class="mn-ava-ring spin"></view>
+        <image class="mn-ava" src="/images/art/avatar.jpg" mode="aspectFill"></image>
+      </view>
+      <view class="col grow mn-id-txt">
+        <text class="mn-name">{{user.name}}</text>
+        <view class="row mn-tags">
+          <text class="tag">{{user.level}}</text>
+          <text class="tag plain">NO.20240101074</text>
+        </view>
+        <text class="mn-since">自 2026 年 11 月 2 日起，一起画了 {{stats.days}} 天</text>
+      </view>
+    </view>
+
+    <!-- 统计 -->
+    <view class="pad">
+      <view class="mn-stats glass row">
+        <view class="mn-stat col">
+          <text class="mn-stat-v num">{{stats.works}}</text>
+          <text class="mn-stat-k">幅画作</text>
+        </view>
+        <view class="mn-stat-sep"></view>
+        <view class="mn-stat col">
+          <text class="mn-stat-v num">{{stats.days}}</text>
+          <text class="mn-stat-k">天陪伴</text>
+        </view>
+        <view class="mn-stat-sep"></view>
+        <view class="mn-stat col">
+          <text class="mn-stat-v num">{{stats.strokes}}</text>
+          <text class="mn-stat-k">笔墨落下</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 我的作品 -->
+    <view class="pad">
+      <view class="sec">
+        <view class="col">
+          <text class="sec-k">MY WORKS</text>
+          <text class="sec-t">我画下的天气</text>
+        </view>
+        <text class="sec-more tap" bindtap="goAll">全部 ›</text>
+      </view>
+    </view>
+
+    <scroll-view wx:if="{{works.length}}" scroll-x class="mn-works" enhanced show-scrollbar="{{false}}">
+      <view class="mn-works-row">
+        <view
+          wx:for="{{works}}"
+          wx:key="id"
+          class="mn-work tap"
+          data-id="{{item.id}}"
+          bindtap="openArt"
+        >
+          <view class="mn-work-pic" style="background: linear-gradient(140deg, {{item.colors[0]}}, {{item.colors[1]}} 55%, {{item.colors[2]}})">
+            <image wx:if="{{item.img}}" class="mn-work-img" src="{{item.img}}" mode="aspectFill"></image>
+            <view class="mn-work-tag">{{item.moodName}}</view>
+          </view>
+          <text class="mn-work-t ellipsis">{{item.title}}</text>
+          <text class="mn-work-s ellipsis">{{item.date}} · {{item.strokes}} 笔</text>
+        </view>
+        <view class="mn-work-add tap" bindtap="goStudio">
+          <view class="mn-add-ico">+</view>
+          <text class="mn-add-t">再画一幅</text>
+        </view>
+        <view class="mn-row-pad"></view>
+      </view>
+    </scroll-view>
+    <view wx:else class="pad">
+      <view class="glass empty-box">
+        <text class="empty-t">还没有作品</text>
+        <text class="empty-s">去画板落下第一笔吧</text>
+        <view class="btn btn-main sm-btn" style="margin-top: 24rpx" bindtap="goStudio">去画一幅</view>
+      </view>
+    </view>
+
+    <view class="pad">
+      <!-- 快捷入口 -->
+      <view class="mn-short row">
+        <view class="mn-short-i glass tap" bindtap="goEmotion">
+          <view class="mn-short-orb" style="background: radial-gradient(circle at 36% 30%, #fff, #D8B7C0)"></view>
+          <text class="mn-short-t">今日心情</text>
+          <text class="mn-short-s">抽一张画签</text>
+        </view>
+        <view class="mn-short-i glass tap" bindtap="goScene">
+          <view class="mn-short-orb" style="background: radial-gradient(circle at 36% 30%, #fff, #A8D3DC)"></view>
+          <text class="mn-short-t">沉浸场景</text>
+          <text class="mn-short-s">换一个地方画</text>
+        </view>
+      </view>
+
+      <!-- 设置 -->
+      <view class="sec">
+        <view class="col">
+          <text class="sec-k">PREFERENCES</text>
+          <text class="sec-t">画室的脾气</text>
+        </view>
+      </view>
+
+      <view class="glass mn-set">
+        <view class="mn-row row between">
+          <view class="col">
+            <text class="mn-row-t">环境音</text>
+            <text class="mn-row-s">雨声、风铃与钢琴，进入场景时自动响起</text>
+          </view>
+          <switch checked="{{sound}}" color="#2A7F90" bindchange="onSound" />
+        </view>
+
+        <view class="mn-line"></view>
+
+        <view class="mn-row col">
+          <text class="mn-row-t">氛围动效</text>
+          <text class="mn-row-s">背景光尘与花瓣的密度，设备吃力就调低一点</text>
+          <view class="mn-segs row">
+            <view
+              wx:for="{{motions}}"
+              wx:key="key"
+              class="mn-seg {{motion === item.key ? 'on' : ''}}"
+              data-k="{{item.key}}"
+              bindtap="onMotion"
+            >
+              <text class="mn-seg-n">{{item.name}}</text>
+              <text class="mn-seg-s">{{item.sub}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="mn-line"></view>
+
+        <view class="mn-row row between">
+          <view class="col">
+            <text class="mn-row-t">触感反馈</text>
+            <text class="mn-row-s">落笔与选色时轻轻震一下</text>
+          </view>
+          <switch checked="{{haptic}}" color="#2A7F90" bindchange="onHaptic" />
+        </view>
+      </view>
+
+      <!-- 其他 -->
+      <view class="sec">
+        <view class="col">
+          <text class="sec-k">MORE</text>
+          <text class="sec-t">其他</text>
+        </view>
+      </view>
+
+      <view class="glass mn-menu">
+        <view class="mn-menu-i row between tap" bindtap="tips">
+          <text class="mn-menu-t">三个小提示</text>
+          <text class="mn-menu-a">›</text>
+        </view>
+        <view class="mn-line"></view>
+        <view class="mn-menu-i row between tap" bindtap="about">
+          <text class="mn-menu-t">关于灵画</text>
+          <text class="mn-menu-a">›</text>
+        </view>
+        <view class="mn-line"></view>
+        <view class="mn-menu-i row between tap" bindtap="resetDemo">
+          <text class="mn-menu-t red">重置演示数据</text>
+          <text class="mn-menu-a">›</text>
+        </view>
+      </view>
+
+      <view class="mn-foot col center">
+        <text class="mn-foot-t">指尖落处，万物生长</text>
+        <text class="mn-foot-s">LUMINA v1.0.0 · 为每一个想画画的时刻</text>
+      </view>
+    </view>
+  </view>
+</view>

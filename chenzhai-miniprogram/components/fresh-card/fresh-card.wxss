@@ -1,0 +1,161 @@
+.fc {
+  position: relative;
+  width: 100%;
+  height: 540rpx;
+  perspective: 1200rpx;
+}
+.fc-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+.fc.flipped .fc-inner { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  border-radius: 26rpx;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+.fc-front {
+  background: #FCFAF0;
+  border: 1rpx solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14rpx 36rpx rgba(31, 54, 41, 0.09);
+}
+.fc-imgwrap { position: relative; height: 300rpx; background: #EDE9D8; }
+.fc-img { width: 100%; height: 100%; display: block; }
+.fc-badge {
+  position: absolute;
+  left: 16rpx; top: 16rpx;
+  height: 38rpx;
+  padding: 0 14rpx;
+  border-radius: 19rpx;
+  background: rgba(23, 39, 31, 0.78);
+  color: #F8F5E8;
+  font-size: 20rpx;
+  line-height: 38rpx;
+  letter-spacing: 0.5rpx;
+}
+.fc-fresh {
+  position: absolute;
+  left: 16rpx; bottom: 14rpx;
+  display: flex;
+  align-items: center;
+  height: 38rpx;
+  padding: 0 14rpx 0 10rpx;
+  border-radius: 19rpx;
+  background: rgba(252, 250, 240, 0.84);
+  backdrop-filter: blur(12rpx);
+  font-size: 20rpx;
+  letter-spacing: 0.5rpx;
+  color: #34483C;
+}
+.fc-dot { width: 12rpx; height: 12rpx; border-radius: 50%; margin-right: 8rpx; background: #4E8A63; }
+.fc-warn .fc-dot { background: #D99A2B; }
+.fc-urgent .fc-dot { background: #D2553B; animation: fcPulse 1.2s infinite; }
+.fc-urgent { color: #A53A24; }
+.fc-hint {
+  position: absolute;
+  right: 0; bottom: 0;
+  padding: 6rpx 14rpx;
+  font-size: 18rpx;
+  color: rgba(23, 39, 31, 0.55);
+  background: linear-gradient(90deg, rgba(252, 250, 240, 0), rgba(252, 250, 240, 0.9) 40%);
+  border-top-left-radius: 18rpx;
+}
+.fc-info { padding: 18rpx 20rpx 0; }
+.fc-name {
+  display: block;
+  font-family: "Noto Serif CJK SC", "Songti SC", serif;
+  font-size: 31rpx;
+  font-weight: 700;
+  color: #17271F;
+  letter-spacing: 1rpx;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fc-spec {
+  display: block;
+  font-size: 21rpx;
+  color: #7C8A80;
+  margin-top: 4rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fc-row { display: flex; align-items: baseline; justify-content: space-between; margin-top: 12rpx; }
+.fc-price { display: flex; align-items: baseline; color: #B84A2F; }
+.fc-y { font-size: 22rpx; margin-right: 2rpx; }
+.fc-p { font-size: 42rpx; font-weight: 700; line-height: 1; }
+.fc-d { font-size: 26rpx; font-weight: 700; }
+.fc-u { font-size: 21rpx; color: #7C8A80; margin-left: 6rpx; }
+.fc-orig { font-size: 21rpx; color: #A3ADA4; text-decoration: line-through; }
+
+/* 背面：墨绿底，像贴在产品上的溯源卡 */
+.fc-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(158deg, #24503E 0%, #173529 72%, #122A20 100%);
+  color: #F3EFDF;
+  padding: 26rpx 24rpx 22rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border: 1rpx solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16rpx 40rpx rgba(23, 53, 41, 0.3);
+}
+.fc-back-glow {
+  position: absolute;
+  right: -60rpx; top: -80rpx;
+  width: 260rpx; height: 260rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 162, 58, 0.34), rgba(229, 162, 58, 0) 68%);
+  pointer-events: none;
+}
+.fc-back-k {
+  position: relative;
+  align-self: flex-start;
+  font-family: "Noto Serif CJK SC", "Songti SC", serif;
+  font-size: 34rpx;
+  font-weight: 700;
+  letter-spacing: 10rpx;
+  padding: 2rpx 10rpx 2rpx 2rpx;
+  border-bottom: 2rpx solid rgba(229, 162, 58, 0.8);
+  margin-bottom: 14rpx;
+}
+.fc-tr { position: relative; display: flex; align-items: flex-start; margin-top: 12rpx; }
+.fc-tl { width: 62rpx; flex: none; font-size: 20rpx; color: rgba(243, 239, 223, 0.54); letter-spacing: 2rpx; line-height: 32rpx; }
+.fc-tv { flex: 1; font-size: 23rpx; line-height: 32rpx; color: #F3EFDF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fc-bar { position: relative; height: 6rpx; border-radius: 3rpx; background: rgba(255, 255, 255, 0.14); margin-top: 18rpx; overflow: hidden; }
+.fc-bar-in { height: 100%; border-radius: 3rpx; background: linear-gradient(90deg, #8FA850, #BFD27A); }
+.fc-bar-warn { background: linear-gradient(90deg, #C67F1F, #EFB14E); }
+.fc-bar-urgent { background: linear-gradient(90deg, #B8442C, #E5816A); }
+.fc-add {
+  position: relative;
+  margin-top: auto;
+  height: 76rpx;
+  line-height: 76rpx;
+  text-align: center;
+  border-radius: 38rpx;
+  background: linear-gradient(135deg, #F2B650, #DE9530);
+  color: #2A1B05;
+  font-size: 27rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  padding: 0;
+  box-shadow: 0 10rpx 24rpx rgba(198, 127, 31, 0.32);
+}
+.fc-add::after { border: none; }
+.fc-add.jump { animation: fcJump 0.46s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes fcJump {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-16rpx) scale(1.05); }
+  75% { transform: translateY(2rpx) scale(0.97); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes fcPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }

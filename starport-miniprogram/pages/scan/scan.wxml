@@ -1,0 +1,141 @@
+<view class="page sc">
+  <view class="stage">
+    <view class="sc-head pad">
+      <view class="between">
+        <view class="col">
+          <text class="hud">AR VISION · ENGINE</text>
+          <text class="sc-title">扫描即填单</text>
+        </view>
+        <view class="sc-live">
+          <view class="live-dot"></view>
+          <text class="mono">LIVE</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 取景框 -->
+    <view class="pad">
+      <view class="viewer">
+        <image class="viewer-img" src="/images/art/hero-parcel.jpg" mode="aspectFill"></image>
+        <view class="viewer-veil"></view>
+        <view class="viewer-grid"></view>
+
+        <view class="corner tl"></view>
+        <view class="corner tr"></view>
+        <view class="corner bl"></view>
+        <view class="corner br"></view>
+
+        <text class="cam mono">CAM 01</text>
+        <text class="cam-r mono">AUTO · 1/60</text>
+
+        <view wx:if="{{scanning}}" class="scan-line"></view>
+        <view wx:if="{{scanning}}" class="scan-ring"></view>
+
+        <view class="viewer-center">
+          <block wx:if="{{!scanning && !result}}">
+            <text class="viewer-tip">把一个包裹放进框内</text>
+            <text class="viewer-sub">快门一按，AI 读出分类、尺寸与估值</text>
+          </block>
+          <block wx:if="{{scanning}}">
+            <text class="viewer-prog num">{{progress}}<text class="viewer-pct">%</text></text>
+            <text class="viewer-tip">正在扫描时空包裹</text>
+            <text class="viewer-sub">体积重与包装建议同步计算中</text>
+          </block>
+        </view>
+
+        <view class="viewer-tag">演示取景 · 本地模拟识别</view>
+      </view>
+    </view>
+
+    <!-- 示例包裹 -->
+    <view class="pad">
+      <view class="samples glass edge">
+        <view class="between">
+          <text class="sm-label">换一个包裹试试</text>
+          <text class="sm-tip">不用真的拿东西</text>
+        </view>
+        <view class="sample-row">
+          <view
+            wx:for="{{samples}}"
+            wx:key="id"
+            class="sample {{sampleId === item.id ? 'on' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="onSample"
+          >
+            <text class="sample-g">{{item.glyph}}</text>
+            <text class="sample-n">{{item.kindName}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作区 -->
+    <view wx:if="{{!result}}" class="actions pad">
+      <view class="act-side tap" bindtap="onAlbum">
+        <text class="act-ico">＋</text>
+        <text class="act-t">相册 / 拍照</text>
+      </view>
+      <view class="shutter tap" bindtap="onShoot">
+        <view class="shutter-ring"></view>
+        <view class="shutter-in"></view>
+      </view>
+      <view class="act-side tap" bindtap="onManual">
+        <text class="act-ico">手</text>
+        <text class="act-t">手动填单</text>
+      </view>
+    </view>
+
+    <!-- 识别结果 -->
+    <view wx:if="{{result}}" class="result glass hot edge tick rise">
+      <view class="between">
+        <view class="row">
+          <view class="res-check">✓</view>
+          <text class="res-title">识别完成</text>
+          <text class="res-tag">{{result.confidencePercent}}% 置信度</text>
+        </view>
+        <text class="res-glyph">{{result.glyph}}</text>
+      </view>
+
+      <text class="res-name">{{result.itemName}}</text>
+      <text class="res-hint">{{result.hint}}</text>
+
+      <view class="res-grid">
+        <view class="rg">
+          <text class="rg-v num">{{result.dims.l}}×{{result.dims.w}}×{{result.dims.h}}</text>
+          <text class="rg-k">尺寸 cm</text>
+        </view>
+        <view class="rg">
+          <text class="rg-v num">{{result.weight}}</text>
+          <text class="rg-k">实重 kg</text>
+        </view>
+        <view class="rg">
+          <text class="rg-v num cyan">{{result.volumeWeight}}</text>
+          <text class="rg-k">体积重 kg</text>
+        </view>
+      </view>
+
+      <view class="res-rows">
+        <view class="res-row between">
+          <text class="res-k">物品分类</text>
+          <text class="res-v">{{result.kindName}}</text>
+        </view>
+        <view class="res-row between">
+          <text class="res-k">建议包装</text>
+          <text class="res-v">{{result.packagingName}}</text>
+        </view>
+        <view class="res-row between">
+          <text class="res-k">建议保价</text>
+          <text class="res-v amber">¥{{result.valueText}}</text>
+        </view>
+      </view>
+
+      <view class="res-btns">
+        <view class="btn btn-main res-btn tap" bindtap="onAdopt">采用并填单</view>
+        <view class="btn btn-ghost res-btn ghost tap" bindtap="onRescan">重新扫描</view>
+      </view>
+      <text class="res-foot">演示环境由本地引擎返回结果；接入云视觉 SDK 时只需替换 api.scanPackage 一个函数</text>
+    </view>
+
+    <view class="sc-space"></view>
+  </view>
+</view>

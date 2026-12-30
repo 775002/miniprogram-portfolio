@@ -1,0 +1,122 @@
+<view class="page ct has-tab">
+  <view class="stage">
+    <!-- 搜索 -->
+    <view class="ct-top pad">
+      <view class="ct-search glass-strong">
+        <view class="ct-sico"></view>
+        <input class="ct-input" value="{{q}}" focus="{{autoFocus}}" placeholder="搜一搜：草莓 / 冬笋 / 车厘子"
+          placeholder-class="ct-ph" confirm-type="search" bindinput="onInput" bindconfirm="onConfirm" />
+        <view class="ct-clear" wx:if="{{q}}" catchtap="clearQ">
+          <view class="ct-clear-a"></view>
+          <view class="ct-clear-b"></view>
+        </view>
+      </view>
+      <view class="ct-suggest glass-strong" wx:if="{{showSuggest}}">
+        <view class="ct-sg" wx:for="{{suggestions}}" wx:key="id" data-i="{{index}}" catchtap="pickSuggest">
+          <image class="ct-sg-img" src="{{item.img}}" mode="aspectFill" />
+          <view class="ct-sg-mid">
+            <view class="ct-sg-name">
+              <text wx:for="{{item.parts}}" wx:for-item="p" wx:key="index" class="{{p.hit ? 'hit' : ''}}">{{p.t}}</text>
+            </view>
+            <text class="ct-sg-sub">{{item.catName}} · {{item.badge}}</text>
+          </view>
+          <view class="ct-sg-right">
+            <text class="ct-sg-p num">¥{{item.priceText}}</text>
+            <text class="ct-sg-hot" wx:if="{{item.hot}}">热销</text>
+          </view>
+        </view>
+        <view class="ct-sg-empty" wx:if="{{!suggestions.length}}">没找到“{{q}}”，换个词试试</view>
+      </view>
+    </view>
+
+    <!-- 常搜与最近 -->
+    <view class="ct-hot pad" wx:if="{{!q}}">
+      <text class="ct-side-t">常搜</text>
+      <view class="ct-chips">
+        <text wx:for="{{hotWords}}" wx:key="*this" class="ct-chip" data-w="{{item}}" bindtap="pickWord">{{item}}</text>
+      </view>
+      <view class="ct-recent" wx:if="{{recent.length}}">
+        <text class="ct-side-t">最近</text>
+        <view class="ct-chips">
+          <text wx:for="{{recent}}" wx:key="*this" class="ct-chip plain" data-w="{{item}}" bindtap="pickRecent">{{item}}</text>
+          <text class="ct-clear-recent" bindtap="clearRecent">清空</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 左侧分类 + 右侧商品 -->
+    <view class="ct-body">
+      <view class="ct-rail">
+        <view class="ct-rail-i {{cat === 'all' ? 'on' : ''}}" data-id="all" bindtap="pickCat">
+          <text class="ct-rail-n">全部</text>
+          <text class="ct-rail-c num">{{counts.all}}</text>
+        </view>
+        <view wx:for="{{cats}}" wx:key="id" class="ct-rail-i {{cat === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="pickCat">
+          <text class="ct-rail-n">{{item.name}}</text>
+          <text class="ct-rail-c num">{{counts[item.id]}}</text>
+        </view>
+      </view>
+
+      <view class="ct-main">
+        <view class="ct-sort">
+          <view class="ct-seg">
+            <view class="ct-seg-i {{sort === 'default' ? 'on' : ''}}" data-s="default" bindtap="pickSort">综合</view>
+            <view class="ct-seg-i {{sort === 'fresh' ? 'on' : ''}}" data-s="fresh" bindtap="pickSort">新鲜</view>
+            <view class="ct-seg-i {{sort === 'price' ? 'on' : ''}}" data-s="price" bindtap="pickSort">价低</view>
+          </view>
+          <view class="ct-filters">
+            <view class="ct-f {{filter === 'today' ? 'on' : ''}}" data-f="today" bindtap="pickFilter">今日摘</view>
+            <view class="ct-f {{filter === 'deal' ? 'on' : ''}}" data-f="deal" bindtap="pickFilter">特惠</view>
+          </view>
+        </view>
+        <view class="ct-count">
+          <text wx:if="{{q}}">“{{q}}” 找到 {{total}} 款</text>
+          <text wx:else>共 {{total}} 款 · 按{{sort === 'fresh' ? '新鲜度' : sort === 'price' ? '价格' : '热销'}}排</text>
+        </view>
+
+        <view class="ct-list" wx:if="{{list.length}}">
+          <view wx:for="{{list}}" wx:key="id" class="ct-item press" data-id="{{item.id}}" bindtap="goDetail">
+            <view class="ct-imgwrap">
+              <image class="ct-img" src="{{item.img}}" mode="aspectFill" lazy-load="{{true}}" />
+              <view class="ct-dot ct-dot-{{item.fresh.level}}"></view>
+            </view>
+            <view class="ct-info">
+              <view class="ct-name">
+                <text wx:for="{{item.nameParts}}" wx:for-item="p" wx:key="index" class="{{p.hit ? 'hit' : ''}}">{{p.t}}</text>
+              </view>
+              <text class="ct-spec ellipsis">{{item.spec}} · {{item.origin}}</text>
+              <view class="ct-tags">
+                <text class="tag tag-leaf">{{item.fresh.levelText}}</text>
+                <text class="tag tag-line" wx:if="{{item.tags[0]}}">{{item.tags[0]}}</text>
+              </view>
+              <view class="ct-row">
+                <view class="ct-price">
+                  <text class="ct-y">¥</text>
+                  <text class="ct-p num">{{item.priceInt}}</text>
+                  <text class="ct-d num" wx:if="{{item.priceDec}}">{{item.priceDec}}</text>
+                  <text class="ct-u">/{{item.unit}}</text>
+                </view>
+                <view class="ct-add" data-id="{{item.id}}" catchtap="onAdd">
+                  <view class="ct-plus"></view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="empty" wx:if="{{!list.length && !loading}}">
+          <view class="empty-orb"></view>
+          <text class="empty-t">这一栏今天没货</text>
+          <text class="empty-s">{{q ? '“' + q + '” 暂时没搜到，换一个词或者去全部里看看。' : '换个分类，或者把筛选清掉再看看。'}}</text>
+          <view class="btn btn-line btn-sm" bindtap="clearQ">看全部</view>
+        </view>
+        <view class="ct-loading" wx:if="{{loading}}">
+          <view class="sk" style="height:200rpx;border-radius:22rpx;margin-bottom:18rpx"></view>
+          <view class="sk" style="height:200rpx;border-radius:22rpx;margin-bottom:18rpx"></view>
+          <view class="sk" style="height:200rpx;border-radius:22rpx"></view>
+        </view>
+      </view>
+    </view>
+    <view class="safe-b"></view>
+  </view>
+</view>

@@ -1,0 +1,88 @@
+<view class="page photos-page">
+  <view class="nav" style="padding-top:{{statusBarHeight}}px">
+    <view class="nav-inner">
+      <text class="nav-en">PHOTOGRAPH</text>
+      <text class="nav-cn">我们的样子</text>
+    </view>
+  </view>
+
+  <!-- 分类 -->
+  <scroll-view class="cats" scroll-x show-scrollbar="{{false}}" enhanced>
+    <view class="cats-inner">
+      <view
+        class="cat {{activeCat === item ? 'on' : ''}}"
+        wx:for="{{cats}}"
+        wx:key="*this"
+        data-cat="{{item}}"
+        bindtap="onCat"
+      >
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 大图轮播 -->
+  <view class="stage">
+    <swiper
+      class="swiper"
+      current="{{current}}"
+      bindchange="onSwiper"
+      circular="{{list.length > 1}}"
+      previous-margin="36rpx"
+      next-margin="36rpx"
+      duration="420"
+      easing-function="easeOutCubic"
+    >
+      <swiper-item wx:for="{{list}}" wx:key="src">
+        <view class="slide" bindtap="preview" bindlongpress="onLongPress">
+          <image class="slide-img" src="{{item.src}}" mode="aspectFill" lazy-load />
+          <view class="slide-veil"></view>
+          <view class="slide-tag">{{item.cat}}</view>
+          <view class="slide-num">{{index + 1}}</view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 图片信息 -->
+  <view class="meta">
+    <view class="meta-main">
+      <text class="meta-title serif">{{activeTitle}}</text>
+      <text class="meta-desc">{{activeDesc}}</text>
+    </view>
+    <view class="meta-foot">
+      <view class="meta-left">
+        <view class="mf-line"></view>
+        <text class="meta-date">{{activeDate}}</text>
+      </view>
+      <text class="meta-count serif">{{activeIndexText}}</text>
+    </view>
+  </view>
+
+  <!-- 缩略图 -->
+  <scroll-view
+    class="thumbs"
+    scroll-x
+    scroll-into-view="t{{current}}"
+    scroll-with-animation
+    show-scrollbar="{{false}}"
+  >
+    <view class="thumbs-inner">
+      <view
+        class="thumb {{current === index ? 'on' : ''}}"
+        wx:for="{{list}}"
+        wx:key="src"
+        id="t{{index}}"
+        data-index="{{index}}"
+        bindtap="onThumb"
+      >
+        <image class="thumb-img" src="{{item.src}}" mode="aspectFill" />
+        <view class="thumb-mask" wx:if="{{current !== index}}"></view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="tip">
+    <text class="tip-text">长按图片保存 · 点击查看大图 · 共 {{list.length}} 张</text>
+  </view>
+</view>

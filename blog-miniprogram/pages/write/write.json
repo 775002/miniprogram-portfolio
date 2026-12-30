@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "写文章",
+  "usingComponents": {
+    "post-body": "../../components/post-body/post-body"
+  }
+}

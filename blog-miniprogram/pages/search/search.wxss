@@ -1,0 +1,182 @@
+.sr {
+  padding-bottom: 60rpx;
+}
+
+.sr-bar {
+  display: flex;
+  align-items: center;
+  padding-top: 26rpx;
+  padding-bottom: 10rpx;
+}
+
+.sr-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 76rpx;
+  padding: 0 24rpx;
+  border-radius: 100rpx;
+  background: var(--paper);
+  border: 1rpx solid var(--line-2);
+}
+
+.mag {
+  position: relative;
+  width: 22rpx;
+  height: 22rpx;
+  border-radius: 50%;
+  border: 2rpx solid var(--ink-3);
+  flex-shrink: 0;
+  margin-right: 16rpx;
+}
+
+.mag::after {
+  content: "";
+  position: absolute;
+  right: -8rpx;
+  bottom: -7rpx;
+  width: 12rpx;
+  height: 2rpx;
+  background: var(--ink-3);
+  transform: rotate(45deg);
+}
+
+.sr-input {
+  flex: 1;
+  min-width: 0;
+  height: 76rpx;
+  font-size: 27rpx;
+  color: var(--ink);
+}
+
+.sr-ph {
+  color: var(--ink-3);
+  font-size: 26rpx;
+}
+
+.sr-clear {
+  position: relative;
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  background: var(--line-2);
+  flex-shrink: 0;
+}
+
+.sr-clear::before,
+.sr-clear::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16rpx;
+  height: 2rpx;
+  margin: -1rpx 0 0 -8rpx;
+  background: var(--paper);
+  transform: rotate(45deg);
+}
+
+.sr-clear::after {
+  transform: rotate(-45deg);
+}
+
+.sr-cancel {
+  margin-left: 24rpx;
+  font-size: 25rpx;
+  color: var(--ink-2);
+}
+
+.sr-sec {
+  margin-top: 40rpx;
+}
+
+.sr-sec-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.sr-sec-t {
+  font-size: 26rpx;
+  color: var(--ink-2);
+}
+
+.sr-sec-a {
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+
+.sr-tags {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.sr-tag {
+  font-size: 24rpx;
+  line-height: 1.6;
+  padding: 12rpx 26rpx;
+  margin: 0 16rpx 16rpx 0;
+  border-radius: 100rpx;
+  background: var(--paper);
+  border: 1rpx solid var(--line);
+  color: var(--ink-2);
+}
+
+.sr-tag.hot {
+  color: var(--accent);
+  background: var(--soft);
+  border-color: transparent;
+}
+
+.sr-res-h {
+  padding-top: 30rpx;
+  padding-bottom: 8rpx;
+}
+
+.sr-res-n {
+  font-size: 23rpx;
+  color: var(--ink-3);
+}
+
+.sk-row {
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.sk-l1 { width: 80rpx; height: 20rpx; margin-bottom: 16rpx; }
+.sk-l2 { width: 88%; height: 32rpx; margin-bottom: 14rpx; }
+.sk-l3 { width: 66%; height: 22rpx; }
+
+/* ================= 视觉升级 v2 ================= */
+
+.sr-bar {
+  padding-top: 30rpx;
+}
+
+.sr-box {
+  height: 80rpx;
+  background: var(--paper);
+  border-color: var(--line);
+  box-shadow: 0 2rpx 6rpx rgba(92, 64, 28, 0.04), 0 12rpx 30rpx rgba(92, 64, 28, 0.08);
+}
+
+.sr-cancel {
+  letter-spacing: 1rpx;
+}
+
+.sr-sec-t {
+  font-size: 27rpx;
+  letter-spacing: 1rpx;
+}
+
+.sr-tag {
+  background: var(--paper);
+  box-shadow: 0 2rpx 8rpx rgba(92, 64, 28, 0.05);
+  letter-spacing: 0.5rpx;
+  padding: 14rpx 28rpx;
+}
+
+.sr-res-n {
+  letter-spacing: 1rpx;
+}

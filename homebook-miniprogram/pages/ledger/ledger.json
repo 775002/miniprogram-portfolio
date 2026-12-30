@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "流水",
+  "usingComponents": {
+    "fast-add": "/components/fast-add/fast-add"
+  }
+}

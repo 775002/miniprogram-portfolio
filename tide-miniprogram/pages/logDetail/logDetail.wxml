@@ -1,0 +1,122 @@
+<view class="page pg-log">
+  <tide-bg />
+
+  <view class="wrap sub" wx:if="{{!loading && log}}">
+    <!-- 封面 -->
+    <view class="ld-hero glass">
+      <image class="ld-hero-img" src="{{log.sceneImg}}" mode="aspectFill"></image>
+      <view class="ld-shade"></view>
+      <view class="ld-top">
+        <text class="ld-type">{{log.typeName}}</text>
+        <text class="ld-date">{{log.dateLabel}} {{log.weekday}}</text>
+      </view>
+      <view class="seal ld-seal">{{log.mood}}</view>
+      <text class="ld-title serif">{{log.title}}</text>
+      <text class="ld-scene">{{log.sceneName}} · {{log.spotName}}</text>
+    </view>
+
+    <!-- 正文与信息 -->
+    <view class="ld-note glass">
+      <text class="ld-note-k">手账正文</text>
+      <text class="ld-note-t" user-select="{{true}}">{{log.note}}</text>
+      <view class="ld-meta">
+        <view class="ld-meta-c">
+          <text class="ld-mk">天气</text>
+          <text class="ld-mv">{{log.weather}}</text>
+        </view>
+        <view class="ld-meta-c">
+          <text class="ld-mk">待了</text>
+          <text class="ld-mv">{{log.durationText}}</text>
+        </view>
+        <view class="ld-meta-c">
+          <text class="ld-mk">潮时</text>
+          <text class="ld-mv num">低潮 {{log.tideTime}}</text>
+        </view>
+        <view class="ld-meta-c">
+          <text class="ld-mk">心情</text>
+          <text class="ld-mv">{{log.moodName}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 遇见的物种 -->
+    <view class="ld-sp glass" wx:if="{{log.speciesObjs.length}}">
+      <view class="card-head">
+        <text class="card-title">遇见的物种</text>
+        <text class="card-note"><text class="num">{{log.speciesObjs.length}}</text> 种 · 点开看要点</text>
+      </view>
+      <view class="ld-sp-row">
+        <view class="ld-sp-it" wx:for="{{log.speciesObjs}}" wx:key="id" data-id="{{item.id}}" bindtap="goSpecies">
+          <image class="ld-sp-img" src="{{item.img}}" mode="aspectFill"></image>
+          <text class="ld-sp-n">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 潮汐回放 -->
+    <view class="ld-tide glass" wx:if="{{day}}">
+      <view class="card-head">
+        <text class="card-title">潮汐回放</text>
+        <text class="card-note">{{day.weekday}} · 赶海指数 {{day.index}}</text>
+      </view>
+      <view class="ld-replay">
+        <view class="ld-replay-l">
+          <text class="ld-rk">当天低潮</text>
+          <text class="ld-rv serif num">{{day.window.lowTime}}</text>
+          <text class="ld-rs num">{{day.lowHeightText}}</text>
+        </view>
+        <view class="ld-replay-r">
+          <text class="ld-rk">退潮窗口</text>
+          <text class="ld-rv2 num">{{day.window.short}}</text>
+          <text class="ld-rs">最低潮前后各一小时</text>
+        </view>
+      </view>
+      <view class="ld-chart" wx:if="{{day.hasCurve}}">
+        <canvas type="2d" id="logCurve" class="ld-canvas" data-img="{{day.curveImg}}"></canvas>
+      </view>
+      <view class="ld-nocurve" wx:if="{{!day.hasCurve}}">这一天离演示日超过六天，曲线不再回放，潮时仍按模型列出。</view>
+      <view class="ld-events">
+        <view class="ld-ev {{item.type === 'low' ? 'low' : 'high'}} {{item.active ? 'on' : ''}}" wx:for="{{day.events}}" wx:key="key">
+          <text class="ld-ev-n">{{item.name}}</text>
+          <text class="ld-ev-t serif num">{{item.time}}</text>
+          <text class="ld-ev-h num">{{item.heightText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 同一个地方 -->
+    <view class="section-head" wx:if="{{related.length}}">
+      <text class="section-title">同一个地方</text>
+      <text class="section-more">{{log.spotShort}}</text>
+    </view>
+    <view class="ld-rel glass" wx:for="{{related}}" wx:key="id" data-id="{{item.id}}" bindtap="goLog">
+      <image class="ld-rel-img" src="{{item.sceneImg}}" mode="aspectFill"></image>
+      <view class="ld-rel-b">
+        <text class="ld-rel-date">{{item.dateLabel}}</text>
+        <text class="ld-rel-title serif">{{item.title}}</text>
+      </view>
+      <view class="chev"></view>
+    </view>
+
+    <view class="ld-btns">
+      <view class="btn ld-btn" bindtap="goEdit">再写一篇</view>
+      <button class="btn btn-soft btn-reset ld-btn ld-share" open-type="share">分享这篇手账</button>
+    </view>
+
+    <view class="foot-note">潮汐回放为演示模型 · 不是实测数据</view>
+  </view>
+
+  <view class="wrap sub" wx:if="{{loading}}">
+    <view class="sk-hero skeleton"></view>
+    <view class="sk-card skeleton"></view>
+    <view class="sk-card skeleton"></view>
+  </view>
+
+  <view class="wrap sub" wx:if="{{!loading && missing}}">
+    <view class="empty">
+      <view class="empty-orb"></view>
+      <text class="empty-title">没有找到这篇手账</text>
+      <text class="empty-text">它可能被“重置演示数据”清掉了</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,266 @@
+<view class="page co">
+  <view class="stage" wx:if="{{!loading && !empty}}">
+    <!-- 地址 -->
+    <view class="pad co-top">
+      <view class="co-addr glass" bindtap="openAddr">
+        <view class="co-pin">
+          <view class="co-pin-dot"></view>
+        </view>
+        <view class="co-addr-mid">
+          <view class="co-addr-hd">
+            <text class="co-addr-tag">{{address.tag}}</text>
+            <text class="co-addr-name">{{address.name}}</text>
+            <text class="co-addr-phone">{{address.phone}}</text>
+          </view>
+          <text class="co-addr-detail">{{address.detail}}</text>
+        </view>
+        <view class="co-arrow"></view>
+      </view>
+    </view>
+
+    <!-- 配送时间轴 -->
+    <view class="sec">
+      <view class="sec-l">
+        <text class="sec-t">什么时候送</text>
+        <text class="sec-s">按采摘批次排车，送到门口前拍一张</text>
+      </view>
+    </view>
+    <view class="pad">
+      <view class="co-slots">
+        <view wx:for="{{slots}}" wx:key="id" class="co-slot {{item.selected ? 'on' : ''}} {{item.soldOut ? 'out' : ''}}" data-id="{{item.id}}" bindtap="pickSlot">
+          <view class="co-slot-rail">
+            <view class="co-slot-dot"></view>
+            <view class="co-slot-line" wx:if="{{index < slots.length - 1}}"></view>
+          </view>
+          <view class="co-slot-card">
+            <view class="co-slot-l">
+              <view class="co-slot-hd">
+                <text class="co-slot-day">{{item.day}}</text>
+                <text class="co-slot-date">{{item.date}}</text>
+              </view>
+              <text class="co-slot-time num">{{item.time}}</text>
+            </view>
+            <view class="co-slot-r">
+              <text class="co-slot-note">{{item.note}}</text>
+              <text class="co-slot-remain">{{item.soldOut ? '已约满' : '余 ' + item.remain + ' 单'}}</text>
+            </view>
+            <view class="co-slot-check" wx:if="{{item.selected}}">
+              <view class="co-tick2"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 商品 -->
+    <view class="sec">
+      <view class="sec-l">
+        <text class="sec-t">篮里的 {{items.length}} 样</text>
+        <text class="sec-s">今晨分拣，保温袋加冰袋</text>
+      </view>
+    </view>
+    <view class="pad">
+      <view class="co-goods paper rim">
+        <view wx:for="{{items}}" wx:key="id" class="co-good">
+          <image class="co-good-img" src="{{item.img}}" mode="aspectFill" />
+          <view class="co-good-mid">
+            <text class="co-good-name ellipsis">{{item.name}}</text>
+            <text class="co-good-spec ellipsis">{{item.spec}}</text>
+          </view>
+          <view class="co-good-r">
+            <text class="co-good-p num">¥{{item.priceText}}</text>
+            <text class="co-good-q num">×{{item.qty}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 优惠券与备注 -->
+    <view class="pad co-rows">
+      <view class="co-row" bindtap="openCoupon">
+        <text class="co-row-k">优惠券</text>
+        <text class="co-row-v {{summary.coupon ? 'hl' : ''}}">{{summary.coupon ? summary.coupon.title + '  -¥' + summary.coupon.amount : usableCount + ' 张可用'}}</text>
+        <view class="co-arrow"></view>
+      </view>
+      <view class="co-row co-row-note">
+        <text class="co-row-k">备注</text>
+        <input class="co-note" value="{{note}}" placeholder="放门口、别按门铃…" placeholder-class="co-ph" maxlength="40" bindinput="onNote" />
+      </view>
+    </view>
+
+    <!-- 金额 -->
+    <view class="pad">
+      <view class="co-bill">
+        <view class="co-bill-r">
+          <text>商品合计</text>
+          <text class="num">¥{{summary.subtotalText}}</text>
+        </view>
+        <view class="co-bill-r">
+          <text>满减</text>
+          <text class="num off" wx:if="{{summary.promo}}">-¥{{summary.promo}}</text>
+          <text class="num dim" wx:else>未满 59</text>
+        </view>
+        <view class="co-bill-r">
+          <text>优惠券</text>
+          <text class="num off" wx:if="{{summary.couponDiscount}}">-¥{{summary.couponDiscount}}</text>
+          <text class="num dim" wx:else>未使用</text>
+        </view>
+        <view class="co-bill-r">
+          <text>配送费</text>
+          <text class="num off" wx:if="{{!summary.delivery}}">免配送费</text>
+          <text class="num" wx:else>¥{{summary.delivery}}</text>
+        </view>
+        <view class="co-bill-total">
+          <text>合计</text>
+          <view class="co-bill-amt">
+            <text class="co-ty">¥</text>
+            <text class="num">{{summary.totalText}}</text>
+          </view>
+        </view>
+        <view class="co-bill-save" wx:if="{{summary.saveText}}">
+          <text>{{summary.saveText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="co-footnote">下单后 30 分钟内可取消；生鲜到货 2 小时内不满意可申请售后。</view>
+
+    <!-- 底部提交 -->
+    <view class="co-bar glass-strong">
+      <view class="co-bar-l">
+        <text class="co-bar-k">合计</text>
+        <view class="co-bar-v">
+          <text class="co-ty">¥</text>
+          <text class="num">{{summary.totalText}}</text>
+        </view>
+      </view>
+      <view class="co-submit press" bindtap="openPay">提交订单</view>
+    </view>
+  </view>
+
+  <!-- 空态 -->
+  <view class="empty" wx:if="{{!loading && empty}}">
+    <view class="empty-orb"></view>
+    <text class="empty-t">没有要结算的菜</text>
+    <text class="empty-s">菜篮里勾选的菜会出现在这里。</text>
+    <view class="btn btn-leaf btn-sm" bindtap="goCart">回菜篮</view>
+  </view>
+  <view class="pad" wx:if="{{loading}}">
+    <view class="sk" style="height:160rpx;border-radius:28rpx;margin-top:28rpx"></view>
+    <view class="sk" style="height:360rpx;border-radius:28rpx;margin-top:22rpx"></view>
+  </view>
+
+  <!-- 优惠券弹层 -->
+  <view class="sheet-mask {{sheet === 'coupon' ? 'on' : ''}}" bindtap="closeSheet">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-grip"></view>
+      <view class="co-sheet-hd">
+        <text class="sheet-t">选一张券</text>
+        <text class="co-sheet-x" bindtap="closeSheet">收起</text>
+      </view>
+      <scroll-view scroll-y="{{true}}" class="co-sheet-scroll">
+        <view wx:for="{{coupons}}" wx:key="id" class="co-cp {{item.selected ? 'on' : ''}} {{(!item.usable || item.used) ? 'dis' : ''}}" data-id="{{item.id}}" bindtap="pickCoupon">
+          <view class="co-cp-l">
+            <view class="co-cp-amt"><text class="co-cp-y">¥</text><text class="co-cp-a num">{{item.amount}}</text></view>
+            <text class="co-cp-th">满 {{item.threshold}} 可用</text>
+          </view>
+          <view class="co-cp-mid">
+            <text class="co-cp-t">{{item.title}}</text>
+            <text class="co-cp-s">{{item.scope}} · {{item.expire}} 到期</text>
+            <text class="co-cp-warn" wx:if="{{!item.usable}}">再买 ¥{{item.threshold - summary.subtotal}} 可用</text>
+            <text class="co-cp-warn" wx:if="{{item.used}}">已使用</text>
+          </view>
+          <view class="co-cp-radio {{item.selected ? 'on' : ''}}">
+            <view class="co-tick2"></view>
+          </view>
+        </view>
+        <view class="co-cp-none {{summary.couponId ? '' : 'on'}}" data-id="none" bindtap="pickCoupon">
+          <text>不使用优惠券</text>
+          <view class="co-cp-radio {{summary.couponId ? '' : 'on'}}">
+            <view class="co-tick2"></view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 地址弹层 -->
+  <view class="sheet-mask {{sheet === 'addr' ? 'on' : ''}}" bindtap="closeSheet">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-grip"></view>
+      <view class="co-sheet-hd">
+        <text class="sheet-t">送到哪儿</text>
+        <text class="co-sheet-x" bindtap="closeSheet">收起</text>
+      </view>
+      <view wx:for="{{addresses}}" wx:key="id" class="co-ad {{address.id === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="pickAddr">
+        <view class="co-ad-tag">{{item.tag}}</view>
+        <view class="co-ad-mid">
+          <view class="co-ad-hd">
+            <text class="co-ad-name">{{item.name}}</text>
+            <text class="co-ad-phone">{{item.phone}}</text>
+          </view>
+          <text class="co-ad-detail">{{item.detail}}</text>
+        </view>
+        <view class="co-cp-radio {{address.id === item.id ? 'on' : ''}}">
+          <view class="co-tick2"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 支付弹窗 -->
+  <view class="pay-mask {{payStep >= 1 ? 'on' : ''}}">
+    <view class="pay-box" wx:if="{{payStep === 1}}" catchtap="noop">
+      <view class="pay-x" bindtap="closePay">
+        <view class="pay-xa"></view>
+        <view class="pay-xb"></view>
+      </view>
+      <text class="pay-k">微信支付</text>
+      <text class="pay-title">晨摘鲜果</text>
+      <view class="pay-amt">
+        <text class="pay-y">¥</text>
+        <text class="num">{{payTotal}}</text>
+      </view>
+      <view class="pay-line"></view>
+      <view class="pay-method">
+        <view class="pay-wx"></view>
+        <text>微信支付</text>
+        <view class="pay-check"><view class="co-tick2"></view></view>
+      </view>
+      <view class="pay-btn press" bindtap="confirmPay">确认支付</view>
+      <view class="pay-cancel" bindtap="closePay">再想想</view>
+    </view>
+    <view class="pay-box" wx:if="{{payStep === 2}}">
+      <view class="pay-spin"></view>
+      <text class="pay-doing">正在确认支付…</text>
+      <text class="pay-doing-s">别关掉，很快就好</text>
+    </view>
+  </view>
+
+  <!-- 支付成功：光爆 + 彩带 -->
+  <view class="done" wx:if="{{payStep === 3}}">
+    <view class="done-burst">
+      <view class="done-ring r1"></view>
+      <view class="done-ring r2"></view>
+      <view class="done-ring r3"></view>
+    </view>
+    <view wx:for="{{confetti}}" wx:key="id" class="cf-l"
+      style="left:{{item.left}}%;background:{{item.color}};width:{{item.w}}rpx;height:{{item.h}}rpx;animation-delay:{{item.delay}}ms;animation-duration:{{item.dur}}ms"></view>
+    <view class="done-card">
+      <view class="done-check">
+        <view class="done-tick"></view>
+      </view>
+      <text class="done-t">支付成功</text>
+      <view class="done-amt">
+        <text class="done-y">¥</text>
+        <text class="num">{{paidTotal}}</text>
+      </view>
+      <text class="done-s">订单 {{paidOrderId}}</text>
+      <text class="done-s">{{paidSlot}} 送到 · 获得 {{paidPoints}} 积分</text>
+      <view class="done-btns">
+        <view class="btn btn-ghost btn-sm" bindtap="goHome">继续逛逛</view>
+        <view class="btn btn-leaf btn-sm" bindtap="goOrders">查看配送</view>
+      </view>
+    </view>
+  </view>
+</view>

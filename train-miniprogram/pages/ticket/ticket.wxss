@@ -1,0 +1,413 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #12345C 0%, #0E2A4F 32%, #0B2240 100%);
+  padding: 10rpx 26rpx 30rpx;
+}
+
+/* ================= 成功提示 ================= */
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26rpx 0 30rpx;
+}
+
+.succ-check {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: rgba(18, 183, 106, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sc-inner {
+  width: 66rpx;
+  height: 66rpx;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 20rpx rgba(18, 183, 106, 0.4);
+}
+
+.succ-t {
+  margin-top: 18rpx;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 2rpx;
+}
+
+.succ-s {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ================= 车票 ================= */
+.ticket {
+  background: #fff;
+  border-radius: 30rpx;
+  overflow: hidden;
+  box-shadow: 0 20rpx 60rpx rgba(3, 12, 26, 0.34);
+}
+
+.tk-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx 0;
+}
+
+.tk-code-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.tk-code {
+  font-size: 34rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  color: var(--ink);
+}
+
+.tk-type {
+  font-size: 18rpx;
+  color: var(--ink-3);
+  background: #F2F5F9;
+  padding: 3rpx 9rpx;
+  border-radius: 4rpx;
+}
+
+.tk-status {
+  font-size: 20rpx;
+  padding: 5rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.tk-status.ok {
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.tk-status.mute {
+  color: var(--ink-3);
+  background: #F1F4F8;
+}
+
+.tk-route {
+  display: flex;
+  align-items: flex-end;
+  padding: 26rpx 32rpx 8rpx;
+}
+
+.tk-end {
+  width: 190rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.tk-end.right {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.tk-time {
+  font-size: 60rpx;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -1.5rpx;
+  color: var(--ink);
+}
+
+.tk-st {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: var(--ink-2);
+}
+
+.tk-mid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 8rpx;
+}
+
+.tk-dur {
+  font-size: 19rpx;
+  color: var(--ink-3);
+}
+
+.tk-line {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 9rpx 0 7rpx;
+}
+
+.tk-dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.tk-dash {
+  flex: 1;
+  height: 1rpx;
+  margin: 0 5rpx;
+  background: repeating-linear-gradient(90deg, #C9D6E8 0 6rpx, transparent 6rpx 12rpx);
+}
+
+.tk-tri {
+  width: 0;
+  height: 0;
+  border-left: 9rpx solid var(--blue);
+  border-top: 5rpx solid transparent;
+  border-bottom: 5rpx solid transparent;
+}
+
+.tk-date {
+  font-size: 19rpx;
+  color: var(--ink-3);
+}
+
+/* 信息格 */
+.tk-grid {
+  display: flex;
+  margin: 22rpx 26rpx 0;
+  padding: 22rpx 0;
+  background: #F7F9FC;
+  border-radius: 18rpx;
+}
+
+.tg {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.tg-k {
+  font-size: 19rpx;
+  color: var(--ink-3);
+}
+
+.tg-v {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* 撕口 */
+.tear {
+  display: flex;
+  align-items: center;
+  margin: 22rpx 0 0;
+  position: relative;
+}
+
+.notch {
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  background: #0C2544;
+  flex-shrink: 0;
+}
+
+.notch:first-child {
+  margin-left: -17rpx;
+}
+
+.notch:last-child {
+  margin-right: -17rpx;
+}
+
+.tear-line {
+  flex: 1;
+  height: 1rpx;
+  margin: 0 6rpx;
+  background: repeating-linear-gradient(90deg, #E1E8F1 0 10rpx, transparent 10rpx 20rpx);
+}
+
+/* 二维码 */
+.qr-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22rpx 32rpx 8rpx;
+}
+
+.qr-frame {
+  padding: 16rpx;
+  border-radius: 16rpx;
+  background: #fff;
+  box-shadow: 0 6rpx 20rpx rgba(14, 42, 79, 0.09);
+}
+
+.qr-canvas {
+  width: 320rpx;
+  height: 320rpx;
+  display: block;
+}
+
+.qr-tip {
+  margin-top: 16rpx;
+  font-size: 20rpx;
+  color: var(--ink-3);
+  letter-spacing: 0.5rpx;
+}
+
+.order-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 16rpx;
+  padding: 10rpx 20rpx;
+  border-radius: 30rpx;
+  background: #F6F9FD;
+}
+
+.or-label {
+  font-size: 20rpx;
+  color: var(--ink-3);
+}
+
+.or-val {
+  font-size: 22rpx;
+  color: var(--ink-2);
+  letter-spacing: 1rpx;
+}
+
+.or-copy {
+  font-size: 20rpx;
+  color: var(--blue);
+}
+
+/* 乘客 */
+.psg-area {
+  margin: 18rpx 26rpx 0;
+  padding: 6rpx 0 18rpx;
+  border-top: 1rpx solid #F3F6FA;
+}
+
+.psg {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 6rpx 0;
+}
+
+.psg-avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 24rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.psg-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.psg-name {
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.psg-id {
+  margin-top: 2rpx;
+  font-size: 19rpx;
+  color: var(--ink-3);
+}
+
+.psg-type {
+  font-size: 19rpx;
+  color: var(--ink-3);
+}
+
+/* ================= 操作 ================= */
+.actions {
+  display: flex;
+  gap: 20rpx;
+  margin: 26rpx 8rpx 0;
+}
+
+.act {
+  flex: 1;
+  height: 84rpx;
+  border-radius: 42rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27rpx;
+  font-weight: 500;
+  letter-spacing: 1rpx;
+}
+
+.act-ghost {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.act-danger {
+  color: #FF9A9D;
+  background: rgba(229, 72, 77, 0.14);
+  border: 1rpx solid rgba(229, 72, 77, 0.3);
+}
+
+/* ================= 提示 ================= */
+.tips {
+  margin: 30rpx 8rpx 0;
+  padding: 26rpx 24rpx;
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.tips-t {
+  font-size: 23rpx;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  margin-bottom: 4rpx;
+}
+
+.tips-l {
+  font-size: 19rpx;
+  color: rgba(255, 255, 255, 0.42);
+  line-height: 1.7;
+}
+
+.back {
+  margin: 30rpx 0 6rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.back-arrow {
+  font-size: 26rpx;
+}

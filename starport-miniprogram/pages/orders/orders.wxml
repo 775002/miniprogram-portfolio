@@ -1,0 +1,77 @@
+<view class="page has-tab od">
+  <view class="stage">
+    <view class="od-hd pad">
+      <text class="hud">ORDER ARCHIVE</text>
+      <text class="od-title grad-t">我的订单</text>
+      <text class="od-sub">每一张运单都是一份签署过的契约</text>
+    </view>
+
+    <!-- 搜索 -->
+    <view class="pad">
+      <view class="od-search glass">
+        <view class="mag"></view>
+        <input
+          class="od-input"
+          placeholder="搜运单号、物品、收件人或城市"
+          placeholder-class="field-ph"
+          value="{{kw}}"
+          bindinput="onSearchInput"
+          confirm-type="search"
+        />
+        <view wx:if="{{kw}}" class="od-clear tap" bindtap="onClear">×</view>
+      </view>
+    </view>
+
+    <!-- 状态 -->
+    <scroll-view scroll-x="{{true}}" class="od-tabs">
+      <view class="od-tab-row">
+        <view
+          wx:for="{{tabs}}"
+          wx:key="key"
+          class="od-tab {{active === item.key ? 'on' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onTab"
+        >
+          <text>{{item.name}}</text>
+          <view wx:if="{{active === item.key}}" class="od-tab-bar"></view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="pad od-body">
+      <view class="between od-count">
+        <text class="od-count-k">共 {{total}} 张运单</text>
+        <text class="od-count-k">{{active === 'all' ? '按签署时间倒序' : '按状态筛选'}}</text>
+      </view>
+
+      <block wx:if="{{loading && !loaded}}">
+        <view class="sk-card glass">
+          <view class="sk sk-a"></view>
+          <view class="sk sk-b"></view>
+        </view>
+        <view class="sk-card glass">
+          <view class="sk sk-a"></view>
+          <view class="sk sk-b"></view>
+        </view>
+      </block>
+      <block wx:elif="{{list.length}}">
+        <order-card
+          wx:for="{{list}}"
+          wx:key="id"
+          item="{{item}}"
+          class="rise"
+          style="animation-delay:{{index * 60}}ms"
+          bind:open="openTrack"
+        ></order-card>
+      </block>
+      <block wx:else>
+        <empty-tip
+          title="{{kw ? '没有搜到相关运单' : '这里还没有运单'}}"
+          sub="{{kw ? '换个关键词，或清空搜索' : '寄出一件，让它成为你的第一份契约'}}"
+          action-text="去寄一件"
+          bind:action="goShip"
+        ></empty-tip>
+      </block>
+    </view>
+  </view>
+</view>

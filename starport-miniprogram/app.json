@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/ship/ship",
+    "pages/orders/orders",
+    "pages/mine/mine",
+    "pages/scan/scan",
+    "pages/confirm/confirm",
+    "pages/track/track",
+    "pages/address/address",
+    "pages/coupon/coupon"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#04060D",
+    "navigationBarTitleText": "星驿",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#04060D",
+    "backgroundColorTop": "#04060D",
+    "backgroundColorBottom": "#04060D",
+    "onReachBottomDistance": 80
+  },
+  "tabBar": {
+    "color": "#62789A",
+    "selectedColor": "#23E6FF",
+    "backgroundColor": "#070C18",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab/home-off.png",
+        "selectedIconPath": "images/tab/home-on.png"
+      },
+      {
+        "pagePath": "pages/ship/ship",
+        "text": "寄件",
+        "iconPath": "images/tab/ship-off.png",
+        "selectedIconPath": "images/tab/ship-on.png"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "订单",
+        "iconPath": "images/tab/order-off.png",
+        "selectedIconPath": "images/tab/order-on.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab/me-off.png",
+        "selectedIconPath": "images/tab/me-on.png"
+      }
+    ],
+    "custom": true
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

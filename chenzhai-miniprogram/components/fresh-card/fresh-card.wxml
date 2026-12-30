@@ -1,0 +1,50 @@
+<view class="fc {{flipped ? 'flipped' : ''}}" bindtap="onFlip">
+  <view class="fc-inner">
+    <view class="fc-face fc-front">
+      <view class="fc-imgwrap">
+        <image class="fc-img" src="{{product.img}}" mode="aspectFill" lazy-load="{{true}}" />
+        <view class="fc-badge" wx:if="{{product.badge}}">{{product.badge}}</view>
+        <view class="fc-fresh fc-{{product.fresh.level}}">
+          <view class="fc-dot"></view>
+          <text>{{product.fresh.levelText}}</text>
+        </view>
+        <view class="fc-hint">轻点翻面 · 看溯源</view>
+      </view>
+      <view class="fc-info">
+        <text class="fc-name">{{product.name}}</text>
+        <text class="fc-spec">{{product.spec}} · {{product.origin}}</text>
+        <view class="fc-row">
+          <view class="fc-price">
+            <text class="fc-y">¥</text>
+            <text class="fc-p num">{{product.priceInt}}</text>
+            <text class="fc-d num" wx:if="{{product.priceDec}}">{{product.priceDec}}</text>
+            <text class="fc-u">/{{product.unit}}</text>
+          </view>
+          <text class="fc-orig num">¥{{product.origText}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="fc-face fc-back">
+      <view class="fc-back-glow"></view>
+      <text class="fc-back-k">溯源</text>
+      <view class="fc-tr">
+        <text class="fc-tl">产地</text>
+        <text class="fc-tv">{{product.origin}}</text>
+      </view>
+      <view class="fc-tr">
+        <text class="fc-tl">农场</text>
+        <text class="fc-tv">{{product.farm}}</text>
+      </view>
+      <view class="fc-tr">
+        <text class="fc-tl">采摘</text>
+        <text class="fc-tv">{{product.badge}}</text>
+      </view>
+      <view class="fc-tr">
+        <text class="fc-tl">赏味</text>
+        <text class="fc-tv">还剩 {{product.fresh.text}}</text>
+      </view>
+      <view class="fc-bar"><view class="fc-bar-in fc-bar-{{product.fresh.level}}" style="width:{{product.fresh.pct}}%"></view></view>
+      <button class="fc-add {{jump ? 'jump' : ''}}" catchtap="onAdd">放进菜篮</button>
+    </view>
+  </view>
+</view>

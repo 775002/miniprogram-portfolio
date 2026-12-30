@@ -1,0 +1,526 @@
+/* ============================================================
+   潮间 TIDELINE · 全局设计体系
+   方向：正午浅海的透光玻璃 × 潮间带博物图鉴
+   —— 底色是被日光照透的浅水，卡片是浮在水面的玻璃片，
+      墨色只用来写字，珊瑚色只标记“此刻 / 低潮 / 行动”。
+   ============================================================ */
+page {
+  --bg: #E9F3EE;
+  --bg-2: #D8ECE6;
+  --foam: #F7FBF8;
+  --paper: #FBFDFA;
+  --ink: #06262E;
+  --ink-2: #274A50;
+  --sub: #5D7C7D;
+  --dim: #8CA6A4;
+  --line: rgba(6, 38, 46, 0.10);
+  --line-2: rgba(6, 38, 46, 0.18);
+  --sea: #0E7C86;
+  --sea-2: #0A5E68;
+  --glass: #9FE7DD;
+  --mint: #D8F2EC;
+  --coral: #F26B4F;
+  --coral-2: #D9533A;
+  --coral-soft: #FFE1D8;
+  --sun: #F3C55C;
+  --deep: #062A33;
+  --deep-2: #0B414A;
+  --r-lg: 44rpx;
+  --r-md: 34rpx;
+  --r-sm: 24rpx;
+  --shadow: 0 18rpx 50rpx rgba(6, 38, 46, 0.10);
+  --shadow-soft: 0 10rpx 28rpx rgba(6, 38, 46, 0.07);
+
+  background: #E9F3EE;
+  color: var(--ink);
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+view, text, scroll-view, image, input, textarea, button {
+  box-sizing: border-box;
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  color: var(--ink);
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  padding: 12rpx 32rpx 210rpx;
+}
+
+.wrap.sub {
+  padding-bottom: 150rpx;
+}
+
+.serif {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ---------- 玻璃：只在前景上使用，保证墨色可读 ---------- */
+.glass {
+  position: relative;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.30) 48%, rgba(159, 231, 221, 0.24));
+  -webkit-backdrop-filter: blur(36rpx) saturate(1.35);
+  backdrop-filter: blur(36rpx) saturate(1.35);
+  border: 1rpx solid rgba(255, 255, 255, 0.74);
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, 0.9), inset 0 -1rpx 0 rgba(6, 38, 46, 0.05), 0 18rpx 50rpx rgba(6, 38, 46, 0.10);
+  border-radius: var(--r-lg);
+}
+
+.glass-strong {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(244, 252, 249, 0.66) 52%, rgba(208, 240, 233, 0.7));
+  -webkit-backdrop-filter: blur(44rpx) saturate(1.4);
+  backdrop-filter: blur(44rpx) saturate(1.4);
+  border: 1rpx solid rgba(255, 255, 255, 0.86);
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, 0.95), 0 20rpx 54rpx rgba(6, 38, 46, 0.12);
+  border-radius: var(--r-lg);
+}
+
+.glass-lite {
+  background: rgba(255, 255, 255, 0.42);
+  -webkit-backdrop-filter: blur(24rpx) saturate(1.25);
+  backdrop-filter: blur(24rpx) saturate(1.25);
+  border: 1rpx solid rgba(255, 255, 255, 0.66);
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.8);
+}
+
+.glass-deep {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  color: #F2FBF8;
+  background: radial-gradient(130% 120% at 82% 0%, #1B7C7E 0%, #0B4A54 42%, #062A33 82%);
+  border: 1rpx solid rgba(190, 245, 236, 0.3);
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, 0.22), 0 24rpx 60rpx rgba(6, 38, 46, 0.26);
+}
+
+/* ---------- 文字层级 ---------- */
+.kicker {
+  display: block;
+  font-size: 20rpx;
+  letter-spacing: 4rpx;
+  color: var(--sub);
+  text-transform: uppercase;
+}
+
+.h1 {
+  display: block;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  font-size: 54rpx;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 1rpx;
+  color: var(--ink);
+}
+
+.h2 {
+  display: block;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  font-size: 36rpx;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.lede {
+  display: block;
+  font-size: 25rpx;
+  color: var(--sub);
+  line-height: 1.72;
+}
+
+.muted { color: var(--sub); }
+.coral { color: var(--coral); }
+.sea { color: var(--sea); }
+.tnum { font-variant-numeric: tabular-nums; }
+
+.page-head {
+  padding: 16rpx 4rpx 26rpx;
+}
+
+.page-head .h1 {
+  margin: 8rpx 0 6rpx;
+}
+
+/* ---------- 按钮与胶囊 ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100rpx;
+  padding: 0 44rpx;
+  border-radius: 50rpx;
+  background: linear-gradient(135deg, #FF8E74 0%, #F26B4F 46%, #D9533A 100%);
+  color: #FFF9F5;
+  font-size: 30rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  box-shadow: 0 18rpx 38rpx rgba(226, 91, 65, 0.28), inset 0 2rpx 0 rgba(255, 255, 255, 0.38), inset 0 -2rpx 0 rgba(150, 40, 22, 0.18);
+}
+
+.btn-hover {
+  transform: scale(0.985);
+  opacity: 0.92;
+}
+
+.btn-soft {
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.78), rgba(159, 231, 221, 0.38));
+  color: var(--ink);
+  border: 1rpx solid rgba(255, 255, 255, 0.86);
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, 0.94), 0 12rpx 30rpx rgba(6, 38, 46, 0.08);
+}
+
+.btn-disabled {
+  opacity: 0.38;
+  box-shadow: none;
+}
+
+.btn-reset {
+  margin: 0;
+  padding: 0;
+  line-height: normal;
+  background: transparent;
+  border-radius: 0;
+  border: 0;
+}
+.btn-reset::after { border: 0; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 62rpx;
+  padding: 0 28rpx;
+  border-radius: 34rpx;
+  font-size: 24rpx;
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.42);
+  border: 1rpx solid rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.8);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.chip.on {
+  color: #F2FBF8;
+  background: linear-gradient(140deg, #10454D, #062A33);
+  border-color: #062A33;
+  box-shadow: 0 10rpx 22rpx rgba(6, 38, 46, 0.2), inset 0 1rpx 0 rgba(255, 255, 255, 0.18);
+}
+
+.chip.on .chip-n {
+  color: rgba(242, 251, 248, 0.62);
+}
+
+.chip-n {
+  margin-left: 8rpx;
+  font-size: 20rpx;
+  color: var(--dim);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 42rpx;
+  padding: 0 16rpx;
+  border-radius: 22rpx;
+  font-size: 20rpx;
+  letter-spacing: 1rpx;
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.5);
+  border: 1rpx solid rgba(255, 255, 255, 0.7);
+}
+
+.tag-sea { color: #0A555E; background: rgba(159, 231, 221, 0.42); }
+.tag-coral { color: #B03E27; background: rgba(242, 107, 79, 0.14); border-color: rgba(242, 107, 79, 0.24); }
+.tag-sun { color: #7A5410; background: rgba(243, 197, 92, 0.24); }
+.tag-dark { color: #F2FBF8; background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.24); }
+
+.dot-sep {
+  display: inline-block;
+  width: 6rpx;
+  height: 6rpx;
+  border-radius: 50%;
+  background: var(--dim);
+  margin: 0 14rpx;
+  vertical-align: middle;
+  opacity: 0.7;
+}
+
+/* ---------- 章、箭头、开关 ---------- */
+.seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 50%;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #FFF8F0;
+  background: radial-gradient(circle at 35% 28%, #FF9A81, #EF6449 62%, #C84830);
+  border: 2rpx solid rgba(255, 244, 232, 0.68);
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, 0.4), 0 8rpx 18rpx rgba(226, 91, 65, 0.26);
+  transform: rotate(-6deg);
+  flex: none;
+}
+
+.seal-sea {
+  background: radial-gradient(circle at 35% 28%, #6FD9D0, #12828A 64%, #0A5A63);
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, 0.38), 0 8rpx 18rpx rgba(14, 124, 134, 0.24);
+}
+
+.chev {
+  width: 14rpx;
+  height: 14rpx;
+  border-top: 3rpx solid currentColor;
+  border-right: 3rpx solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.7;
+  flex: none;
+}
+
+.chev.down { transform: rotate(135deg); }
+.chev.left { transform: rotate(-135deg); }
+
+.arrow-line {
+  position: relative;
+  width: 34rpx;
+  height: 2rpx;
+  background: currentColor;
+  opacity: 0.7;
+}
+.arrow-line::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -6rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border-top: 2rpx solid currentColor;
+  border-right: 2rpx solid currentColor;
+  transform: rotate(45deg);
+}
+
+.link-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  color: var(--sea);
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+/* ---------- 卡片头 ---------- */
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-bottom: 22rpx;
+}
+
+.card-title {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.card-note {
+  font-size: 21rpx;
+  color: var(--sub);
+  letter-spacing: 0.5rpx;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 42rpx 4rpx 20rpx;
+}
+
+.section-head .section-title {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.section-head .section-more {
+  font-size: 23rpx;
+  color: var(--sea);
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+/* ---------- 底部弹层 ---------- */
+.mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 300;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(4, 28, 34, 0.42);
+  -webkit-backdrop-filter: blur(10rpx);
+  backdrop-filter: blur(10rpx);
+  animation: maskIn 0.22s ease both;
+}
+
+.sheet {
+  width: 100%;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 16rpx 32rpx calc(40rpx + env(safe-area-inset-bottom));
+  border-radius: 48rpx 48rpx 0 0;
+  background: linear-gradient(165deg, rgba(252, 255, 253, 0.97), rgba(231, 246, 241, 0.96) 58%, rgba(214, 238, 232, 0.97));
+  border-top: 1rpx solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 -30rpx 80rpx rgba(4, 28, 34, 0.24);
+  animation: sheetUp 0.34s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+.sheet-grip {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: 8rpx;
+  background: rgba(6, 38, 46, 0.16);
+  margin: 0 auto 22rpx;
+}
+
+.sheet-title {
+  display: block;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.sheet-note {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: var(--sub);
+  line-height: 1.65;
+}
+
+.sheet-close {
+  position: absolute;
+  right: 16rpx;
+  top: 12rpx;
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sub);
+}
+
+.sheet-close::before,
+.sheet-close::after {
+  content: "";
+  position: absolute;
+  width: 26rpx;
+  height: 2rpx;
+  background: currentColor;
+  border-radius: 2rpx;
+}
+.sheet-close::before { transform: rotate(45deg); }
+.sheet-close::after { transform: rotate(-45deg); }
+
+/* ---------- 骨架与空态 ---------- */
+.skeleton {
+  border-radius: var(--r-md);
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.34) 20%, rgba(255, 255, 255, 0.72) 38%, rgba(255, 255, 255, 0.34) 56%);
+  background-size: 220% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.empty {
+  padding: 90rpx 30rpx;
+  text-align: center;
+}
+
+.empty-orb {
+  width: 140rpx;
+  height: 140rpx;
+  margin: 0 auto 26rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.95), rgba(159, 231, 221, 0.55) 52%, rgba(14, 124, 134, 0.18));
+  border: 1rpx solid rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 3rpx 0 rgba(255, 255, 255, 0.9), 0 16rpx 40rpx rgba(14, 124, 134, 0.12);
+  position: relative;
+}
+.empty-orb::after {
+  content: "";
+  position: absolute;
+  left: 24rpx;
+  top: 36rpx;
+  width: 44rpx;
+  height: 22rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  transform: rotate(-18deg);
+  filter: blur(4rpx);
+}
+
+.empty-title {
+  display: block;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--ink);
+}
+.empty-text {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: var(--sub);
+}
+
+.foot-note {
+  margin: 46rpx 0 0;
+  text-align: center;
+  font-size: 20rpx;
+  color: var(--dim);
+  letter-spacing: 0.5rpx;
+  line-height: 1.7;
+}
+
+/* ---------- 动效 ---------- */
+@keyframes maskIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheetUp { from { transform: translateY(70rpx); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(24rpx); } to { opacity: 1; transform: translateY(0); } }
+@keyframes shimmer { from { background-position: 140% 0; } to { background-position: -80% 0; } }
+@keyframes breathe { 0%, 100% { transform: scale(1); opacity: 0.82; } 50% { transform: scale(1.06); opacity: 1; } }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10rpx); } }
+@keyframes popIn { 0% { transform: scale(0.82); opacity: 0; } 60% { transform: scale(1.04); opacity: 1; } 100% { transform: scale(1); } }
+
+.anim-rise { animation: riseIn 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+.anim-fade { animation: fadeIn 0.5s ease both; }
+
+.calm .calm-stop { animation: none !important; }

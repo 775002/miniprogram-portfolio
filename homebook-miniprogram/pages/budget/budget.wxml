@@ -1,0 +1,107 @@
+<view class="page bd">
+  <view class="stage pad bd-stage">
+
+    <view class="bd-hd">
+      <view class="col">
+        <text class="bd-k">BUDGET · {{monthTitle}}</text>
+        <text class="bd-t">月度预算</text>
+      </view>
+      <text class="bd-edit tap" bindtap="openEdit">改预算</text>
+    </view>
+
+    <view class="bd-hero {{over ? 'over' : ''}} {{near ? 'near' : ''}}">
+      <view class="bd-hero-glow"></view>
+      <text class="bd-hero-k">{{over ? '已经超支' : near ? '快用到上限了' : '这个月还很稳'}}</text>
+      <view class="bd-pct-row">
+        <text class="bd-pct num">{{pct}}</text>
+        <text class="bd-pct-s">%</text>
+        <text class="bd-pct-used">已用</text>
+      </view>
+      <view class="bd-bar"><view class="bd-fill {{over ? 'over' : ''}}" style="width: {{pct}}%"></view></view>
+      <view class="bd-hero-stats">
+        <view class="bd-hero-s">
+          <text class="bd-hero-sk">预算</text>
+          <text class="bd-hero-sv num">¥{{totalText}}</text>
+        </view>
+        <view class="bd-hero-s">
+          <text class="bd-hero-sk">已花</text>
+          <text class="bd-hero-sv num">¥{{spentText}}</text>
+        </view>
+        <view class="bd-hero-s">
+          <text class="bd-hero-sk">{{over ? '超支' : '还剩'}}</text>
+          <text class="bd-hero-sv num {{over ? 'danger' : ''}}">¥{{leftText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="bd-warn" wx:if="{{over}}">
+      <view class="bd-warn-dot"></view>
+      <text>预算已超支，界面边缘的红色呼吸灯会一直提醒你，直到下个月重置。</text>
+    </view>
+
+    <view class="sec">
+      <view class="col">
+        <text class="sec-k">CATEGORY</text>
+        <text class="sec-t">分类额度</text>
+      </view>
+      <text class="sec-more">本月已花 / 额度</text>
+    </view>
+
+    <view class="bd-card">
+      <view class="bd-cat {{item.over ? 'over' : ''}}" wx:for="{{cats}}" wx:key="id">
+        <image class="bd-cat-i" src="{{item.icon}}" mode="aspectFit"></image>
+        <view class="bd-cat-mid">
+          <view class="row between">
+            <view class="row">
+              <text class="bd-cat-n">{{item.name}}</text>
+              <text class="bd-cat-tag" wx:if="{{item.over}}">超了</text>
+            </view>
+            <text class="bd-cat-v num">{{item.spentText}} / {{item.budgetText}}</text>
+          </view>
+          <view class="bd-cat-bar"><view class="bd-cat-fill {{item.over ? 'over' : ''}}" style="width: {{item.pct}}%; background: {{item.over ? '#C56F63' : item.color}}"></view></view>
+        </view>
+        <text class="bd-cat-pct num">{{item.pct}}%</text>
+      </view>
+    </view>
+
+    <view class="sec">
+      <view class="col">
+        <text class="sec-k">HISTORY</text>
+        <text class="sec-t">近三个月</text>
+      </view>
+    </view>
+
+    <view class="bd-his">
+      <view class="bd-his-i" wx:for="{{history}}" wx:key="key">
+        <view class="bd-his-barwrap">
+          <view class="bd-his-bar {{item.over ? 'over' : ''}}" style="height: {{item.pct}}%"></view>
+        </view>
+        <text class="bd-his-v num">{{item.spentText}}</text>
+        <text class="bd-his-l">{{item.label}}</text>
+      </view>
+    </view>
+
+    <view class="bd-tip">
+      <text>预算只约束“家庭日常”账本；装修、旅行这类临时账本用自己的额度，互不打扰。</text>
+    </view>
+  </view>
+
+  <view class="sheet-mask" wx:if="{{editing}}" bindtap="closeEdit">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-bar"></view>
+      <text class="sheet-t">这个月打算花多少</text>
+      <text class="sheet-s">改完立刻生效，分类额度保持不变</text>
+      <view class="sheet-in-row">
+        <text class="sheet-y">¥</text>
+        <input class="sheet-input" value="{{inputTotal}}" type="digit" placeholder="6000" placeholder-class="sheet-ph" bindinput="onTotal"></input>
+      </view>
+      <view class="bd-presets">
+        <view class="bd-preset {{inputTotal === p ? 'on' : ''}}" wx:for="{{presets}}" wx:for-item="p" wx:key="*this" data-v="{{p}}" bindtap="pickPreset">{{p}}</view>
+      </view>
+      <view class="sheet-acts">
+        <view class="btn btn-ghost sheet-btn tap" bindtap="closeEdit">取消</view>
+        <view class="btn btn-main sheet-btn tap" bindtap="save">保存</view>
+      </view>
+    </view>
+  </view>
+</view>

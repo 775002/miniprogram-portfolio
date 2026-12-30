@@ -1,0 +1,161 @@
+<view class="page {{theme === 'dark' ? 'dark' : ''}} has-tab">
+
+  <!-- 个人区 -->
+  <view class="mn-hd pad">
+    <view class="aurora"></view>
+    <view class="mn-top">
+      <view class="mn-id">
+        <image class="mn-ava" src="/images/art/avatar.jpg" mode="aspectFill"></image>
+        <view class="mn-id-m">
+          <view class="mn-name-row">
+            <text class="mn-name serif">刘子琳</text>
+            <text class="mn-role {{role === 'author' ? 'ok' : ''}}">{{role === 'author' ? '作者' : '访客'}}</text>
+          </view>
+          <text class="mn-bio">软件技术专业 · 写页面，也写日子</text>
+        </view>
+      </view>
+      <view class="mn-theme tap" bindtap="onThemeTap">
+        <view class="ico-sun" wx:if="{{theme === 'light'}}"></view>
+        <view class="ico-moon" wx:else></view>
+      </view>
+    </view>
+
+    <view class="mn-stats">
+      <view class="ms">
+        <text class="ms-n num">{{st.read}}</text>
+        <text class="ms-l">读过</text>
+      </view>
+      <view class="ms">
+        <text class="ms-n num">{{st.favs}}</text>
+        <text class="ms-l">收藏</text>
+      </view>
+      <view class="ms">
+        <text class="ms-n num">{{st.comments}}</text>
+        <text class="ms-l">我写的评论</text>
+      </view>
+      <view class="ms">
+        <text class="ms-n num">{{st.works}}</text>
+        <text class="ms-l">作品</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近七天 -->
+  <view class="pad">
+    <view class="mn-week">
+      <view class="mw-hd">
+        <text class="mw-t serif">最近七天</text>
+        <text class="mw-n num">{{weekTotal}} 次阅读</text>
+      </view>
+      <view class="mw-bars">
+        <view wx:for="{{traffic}}" wx:key="index" class="mw-col">
+          <view class="mw-track">
+            <view class="mw-bar" style="height:{{item.h}}%"></view>
+          </view>
+          <text class="mw-l">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 菜单 -->
+  <view class="pad mn-menu">
+    <view class="mn-item tap" bindtap="goWrite">
+      <view class="mi-ico"><view class="mi-pen"></view></view>
+      <view class="mi-m">
+        <text class="mi-t">写一篇 / 上传作品</text>
+        <text class="mi-s">{{role === 'author' ? '可以先存草稿，也可以直接发布' : '访客只能看，切回作者后可写'}}</text>
+      </view>
+      <view wx:if="{{role !== 'author'}}" class="mi-lock"></view>
+      <view wx:else class="mi-ar"></view>
+    </view>
+
+    <view class="mn-item tap" bindtap="goFavs">
+      <view class="mi-ico"><view class="mi-bm"></view></view>
+      <view class="mi-m">
+        <text class="mi-t">我的收藏</text>
+        <text class="mi-s">收进书架的文章都在这儿</text>
+      </view>
+      <text class="mi-badge num">{{st.favs}}</text>
+      <view class="mi-ar"></view>
+    </view>
+
+    <view class="mn-item tap" bindtap="goComments">
+      <view class="mi-ico"><view class="mi-cm"></view></view>
+      <view class="mi-m">
+        <text class="mi-t">我的评论</text>
+        <text class="mi-s">我留在别人文章下面的话</text>
+      </view>
+      <text class="mi-badge num">{{st.comments}}</text>
+      <view class="mi-ar"></view>
+    </view>
+
+    <view class="mn-item tap" bindtap="goManage">
+      <view class="mi-ico"><view class="mi-ch"></view></view>
+      <view class="mi-m">
+        <text class="mi-t">后台管理</text>
+        <text class="mi-s">审核投稿、看阅读趋势与分类占比</text>
+      </view>
+      <view wx:if="{{pending > 0}}" class="mi-dot-num num">{{pending}}</view>
+      <view wx:if="{{role !== 'author'}}" class="mi-lock"></view>
+      <view wx:else class="mi-ar"></view>
+    </view>
+
+    <view class="mn-item tap" bindtap="goAbout">
+      <view class="mi-ico"><view class="mi-heart"></view></view>
+      <view class="mi-m">
+        <text class="mi-t">关于我</text>
+        <text class="mi-s">一段自我介绍，和几段日常</text>
+      </view>
+      <view class="mi-ar"></view>
+    </view>
+
+    <view class="mn-item tap" bindtap="goMemory">
+      <view class="mi-ico"><view class="mi-clock"></view></view>
+      <view class="mi-m">
+        <text class="mi-t">旧时光</text>
+        <text class="mi-s">随机抽一张记得的日子</text>
+      </view>
+      <view class="mi-ar"></view>
+    </view>
+  </view>
+
+  <!-- 设置 -->
+  <view class="pad mn-set">
+    <text class="mn-set-t serif">设置</text>
+    <view class="set-card">
+      <view class="set-row">
+        <view class="set-m">
+          <text class="set-t">深色模式</text>
+          <text class="set-s">夜里看字更舒服，立即生效</text>
+        </view>
+        <switch checked="{{theme === 'dark'}}" color="#BF5636" bindchange="onThemeSwitch" />
+      </view>
+
+      <view class="set-hair"></view>
+
+      <view class="set-row">
+        <view class="set-m">
+          <text class="set-t">访客模式</text>
+          <text class="set-s">{{role === 'author' ? '打开后模拟读者：只读、可评论' : '当前是访客，写作与后台已上锁'}}</text>
+        </view>
+        <switch checked="{{role !== 'author'}}" color="#BF5636" bindchange="onRoleSwitch" />
+      </view>
+
+      <view class="set-hair"></view>
+
+      <view class="set-row tap" bindtap="onReset">
+        <view class="set-m">
+          <text class="set-t">清除本地数据</text>
+          <text class="set-s">恢复初始文章、评论与收藏</text>
+        </view>
+        <view class="set-btn">重置</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="mn-foot">
+    <text class="mn-foot-t serif">页间 · 把日子过成可以回看的句子</text>
+    <text class="mn-foot-s num">v1.0.0 · 本地数据版</text>
+  </view>
+</view>

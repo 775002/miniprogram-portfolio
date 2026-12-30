@@ -1,0 +1,19 @@
+<view class="tb {{mode}} {{dark ? 'is-dark' : ''}}">
+  <view class="tb-inner">
+    <view
+      wx:for="{{list}}"
+      wx:key="page"
+      class="tb-item {{selected === index ? 'on' : ''}}"
+      data-i="{{index}}"
+      bindtap="select"
+    >
+      <image
+        class="tb-ico"
+        src="/images/tab/{{item.icon}}-{{selected === index ? 'on' : 'off'}}{{dark ? '-d' : ''}}.png"
+        mode="aspectFit"
+      ></image>
+      <text class="tb-txt">{{item.text}}</text>
+      <view class="tb-dot"></view>
+    </view>
+  </view>
+</view>

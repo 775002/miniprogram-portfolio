@@ -1,0 +1,106 @@
+.co {
+  padding-bottom: 70rpx;
+}
+
+.co-tabs {
+  padding-top: 26rpx;
+}
+
+.co-tab-wrap {
+  position: relative;
+  display: flex;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.co-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 22rpx;
+  font-size: 28rpx;
+  color: var(--ink-3);
+  transition: color 0.22s ease;
+}
+
+.co-tab.on {
+  color: var(--ink);
+}
+
+.co-tab-n {
+  margin-left: 10rpx;
+  font-size: 21rpx;
+  opacity: 0.6;
+}
+
+.co-ink {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 50%;
+  height: 4rpx;
+  border-radius: 4rpx;
+  background: var(--accent);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.co-cm {
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.co-cm-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.co-cm-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 27rpx;
+  line-height: 1.5;
+  color: var(--ink);
+  padding-right: 20rpx;
+}
+
+.co-cm-time {
+  font-size: 21rpx;
+  color: var(--ink-3);
+  flex-shrink: 0;
+  margin-top: 6rpx;
+}
+
+.co-cm-text {
+  display: block;
+  font-size: 25rpx;
+  line-height: 1.72;
+  color: var(--ink-2);
+  padding-left: 22rpx;
+  border-left: 4rpx solid var(--line-2);
+}
+
+/* ================= 视觉升级 v2 ================= */
+
+.co-tabs {
+  padding-top: 34rpx;
+}
+
+.co-tab {
+  font-size: 29rpx;
+  letter-spacing: 1rpx;
+}
+
+.co-ink {
+  height: 3rpx;
+  background: linear-gradient(90deg, rgba(192, 90, 52, 0), var(--accent), rgba(192, 90, 52, 0));
+}
+
+.co-cm {
+  padding: 34rpx 0;
+}
+
+.co-cm-title {
+  letter-spacing: 0.5rpx;
+}

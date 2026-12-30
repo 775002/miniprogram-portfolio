@@ -1,0 +1,170 @@
+<view class="page has-tab">
+  <holo-bg density="{{28}}"></holo-bg>
+
+  <view class="stage">
+    <!-- 抬头 -->
+    <view class="ix-hd pad">
+      <view class="between">
+        <view class="brand">
+          <view class="brand-mark">
+            <text class="brand-glyph">驿</text>
+            <view class="brand-mark-glow"></view>
+          </view>
+          <view class="col brand-col">
+            <text class="brand-cn">星驿</text>
+            <text class="brand-en mono">STARPORT</text>
+          </view>
+        </view>
+        <view class="ix-loc">
+          <view class="live-dot"></view>
+          <text class="ix-loc-t mono">广州 · 天河</text>
+        </view>
+      </view>
+
+      <view class="ix-hello rise">
+        <text class="ix-greet">{{greet}}，子琳</text>
+        <text class="ix-date num">{{dateLine}}</text>
+      </view>
+    </view>
+
+    <!-- 主视觉 -->
+    <view class="pad">
+      <view class="hero glass hot tick rise d1">
+        <view class="hero-glow a"></view>
+        <view class="hero-glow b"></view>
+        <view class="hero-hud between">
+          <text class="hud">QUANTUM DELIVERY</text>
+          <text class="hud">SEQ · 2026</text>
+        </view>
+
+        <view class="hero-main">
+          <view class="hero-copy">
+            <view class="hero-lines">
+              <text class="hero-t grad-t">把包裹，</text>
+              <text class="hero-t grad-t">交给光</text>
+            </view>
+            <text class="hero-s">AR 识别面单，三秒签署寄件；从取件到签收，每一步都在时空里看得见。</text>
+          </view>
+          <view class="hero-art">
+            <view class="hero-ring r1"></view>
+            <view class="hero-ring r2"></view>
+            <image class="hero-img floaty" src="/images/art/hero-parcel.jpg" mode="aspectFill"></image>
+            <view class="hero-orbit"><view class="hero-sat"></view></view>
+          </view>
+        </view>
+
+        <view class="hero-btns">
+          <view class="btn btn-main hero-btn tap" bindtap="goScan">AR 扫码寄件</view>
+          <view class="btn btn-ghost hero-btn ghost tap" bindtap="goShip">手动填单</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快捷服务 -->
+    <view class="quick pad rise d2">
+      <view class="q-item glass tap" wx:for="{{quick}}" wx:key="id" data-id="{{item.id}}" bindtap="onQuick">
+        <view class="q-ico" style="color:{{item.color}};border-color:{{item.color}}">{{item.glyph}}</view>
+        <text class="q-name">{{item.name}}</text>
+        <text class="q-desc">{{item.desc}}</text>
+      </view>
+    </view>
+
+    <!-- 在途包裹 -->
+    <view class="pad">
+      <view class="sec">
+        <view class="col">
+          <text class="sec-k">LIVE TRACKING</text>
+          <text class="sec-t">正在途中的包裹</text>
+        </view>
+        <text class="sec-more" bindtap="goOrders">全部订单 ›</text>
+      </view>
+
+      <view wx:if="{{active}}" class="live glass edge tick tap" data-id="{{active.id}}" bindtap="goTrack">
+        <view class="between">
+          <view class="row">
+            <view class="live-badge" style="color:{{active.statusColor}};border-color:{{active.statusColor}}">
+              <view class="live-badge-dot" style="background:{{active.statusColor}}"></view>
+              <text>{{active.statusText}}</text>
+            </view>
+            <text class="live-no mono">{{active.no}}</text>
+          </view>
+          <text class="live-eta" style="color:{{active.statusColor}}">{{active.etaText}}</text>
+        </view>
+
+        <view class="live-route">
+          <view class="col">
+            <text class="live-city">{{active.fromShort}}</text>
+            <text class="live-sub">寄件地</text>
+          </view>
+          <view class="live-track">
+            <view class="live-track-bg"></view>
+            <view class="live-track-fill" style="width:{{active.percent}}%"></view>
+            <view class="live-packet" style="left:{{active.percent}}%">▸</view>
+          </view>
+          <view class="col right">
+            <text class="live-city">{{active.toShort}}</text>
+            <text class="live-sub">收件地</text>
+          </view>
+        </view>
+
+        <view class="between live-foot">
+          <text class="live-item ellipsis">{{active.item.name}} · {{active.item.weight}}kg</text>
+          <text class="live-go">查看时空轨迹 →</text>
+        </view>
+      </view>
+
+      <view wx:else class="live-empty glass edge">
+        <text class="live-empty-t">现在没有在途的包裹</text>
+        <text class="live-empty-s">寄出一件，让它在时空里跑起来</text>
+      </view>
+    </view>
+
+    <!-- 数据条 -->
+    <view class="pad">
+      <view class="stat glass rise d3">
+        <view class="st">
+          <text class="st-n num">{{stats.orders}}</text>
+          <text class="st-l">累计寄件</text>
+        </view>
+        <view class="st-sep"></view>
+        <view class="st">
+          <text class="st-n num">{{stats.km}}</text>
+          <text class="st-l">运送里程 km</text>
+        </view>
+        <view class="st-sep"></view>
+        <view class="st">
+          <text class="st-n num mint">{{stats.carbon}}</text>
+          <text class="st-l">减碳 kg</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 最近订单 -->
+    <view class="pad">
+      <view class="sec">
+        <view class="col">
+          <text class="sec-k">RECENT</text>
+          <text class="sec-t">最近签署</text>
+        </view>
+        <text class="sec-more" bindtap="goOrders">订单列表 ›</text>
+      </view>
+
+      <block wx:if="{{loading}}">
+        <view class="sk-card glass">
+          <view class="sk sk-a"></view>
+          <view class="sk sk-b"></view>
+          <view class="sk sk-c"></view>
+        </view>
+      </block>
+      <block wx:else>
+        <order-card wx:for="{{recent}}" wx:key="id" item="{{item}}" bind:open="goTrack"></order-card>
+      </block>
+    </view>
+
+    <view class="foot">
+      <view class="foot-line"></view>
+      <text class="foot-t mono">STARPORT · 每一次寄件，都是一次时空签署</text>
+      <text class="foot-s">v1.0.0 · 深色全息演示版</text>
+    </view>
+  </view>
+</view>

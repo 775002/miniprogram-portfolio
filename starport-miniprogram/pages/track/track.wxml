@@ -1,0 +1,137 @@
+<view class="page tk">
+  <view class="stage">
+    <block wx:if="{{loading}}">
+      <view class="pad">
+        <view class="sk sk-h"></view>
+        <view class="sk sk-m"></view>
+        <view class="sk sk-l"></view>
+      </view>
+    </block>
+
+    <block wx:elif="{{order}}">
+      <!-- 状态头 -->
+      <view class="tk-hd pad">
+        <view class="between">
+          <view class="col">
+            <text class="hud">SPACE-TIME TRACE</text>
+            <view class="tk-status-row">
+              <text class="tk-status" style="color:{{order.statusColor}}">{{order.statusText}}</text>
+              <view class="tk-pulse" style="border-color:{{order.statusColor}}"></view>
+            </view>
+          </view>
+          <view class="tk-no tap" bindtap="copyNo">
+            <text class="tk-no-t mono">{{order.no}}</text>
+            <text class="tk-copy">复制</text>
+          </view>
+        </view>
+        <text class="tk-eta">{{etaLine}}</text>
+      </view>
+
+      <!-- 地图 -->
+      <view class="pad">
+        <view class="tk-map glass edge tick">
+          <canvas type="2d" id="route" class="tk-canvas"></canvas>
+          <view class="tk-map-hud between">
+            <text class="hud">LIVE MAP</text>
+            <view class="row">
+              <view class="live-dot"></view>
+              <text class="hud">GPS SIGNAL</text>
+            </view>
+          </view>
+          <view class="tk-legend">
+            <view class="lg"><view class="lg-dot from"></view><text>{{order.fromShort}} · 寄</text></view>
+            <view class="lg"><view class="lg-dot to"></view><text>{{order.toShort}} · 收</text></view>
+            <text class="tk-legend-k">已完成 {{order.percent}}%</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 取件码 -->
+      <view wx:if="{{order.pickupCode}}" class="pad">
+        <view class="tk-pick glass edge between rise">
+          <view class="col">
+            <text class="tk-pick-k">取件码</text>
+            <text class="tk-pick-v num">{{order.pickupCode}}</text>
+            <text class="tk-pick-s">出示给上门取件的快递员</text>
+          </view>
+          <image class="tk-qr" src="/images/art/qr-pickup.png" mode="aspectFit"></image>
+        </view>
+      </view>
+
+      <!-- 快递员 -->
+      <view class="pad">
+        <view class="tk-courier glass between">
+          <view class="row">
+            <view class="tk-ava">{{order.courierInitial}}</view>
+            <view class="col">
+              <text class="tk-name">{{order.courier.name}}</text>
+              <text class="tk-role">星驿专送员 · {{order.courierPhoneMask}}</text>
+            </view>
+          </view>
+          <view class="tk-call tap" bindtap="callCourier">联系</view>
+        </view>
+      </view>
+
+      <!-- 包裹信息 -->
+      <view class="pad">
+        <view class="tk-info glass edge">
+          <view class="between tk-info-row">
+            <text class="tk-info-k">物品</text>
+            <text class="tk-info-v ellipsis">{{order.item.name}} · {{order.item.weight}}kg</text>
+          </view>
+          <view class="between tk-info-row">
+            <text class="tk-info-k">包装 / 保价</text>
+            <text class="tk-info-v">{{order.item.packagingName}}{{order.item.insured > 0 ? ' · 保价 ¥' + order.item.insured : ' · 未保价'}}</text>
+          </view>
+          <view class="between tk-info-row">
+            <text class="tk-info-k">寄往</text>
+            <text class="tk-info-v ellipsis">{{order.to.city}} · {{order.to.detail}}</text>
+          </view>
+          <view class="between tk-info-row">
+            <text class="tk-info-k">实付</text>
+            <text class="tk-info-v amber">¥{{order.fee.total}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 时间轴 -->
+      <view class="pad">
+        <view class="sec">
+          <view class="col">
+            <text class="sec-k">TIMELINE</text>
+            <text class="sec-t">时空节点</text>
+          </view>
+          <text class="sec-more">下单 {{order.createdFromNow}}</text>
+        </view>
+
+        <view class="tk-tl glass edge">
+          <view
+            wx:for="{{order.timeline}}"
+            wx:key="text"
+            class="tl-item {{item.done ? 'done' : ''}} {{item.current ? 'cur' : ''}}"
+          >
+            <view class="tl-rail">
+              <view class="tl-dot"></view>
+              <view wx:if="{{index < order.timeline.length - 1}}" class="tl-line"></view>
+            </view>
+            <view class="tl-body">
+              <text class="tl-t">{{item.text}}</text>
+              <text class="tl-time num">{{item.pending ? '待发生' : item.timeText}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 操作 -->
+      <view class="pad tk-actions">
+        <view wx:if="{{order.status !== 'signed' && order.status !== 'canceled'}}" class="btn btn-ghost act tap" bindtap="advance">模拟推进一程</view>
+        <view wx:if="{{order.status === 'pending'}}" class="btn btn-danger act tap" bindtap="cancel">取消订单</view>
+        <view wx:if="{{order.status === 'signed'}}" class="btn btn-main act tap" bindtap="goShip">再寄一单</view>
+        <view wx:if="{{order.status === 'canceled'}}" class="btn btn-main act tap" bindtap="goShip">重新寄件</view>
+      </view>
+
+      <text class="tk-foot">星驿 STARPORT · 轨迹为演示数据，接入后端后由 WebSocket 实时推送</text>
+      <view class="tk-space"></view>
+    </block>
+  </view>
+</view>

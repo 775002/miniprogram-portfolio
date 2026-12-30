@@ -1,0 +1,115 @@
+<view class="page pg-atlas">
+  <tide-bg />
+
+  <view class="wrap" wx:if="{{!loading}}">
+    <view class="page-head">
+      <text class="kicker">FIELD GUIDE · 24 SPECIES</text>
+      <text class="h1">海错图鉴</text>
+      <text class="lede">遇到不认识的，先看壳、看足、看它躲在哪里。点开看详情，按住卡片看“石头下的要点”。</text>
+      <view class="atl-progress glass-lite">
+        <view class="atl-progress-txt">
+          <text class="serif">已遇见</text>
+          <text class="num atl-big">{{seenCount}}</text>
+          <text class="atl-total">/ {{total}} 种</text>
+        </view>
+        <view class="atl-bar"><view class="atl-bar-in" style="width: {{seenCount / total * 100}}%"></view></view>
+        <text class="atl-wish">还想遇见 {{wishCount}} 种</text>
+      </view>
+    </view>
+
+    <!-- 搜索 -->
+    <view class="search glass">
+      <view class="search-ico"></view>
+      <input class="search-input" value="{{query}}" placeholder="搜名字、别名或潮位带" placeholder-class="search-ph" confirm-type="search" bindinput="onInput" />
+      <view class="search-clear" wx:if="{{query}}" bindtap="clearQuery"></view>
+    </view>
+
+    <!-- 分类 -->
+    <scroll-view scroll-x class="cat-scroll" enhanced show-scrollbar="{{false}}">
+      <view class="cat-in">
+        <view class="cat-chip {{cat === item.id ? 'on' : ''}}" wx:for="{{cats}}" wx:key="id" data-id="{{item.id}}" bindtap="pickCat">
+          <text>{{item.name}}</text>
+          <text class="cat-n num">{{item.count}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="filter-row">
+      <text class="filter-txt">{{resultText}}</text>
+      <view class="seen-toggle {{onlySeen ? 'on' : ''}}" bindtap="toggleSeen">
+        <view class="seen-tick"></view>
+        <text>只看已遇见</text>
+      </view>
+    </view>
+
+    <!-- 图鉴网格 -->
+    <view class="grid" wx:if="{{list.length}}">
+      <view class="sp-card glass" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="onCardTap" bindlongpress="onPeek" bindtouchend="unpeek" bindtouchcancel="unpeek">
+        <view class="sp-stage">
+          <image class="sp-img" src="{{item.img}}" mode="aspectFill" lazy-load="{{true}}"></image>
+          <text class="sp-zone">{{item.zone}}</text>
+          <view class="sp-flag {{item.seen ? 'seen' : ''}} {{item.wish ? 'wish' : ''}}" wx:if="{{item.seen || item.wish}}">
+            <view class="sp-flag-dot"></view>
+            <text>{{item.seen ? '已遇见' : '想遇见'}}</text>
+          </view>
+          <view class="sp-peek-hint" wx:if="{{!item.seen && !item.wish}}">
+            <text>按住偷看</text>
+          </view>
+        </view>
+        <view class="sp-body">
+          <text class="sp-name serif">
+            <text wx:for="{{item.parts}}" wx:for-item="seg" class="{{seg.hit ? 'hit' : ''}}">{{seg.t}}</text>
+          </text>
+          <view class="sp-meta">
+            <text class="sp-alias">{{item.alias}}</text>
+            <text class="sp-use sp-use-{{item.protect ? 'protect' : (item.use === '观察' ? 'look' : (item.use === '不采集' ? 'no' : 'eat'))}}">{{item.use}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空态 -->
+    <view class="empty" wx:if="{{!list.length}}">
+      <view class="empty-orb"></view>
+      <text class="empty-title">这片滩涂暂时没有记录</text>
+      <text class="empty-text">换个关键词，或者把筛选放宽一点</text>
+      <view class="btn btn-soft empty-btn" bindtap="clearFilters">清除筛选</view>
+    </view>
+
+    <view class="foot-note">图鉴只作识别与观察参考 · 采捕请以当地规定为准</view>
+  </view>
+
+  <!-- 骨架 -->
+  <view class="wrap" wx:if="{{loading}}">
+    <view class="sk-title skeleton"></view>
+    <view class="sk-search skeleton"></view>
+    <view class="sk-grid">
+      <view class="sk-card skeleton"></view>
+      <view class="sk-card skeleton"></view>
+      <view class="sk-card skeleton"></view>
+      <view class="sk-card skeleton"></view>
+    </view>
+  </view>
+
+  <!-- 长按偷看：像抬起一块湿石头 -->
+  <view class="peek glass-strong" wx:if="{{peek}}" bindtouchend="unpeek" bindtouchcancel="unpeek">
+    <view class="peek-hd">
+      <view class="peek-kicker">
+        <view class="peek-ripple"></view>
+        <text>石头下的它</text>
+      </view>
+      <text class="peek-name serif">{{peek.name}}</text>
+      <text class="peek-sub">{{peek.alias}} · {{peek.zone}} · {{peek.habitat}}</text>
+    </view>
+    <view class="peek-points">
+      <view class="peek-pt" wx:for="{{peek.points}}" wx:key="*this">
+        <text class="peek-n num">0{{index + 1}}</text>
+        <text class="peek-t">{{item}}</text>
+      </view>
+    </view>
+    <view class="peek-foot">
+      <text class="peek-tip">松手收起 · 点这里看完整图鉴</text>
+      <view class="link-row" catchtap="goPeekDetail"><text>看图鉴</text><view class="arrow-line"></view></view>
+    </view>
+  </view>
+</view>

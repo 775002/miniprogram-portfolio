@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "统计",
+  "usingComponents": {
+    "fast-add": "/components/fast-add/fast-add"
+  }
+}

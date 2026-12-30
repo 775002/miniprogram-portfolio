@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "我们家",
+  "usingComponents": {
+    "fast-add": "/components/fast-add/fast-add"
+  }
+}

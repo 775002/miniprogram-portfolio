@@ -1,0 +1,241 @@
+<view class="page has-tab sp">
+  <view class="stage">
+    <!-- 抬头 -->
+    <view class="sp-hd pad">
+      <view class="between">
+        <view class="col">
+          <text class="hud">NEW SHIPMENT</text>
+          <text class="sp-title grad-t">智能寄件</text>
+        </view>
+        <view class="sp-mode {{source === 'ar' ? 'on' : ''}}">
+          <view class="sp-mode-dot"></view>
+          <text>{{source === 'ar' ? 'AR 已识别' : '手动填单'}}</text>
+        </view>
+      </view>
+      <text class="sp-sub">选人、选物、选时段，运费实时算给你看</text>
+    </view>
+
+    <!-- 地址 -->
+    <view class="pad">
+      <view class="glass edge sp-card rise">
+        <view class="sp-addr-row tap" bindtap="pickFrom">
+          <view class="sp-badge">寄</view>
+          <view class="grow">
+            <block wx:if="{{form.from}}">
+              <view class="between">
+                <text class="sp-name">{{form.from.name}}</text>
+                <text class="sp-phone num">{{form.from.phoneMask}}</text>
+              </view>
+              <text class="sp-addr">{{form.from.cityShort}} · {{form.from.detail}}</text>
+            </block>
+            <text wx:else class="sp-ph">选择寄件人</text>
+          </view>
+          <text class="sp-arrow">›</text>
+        </view>
+
+        <view class="sp-addr-line">
+          <view class="sp-addr-line-a"></view>
+          <view class="sp-addr-line-b"></view>
+        </view>
+
+        <view class="sp-addr-row tap" bindtap="pickTo">
+          <view class="sp-badge to">收</view>
+          <view class="grow">
+            <block wx:if="{{form.to}}">
+              <view class="between">
+                <text class="sp-name">{{form.to.name}}</text>
+                <text class="sp-phone num">{{form.to.phoneMask}}</text>
+              </view>
+              <text class="sp-addr">{{form.to.cityShort}} · {{form.to.detail}}</text>
+            </block>
+            <text wx:else class="sp-ph">从地址簿选择收件人，或先去新增一位</text>
+          </view>
+          <text class="sp-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 物品 -->
+    <view class="pad">
+      <view class="glass edge sp-card rise d1">
+        <view class="between">
+          <text class="sp-label">寄什么</text>
+          <text class="sp-tip">会影响包装与保价建议</text>
+        </view>
+
+        <scroll-view scroll-x="{{true}}" class="chip-scroll">
+          <view class="chip-row">
+            <view
+              wx:for="{{cats}}"
+              wx:key="id"
+              class="sp-chip {{form.kind === item.id ? 'on' : ''}}"
+              data-id="{{item.id}}"
+              data-name="{{item.name}}"
+              bindtap="onKind"
+            >
+              <text class="sp-chip-g">{{item.glyph}}</text>
+              <text>{{item.name}}</text>
+            </view>
+          </view>
+        </scroll-view>
+
+        <input
+          class="field sp-input"
+          placeholder="给物品起个名字，例如：机械键盘"
+          placeholder-class="field-ph"
+          value="{{form.itemName}}"
+          bindinput="onItemInput"
+          maxlength="24"
+        />
+
+        <view class="between sp-weight">
+          <view class="col">
+            <text class="sp-label sm-label">重量</text>
+            <text class="sp-tip">首重 1kg，超出按 0.5kg 进位</text>
+          </view>
+          <view class="stepper">
+            <view class="step-btn tap" bindtap="onMinus">−</view>
+            <view class="step-val">
+              <text class="num">{{form.weight}}</text>
+              <text class="step-unit">kg</text>
+            </view>
+            <view class="step-btn tap" bindtap="onPlus">＋</view>
+          </view>
+        </view>
+
+        <view wx:if="{{dims}}" class="ar-note">
+          <view class="ar-note-dot"></view>
+          <text>AR 测得 {{dims.l}}×{{dims.w}}×{{dims.h}}cm，体积重 {{quote.volumeWeight}}kg，与实重取大计费</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 包装与保价 -->
+    <view class="pad">
+      <view class="glass edge sp-card rise d2">
+        <view class="between">
+          <text class="sp-label">怎么包</text>
+          <text class="sp-tip">按物品特性挑选</text>
+        </view>
+
+        <scroll-view scroll-x="{{true}}" class="pack-scroll">
+          <view class="pack-row">
+            <view
+              wx:for="{{packs}}"
+              wx:key="id"
+              class="pack {{form.packaging === item.id ? 'on' : ''}}"
+              data-id="{{item.id}}"
+              data-name="{{item.name}}"
+              bindtap="onPack"
+            >
+              <view class="pack-g">{{item.glyph}}</view>
+              <text class="pack-n">{{item.name}}</text>
+              <text class="pack-d">{{item.desc}}</text>
+              <text class="pack-fee">{{item.fee ? '+¥' + item.fee : '免费'}}</text>
+            </view>
+          </view>
+        </scroll-view>
+
+        <view class="insure">
+          <view class="between">
+            <view class="col">
+              <text class="sp-label sm-label">保价</text>
+              <text class="sp-tip">按声明价值 0.5% 计费，最低 2 元</text>
+            </view>
+            <switch checked="{{form.insured}}" bindchange="onInsured" color="#23E6FF" />
+          </view>
+          <view wx:if="{{form.insured}}" class="insure-box">
+            <text class="insure-k">声明价值 ¥</text>
+            <input
+              class="insure-input num"
+              type="number"
+              value="{{form.insuredValue}}"
+              bindinput="onInsuredInput"
+              placeholder="200"
+              placeholder-class="field-ph"
+            />
+            <text class="insure-tip">保价费 ¥{{quote.insuranceFee > 0 ? quote.insuranceFee : '2'}} 起</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 时段 3D 选型 -->
+    <view class="pad">
+      <view class="glass edge sp-card rise d3">
+        <view class="between">
+          <text class="sp-label">什么时候来取</text>
+          <text class="sp-tip">左右滑动 · 3D 选型</text>
+        </view>
+
+        <swiper
+          class="slot-sw"
+          previous-margin="172rpx"
+          next-margin="172rpx"
+          duration="320"
+          current="{{slotIndex}}"
+          bindchange="onSlotChange"
+        >
+          <swiper-item wx:for="{{slotsView}}" wx:key="id">
+            <view class="slot-card {{index === slotIndex ? 'on' : ''}}" style="{{item.style}}">
+              <view class="between">
+                <text class="slot-tag">{{item.tag}}</text>
+                <text class="slot-day">{{item.day}}</text>
+              </view>
+              <text class="slot-range">{{item.range}}</text>
+              <text class="slot-note">{{item.note}}</text>
+              <text class="slot-fee">{{item.fee ? '+ ¥' + item.fee : '运费已含'}}</text>
+            </view>
+          </swiper-item>
+        </swiper>
+
+        <view class="slot-dots">
+          <view wx:for="{{slotsView}}" wx:key="id" class="slot-dot {{index === slotIndex ? 'on' : ''}}"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 费用预览 -->
+    <view class="pad">
+      <view class="glass edge sp-card rise d4">
+        <view class="between">
+          <text class="sp-label">费用预估</text>
+          <text class="sp-tip">{{quote.zoneName || '同城'}} · 计费重 {{chargeText}}kg</text>
+        </view>
+
+        <view class="fee-lines">
+          <view class="fee-row" wx:for="{{linesView}}" wx:key="k">
+            <view class="col grow">
+              <text class="fee-k">{{item.k}}</text>
+              <text class="fee-note">{{item.note}}</text>
+            </view>
+            <text class="fee-v num">¥{{item.vText}}</text>
+          </view>
+        </view>
+
+        <view class="fee-total between">
+          <text class="fee-total-k">预估合计</text>
+          <text class="fee-total-v num">¥{{priceText}}</text>
+        </view>
+        <text class="fee-hint">优惠券可在确认页使用，实际以支付时为准</text>
+      </view>
+    </view>
+
+    <view class="sp-space"></view>
+  </view>
+
+  <!-- 底部支付条（悬浮在导航栏之上） -->
+  <view class="paybar">
+    <view class="paybar-in glass hot">
+      <view class="col">
+        <text class="pay-k">预估运费</text>
+        <view class="row">
+          <text class="pay-cur">¥</text>
+          <text class="pay-v num">{{priceText}}</text>
+          <text class="pay-weight num">/ {{form.weight}}kg</text>
+        </view>
+      </view>
+      <view class="btn btn-main pay-btn tap" bindtap="next">下一步</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,208 @@
+.cat-hd {
+  padding-top: 40rpx;
+  padding-bottom: 28rpx;
+}
+
+.cat-t {
+  display: block;
+  font-size: 46rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.cat-s {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: var(--ink-3);
+  letter-spacing: 1rpx;
+}
+
+.cat-body {
+  display: flex;
+  flex-direction: row;
+  border-top: 1rpx solid var(--line);
+}
+
+/* 左侧抽屉 */
+.rail {
+  width: 176rpx;
+  height: calc(100vh - 230rpx - 140rpx);
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.rail-item {
+  position: relative;
+  padding: 26rpx 0 22rpx 30rpx;
+  display: flex;
+  flex-direction: column;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+.rail-item.on {
+  opacity: 1;
+}
+
+.rail-bar {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  margin-top: -22rpx;
+  width: 6rpx;
+  height: 44rpx;
+  border-radius: 0 6rpx 6rpx 0;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.rail-item.on .rail-bar {
+  opacity: 1;
+}
+
+.rail-g {
+  font-size: 40rpx;
+  line-height: 1;
+  margin-bottom: 8rpx;
+}
+
+.rail-n {
+  font-size: 24rpx;
+  color: var(--ink);
+  letter-spacing: 1rpx;
+}
+
+.rail-c {
+  font-size: 19rpx;
+  color: var(--ink-3);
+  margin-top: 2rpx;
+}
+
+.rail-pad {
+  height: 160rpx;
+}
+
+/* 右侧 */
+.pane {
+  flex: 1;
+  min-width: 0;
+  padding: 26rpx 36rpx 0 28rpx;
+}
+
+.pane-hd {
+  display: flex;
+  align-items: flex-start;
+  padding-bottom: 18rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.pane-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.pane-name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.pane-desc {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  height: 48rpx;
+  padding: 0 18rpx;
+  border-radius: 100rpx;
+  border: 1rpx solid var(--line-2);
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.sort-t {
+  font-size: 20rpx;
+  color: var(--ink-2);
+}
+
+.sort-ar {
+  width: 0;
+  height: 0;
+  margin-left: 8rpx;
+  border-left: 7rpx solid transparent;
+  border-right: 7rpx solid transparent;
+  border-top: 9rpx solid var(--ink-3);
+  transition: transform 0.2s ease;
+}
+
+.sort-ar.up {
+  transform: rotate(180deg);
+}
+
+.sk-row {
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.sk-l1 { width: 80rpx; height: 20rpx; margin-bottom: 16rpx; }
+.sk-l2 { width: 90%; height: 32rpx; margin-bottom: 14rpx; }
+.sk-l3 { width: 70%; height: 22rpx; }
+
+/* ================= 视觉升级 v2 ================= */
+
+.cat-hd {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  padding-top: 44rpx;
+  padding-bottom: 14rpx;
+}
+
+.cat-t {
+  font-size: 56rpx;
+  letter-spacing: 8rpx;
+}
+
+.cat-s {
+  letter-spacing: 1rpx;
+}
+
+.rail-item {
+  opacity: 0.5;
+  padding: 30rpx 0 26rpx 30rpx;
+}
+
+.rail-item.on {
+  opacity: 1;
+}
+
+.rail-item.on .rail-bar {
+  box-shadow: 0 0 14rpx rgba(192, 90, 52, 0.3);
+}
+
+.rail-n {
+  letter-spacing: 1rpx;
+}
+
+.pane-name {
+  font-size: 36rpx;
+  letter-spacing: 2rpx;
+}
+
+.sort {
+  height: 52rpx;
+  background: var(--paper);
+  box-shadow: 0 2rpx 6rpx rgba(92, 64, 28, 0.05);
+}
+
+.pane-hd {
+  padding-bottom: 22rpx;
+  border-bottom: 1rpx solid var(--line);
+}

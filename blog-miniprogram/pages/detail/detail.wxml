@@ -1,0 +1,122 @@
+<view class="page {{theme === 'dark' ? 'dark' : ''}} d-page">
+
+  <!-- 阅读进度 -->
+  <view class="prog-wrap">
+    <view class="prog" style="width:{{progress}}%"></view>
+  </view>
+
+  <!-- 骨架 -->
+  <view wx:if="{{loading}}" class="pad d-sk">
+    <view class="sk sk-a"></view>
+    <view class="sk sk-b"></view>
+    <view class="sk sk-c"></view>
+    <view class="sk sk-d"></view>
+    <view class="sk sk-d"></view>
+    <view class="sk sk-e"></view>
+  </view>
+
+  <empty-tip wx:elif="{{notFound}}" text="这篇文章找不到了" sub="可能已经被作者收起来了"></empty-tip>
+
+  <block wx:else>
+    <view class="d-head pad">
+      <view class="aurora"></view>
+      <view class="d-cat" style="color:{{post.catColor}}">
+        <view class="d-cat-dot" style="background:{{post.catColor}}"></view>
+        <text>{{post.catName}}</text>
+      </view>
+
+      <text class="d-title serif">{{post.title}}</text>
+
+      <view class="d-meta">
+        <view class="d-ava">琳</view>
+        <text class="d-author">{{post.author.name}}</text>
+        <text class="d-sep">·</text>
+        <text class="num">{{post.date}}</text>
+        <text class="d-sep">·</text>
+        <text class="num">{{post.readMin}} 分钟</text>
+      </view>
+
+      <view class="d-stats num">
+        <text>{{post.views}} 次阅读</text>
+        <text class="d-sep">·</text>
+        <text>{{comments.length}} 条评论</text>
+      </view>
+    </view>
+
+    <view class="pad">
+      <view class="d-rule">
+        <view class="d-rule-line"></view>
+        <view class="d-seal serif">页</view>
+        <view class="d-rule-line"></view>
+      </view>
+    </view>
+
+    <view class="d-body pad">
+      <post-body blocks="{{post.body.blocks}}" dropcap="{{true}}"></post-body>
+    </view>
+
+    <view class="d-end">
+      <text class="d-end-t serif">· 完 ·</text>
+    </view>
+
+    <view class="d-tags pad">
+      <text wx:for="{{post.tags}}" wx:key="*this" class="d-tag" data-t="{{item}}" bindtap="goTag"># {{item}}</text>
+    </view>
+
+    <!-- 作者 -->
+    <view class="d-author-card">
+      <image class="d-ac-ava" src="/images/art/avatar.jpg" mode="aspectFill"></image>
+      <view class="d-ac-main">
+        <text class="d-ac-name serif">刘子琳</text>
+        <text class="d-ac-bio">软件技术专业在读，写页面，也写日子</text>
+      </view>
+      <view class="d-ac-btn tap" bindtap="goAbout">关于我</view>
+    </view>
+
+    <!-- 上下篇 -->
+    <view class="d-nav pad">
+      <view class="d-nav-item tap {{post.prev ? '' : 'off'}}" bindtap="goPrev">
+        <text class="d-nav-k">上一篇</text>
+        <text class="d-nav-t clamp2">{{post.prev ? post.prev.title : '已经是最早的一篇了'}}</text>
+      </view>
+      <view class="d-nav-item right tap {{post.next ? '' : 'off'}}" bindtap="goNext">
+        <text class="d-nav-k">下一篇</text>
+        <text class="d-nav-t clamp2">{{post.next ? post.next.title : '已经是最新的一篇了'}}</text>
+      </view>
+    </view>
+
+    <!-- 评论 -->
+    <view class="pad d-cm">
+      <view class="d-cm-head">
+        <text class="d-cm-t serif">评论</text>
+        <text class="d-cm-n num">{{comments.length}}</text>
+      </view>
+      <comment-list list="{{comments}}" can-delete="{{isAuthor}}" bind:del="onDelComment"></comment-list>
+    </view>
+
+    <view class="d-bottom-space"></view>
+  </block>
+
+  <!-- 底部操作条 -->
+  <view wx:if="{{!loading && !notFound}}" class="bar">
+    <input
+      class="bar-input"
+      value="{{text}}"
+      placeholder="说点什么…"
+      placeholder-class="bar-ph"
+      confirm-type="send"
+      bindinput="onInput"
+      bindconfirm="sendComment"
+      maxlength="200"
+    ></input>
+    <view wx:if="{{text}}" class="bar-send tap" bindtap="sendComment">发送</view>
+    <view class="bar-act {{post.liked ? 'on' : ''}}" bindtap="onLike">
+      <view class="ico-heart"></view>
+      <text class="num">{{post.likes}}</text>
+    </view>
+    <view class="bar-act {{post.faved ? 'on' : ''}}" bindtap="onFav">
+      <view class="ico-mark"></view>
+      <text>{{post.faved ? '已藏' : '收藏'}}</text>
+    </view>
+  </view>
+</view>

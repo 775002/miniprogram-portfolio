@@ -1,0 +1,127 @@
+<view class="page map-page">
+  <view class="nav" style="padding-top:{{statusBarHeight}}px">
+    <view class="nav-inner">
+      <text class="nav-en">WEDDING VENUE</text>
+      <text class="nav-cn">婚礼地点</text>
+    </view>
+  </view>
+
+  <!-- 地图 -->
+  <view class="map-wrap">
+    <map
+      class="map"
+      latitude="{{latitude}}"
+      longitude="{{longitude}}"
+      scale="{{scale}}"
+      markers="{{markers}}"
+      show-location
+      enable-3D="{{false}}"
+      enable-overlooking="{{false}}"
+      enable-rotate="{{false}}"
+    ></map>
+  </view>
+
+  <view class="map-card">
+      <view class="mc-top">
+        <view class="mc-left">
+          <text class="mc-name serif">{{hotel.short}}</text>
+          <text class="mc-addr">{{hotel.address}}</text>
+        </view>
+        <view class="mc-dist" bindtap="retryLocate">
+          <text class="mc-dist-num">{{distanceText}}</text>
+          <text class="mc-dist-cap">{{driveText}}</text>
+        </view>
+      </view>
+      <view class="mc-actions">
+        <view class="mc-btn ghost" bindtap="copyAddress">复制地址</view>
+        <view class="mc-btn ghost" bindtap="callHotel">电话咨询</view>
+        <view class="mc-btn primary" bindtap="openLocation">开始导航</view>
+      </view>
+  </view>
+
+  <!-- 场地信息 -->
+  <view class="venue">
+    <view class="venue-head">
+      <text class="v-en">ADDRESS</text>
+      <text class="v-cn serif">{{hotel.name}}</text>
+    </view>
+    <view class="v-lines">
+      <view class="v-line">
+        <text class="v-k">地 址</text>
+        <text class="v-v">{{hotel.address}}</text>
+      </view>
+      <view class="v-line">
+        <text class="v-k">电 话</text>
+        <text class="v-v">{{hotel.tel}}</text>
+      </view>
+      <view class="v-line">
+        <text class="v-k">厅 位</text>
+        <text class="v-v">湖畔厅 · 二层（电梯直达）</text>
+      </view>
+    </view>
+    <view class="v-tip">小提示：抵达后向前台出示请柬，礼仪人员会为您引路。</view>
+  </view>
+
+  <!-- 交通方式 -->
+  <view class="traffic">
+    <view class="sec-head">
+      <text class="sec-en">GETTING HERE</text>
+      <text class="sec-cn serif">怎 么 来</text>
+    </view>
+
+    <view class="tabs">
+      <view
+        class="tab {{activeTraffic === item.key ? 'on' : ''}}"
+        wx:for="{{traffic}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="switchTraffic"
+      >
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+
+    <view class="t-body">
+      <text class="t-title">{{trafficData.title}}</text>
+      <view class="t-line" wx:for="{{trafficData.lines}}" wx:key="*this">
+        <view class="t-dot"></view>
+        <text class="t-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 婚礼流程 -->
+  <view class="flow">
+    <view class="sec-head">
+      <text class="sec-en">RUN OF THE DAY</text>
+      <text class="sec-cn serif">当 日 流 程</text>
+    </view>
+
+    <view
+      class="fs-item {{activeStep === index ? 'now' : ''}}"
+      wx:for="{{schedule}}"
+      wx:key="time"
+    >
+      <view class="fs-time-wrap">
+        <text class="fs-time serif">{{item.time}}</text>
+        <view class="fs-axis">
+          <view class="fs-dot"></view>
+          <view class="fs-line" wx:if="{{index !== schedule.length - 1}}"></view>
+        </view>
+      </view>
+      <view class="fs-body">
+        <view class="fs-head">
+          <text class="fs-title">{{item.title}}</text>
+          <view class="fs-now" wx:if="{{activeStep === index}}">进行中</view>
+        </view>
+        <text class="fs-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="end-note">
+    <text class="en-t serif">需要接送？</text>
+    <text class="en-s">如需安排车辆，请提前一天联系新郎新娘</text>
+    <view class="en-btn" bindtap="callHotel">拨 打 酒 店 电 话</view>
+  </view>
+</view>

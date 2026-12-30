@@ -1,0 +1,127 @@
+<view class="page ca has-tab">
+  <view class="stage">
+    <view class="ca-hd pad">
+      <view class="ca-hd-l">
+        <text class="ca-title serif">菜篮</text>
+        <text class="ca-sub">{{count ? count + ' 件 · 满 49 免配送费' : '还没装东西'}}</text>
+      </view>
+      <view class="ca-edit" wx:if="{{!empty}}" bindtap="toggleEdit">{{editing ? '完成' : '管理'}}</view>
+    </view>
+
+    <block wx:if="{{!empty}}">
+      <!-- 满减进度 -->
+      <view class="pad">
+        <view class="ca-promo glass">
+          <view class="ca-promo-hd">
+            <text class="ca-promo-t">{{summary.next.text}}</text>
+            <text class="ca-promo-v" wx:if="{{summary.saveText}}">{{summary.saveText}}</text>
+          </view>
+          <view class="ca-bar">
+            <view class="ca-bar-in" style="width:{{summary.progress}}%">
+              <view class="ca-bar-glow"></view>
+            </view>
+          </view>
+          <view class="ca-tier">
+            <text class="{{summary.subtotal >= 59 ? 'on' : ''}}">满 59 减 8</text>
+            <text class="{{summary.subtotal >= 99 ? 'on' : ''}}">满 99 减 20</text>
+            <text class="{{summary.subtotal >= 49 ? 'on' : ''}}">满 49 免配送</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 商品列表 -->
+      <view class="pad ca-list">
+        <view wx:for="{{items}}" wx:key="id" class="ca-item {{item.checked ? 'on' : ''}}">
+          <view class="ca-check {{item.checked ? 'on' : ''}}" data-id="{{item.id}}" bindtap="onToggle">
+            <view class="ca-tick"></view>
+          </view>
+          <image class="ca-img" src="{{item.img}}" mode="aspectFill" data-id="{{item.id}}" bindtap="goDetail" />
+          <view class="ca-mid" data-id="{{item.id}}" bindtap="goDetail">
+            <text class="ca-name ellipsis">{{item.name}}</text>
+            <text class="ca-spec ellipsis">{{item.spec}}</text>
+            <view class="ca-fresh ca-fresh-{{item.fresh.level}}">
+              <view class="ca-fdot"></view>
+              <text>{{item.fresh.levelText}} · 剩 {{item.fresh.text}}</text>
+            </view>
+            <view class="ca-mrow">
+              <view class="ca-price">
+                <text class="ca-y">¥</text>
+                <text class="ca-p num">{{item.priceText}}</text>
+              </view>
+              <view class="ca-step" wx:if="{{!editing}}">
+                <view class="ca-sbtn {{item.qty <= 1 ? 'off' : ''}}" data-id="{{item.id}}" data-d="-1" bindtap="onQty">
+                  <view class="ca-minus"></view>
+                </view>
+                <text class="ca-qty num">{{item.qty}}</text>
+                <view class="ca-sbtn" data-id="{{item.id}}" data-d="1" bindtap="onQty">
+                  <view class="ca-plus"></view>
+                </view>
+              </view>
+            </view>
+          </view>
+          <view class="ca-del" wx:if="{{editing}}" data-id="{{item.id}}" bindtap="onDelete">拿走</view>
+        </view>
+      </view>
+
+      <!-- 顺手带 -->
+      <block wx:if="{{rec.length}}">
+        <view class="sec">
+          <view class="sec-l">
+            <text class="sec-t">顺手带一件</text>
+            <text class="sec-s">和菜篮里的凑一凑，可能就够满减了</text>
+          </view>
+        </view>
+        <view class="pad ca-recs">
+          <view wx:for="{{rec}}" wx:key="id" class="ca-rec press" data-id="{{item.id}}" bindtap="goDetail">
+            <image class="ca-rec-img" src="{{item.img}}" mode="aspectFill" />
+            <view class="ca-rec-mid">
+              <text class="ca-rec-name ellipsis">{{item.name}}</text>
+              <text class="ca-rec-sub ellipsis">{{item.spec}} · {{item.origin}}</text>
+              <view class="ca-rec-p"><text class="ca-y">¥</text><text class="num">{{item.priceText}}</text></view>
+            </view>
+            <view class="ca-rec-add" data-id="{{item.id}}" catchtap="onAddRec">
+              <view class="ca-plus"></view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </block>
+
+    <!-- 空态 -->
+    <view class="empty" wx:if="{{!loading && empty}}">
+      <view class="empty-orb"></view>
+      <text class="empty-t">菜篮还是空的</text>
+      <text class="empty-s">今晨的草莓、冬笋、车厘子都到店了，满 49 元免配送费。</text>
+      <view class="btn btn-leaf" bindtap="goIndex">去逛逛</view>
+    </view>
+
+    <view class="pad" wx:if="{{loading}}">
+      <view class="sk" style="height:150rpx;border-radius:28rpx;margin-bottom:20rpx"></view>
+      <view class="sk" style="height:200rpx;border-radius:28rpx;margin-bottom:20rpx"></view>
+      <view class="sk" style="height:200rpx;border-radius:28rpx"></view>
+    </view>
+
+    <!-- 结算条 -->
+    <view class="ca-barwrap" wx:if="{{!empty}}">
+      <view class="ca-checkout glass-strong">
+        <view class="ca-all" bindtap="onToggleAll">
+          <view class="ca-check {{summary.skuCount === items.length && items.length > 0 ? 'on' : ''}}">
+            <view class="ca-tick"></view>
+          </view>
+          <text class="ca-all-t">全选</text>
+        </view>
+        <view class="ca-total">
+          <view class="ca-total-row">
+            <text class="ca-total-k">合计</text>
+            <text class="ca-total-v"><text class="ca-ty">¥</text><text class="num">{{displayTotal}}</text></text>
+          </view>
+          <text class="ca-saved">{{summary.saveText ? summary.saveText + ' · ' + summary.deliveryText : summary.deliveryText + ' · 满 59 减 8'}}</text>
+        </view>
+        <view class="ca-go {{summary.canCheckout ? '' : 'off'}}" bindtap="goCheckout">
+          <text>去结算</text>
+          <text class="ca-go-n num" wx:if="{{summary.count > 0}}">{{summary.count}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

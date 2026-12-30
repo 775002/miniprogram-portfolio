@@ -1,0 +1,51 @@
+<view class="pb">
+  <block wx:for="{{nodes}}" wx:key="index">
+
+    <view wx:if="{{item.t === 'p'}}" class="pb-p">
+      <text wx:if="{{item.cap}}" class="pb-cap serif">{{item.cap}}</text>
+      <text class="pb-p-t">{{item.x}}</text>
+    </view>
+
+    <view wx:elif="{{item.t === 'h'}}" class="pb-h">
+      <view class="pb-h-bar"></view>
+      <text class="pb-h-t serif">{{item.x}}</text>
+    </view>
+
+    <view wx:elif="{{item.t === 'q'}}" class="pb-q">
+      <view class="pb-q-mark serif">“</view>
+      <text class="pb-q-t serif">{{item.x}}</text>
+      <text wx:if="{{item.by}}" class="pb-q-by">{{item.by}}</text>
+    </view>
+
+    <view wx:elif="{{item.t === 'code'}}" class="pb-code">
+      <view class="pb-code-bar">
+        <view class="pb-dot r"></view>
+        <view class="pb-dot y"></view>
+        <view class="pb-dot g"></view>
+        <text class="pb-code-lang mono">{{item.lang}}</text>
+      </view>
+      <scroll-view scroll-x="{{true}}" class="pb-code-scroll">
+        <text class="pb-code-t mono" user-select="{{true}}">{{item.code}}</text>
+      </scroll-view>
+    </view>
+
+    <view wx:elif="{{item.t === 'li'}}" class="pb-li">
+      <view wx:for="{{item.items}}" wx:for-item="li" wx:key="index" class="pb-li-row">
+        <view wx:if="{{li.k}}" class="pb-li-k">{{li.k}}</view>
+        <text class="pb-li-v">{{li.v}}</text>
+      </view>
+    </view>
+
+    <view wx:elif="{{item.t === 'img'}}" class="pb-img">
+      <image class="pb-img-i" src="{{item.src}}" mode="widthFix"></image>
+      <text wx:if="{{item.cap}}" class="pb-img-cap">{{item.cap}}</text>
+    </view>
+
+    <view wx:elif="{{item.t === 'hr'}}" class="pb-hr">
+      <view class="pb-hr-dot"></view>
+      <view class="pb-hr-line"></view>
+      <view class="pb-hr-dot"></view>
+    </view>
+
+  </block>
+</view>

@@ -1,0 +1,462 @@
+/* ---------- 顶部 ---------- */
+.ix-top {
+  padding-top: 24rpx;
+  height: 96rpx;
+}
+
+.ix-mark {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(150deg, #57B3C0, #2A7F90);
+  box-shadow: 0 10rpx 24rpx rgba(42, 127, 144, 0.28);
+}
+
+.ix-mark-t {
+  font-size: 34rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.ix-brand { margin-left: 18rpx; }
+.ix-name { font-size: 32rpx; font-weight: 600; color: var(--ink); letter-spacing: 4rpx; line-height: 1.1; }
+.ix-en { font-size: 17rpx; letter-spacing: 3rpx; color: var(--dim); margin-top: 4rpx; }
+
+.ix-mood {
+  display: flex;
+  align-items: center;
+  height: 64rpx;
+  padding: 0 24rpx;
+  border-radius: 100rpx;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1rpx solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8rpx 22rpx rgba(46, 74, 90, 0.08);
+  font-size: 22rpx;
+  color: var(--ink2);
+}
+
+.ix-mood-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  margin-right: 10rpx;
+  background: linear-gradient(135deg, #F0C080, #D98BA3);
+  box-shadow: 0 0 12rpx rgba(217, 139, 163, 0.5);
+}
+
+/* ---------- 问候 ---------- */
+.ix-greet { padding-top: 26rpx; }
+
+.ix-hello {
+  display: block;
+  font-size: 50rpx;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 2rpx;
+  line-height: 1.25;
+}
+
+.ix-sub {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: var(--sub);
+  letter-spacing: 1rpx;
+}
+
+/* ---------- 主视觉 ---------- */
+.hero {
+  position: relative;
+  margin-top: 30rpx;
+  padding: 34rpx 34rpx 32rpx;
+  border-radius: 44rpx;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  right: -120rpx;
+  top: -140rpx;
+  width: 460rpx;
+  height: 460rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 201, 160, 0.55), rgba(240, 201, 160, 0) 68%);
+  pointer-events: none;
+}
+
+.hero-art {
+  position: absolute;
+  right: -30rpx;
+  top: 24rpx;
+  width: 300rpx;
+  height: 300rpx;
+}
+
+.hero-img {
+  position: absolute;
+  left: 40rpx;
+  top: 40rpx;
+  width: 220rpx;
+  height: 220rpx;
+  border-radius: 50%;
+  border: 6rpx solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 18rpx 40rpx rgba(46, 74, 90, 0.2);
+}
+
+.hero-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-ring-a {
+  left: 12rpx;
+  top: 12rpx;
+  width: 276rpx;
+  height: 276rpx;
+  border: 2rpx dashed rgba(62, 157, 174, 0.4);
+}
+
+.hero-ring-b {
+  left: 28rpx;
+  top: 28rpx;
+  width: 244rpx;
+  height: 244rpx;
+  border: 2rpx solid rgba(217, 139, 163, 0.24);
+}
+
+.hero-sat {
+  position: absolute;
+  left: 8rpx;
+  top: 96rpx;
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: #F0C080;
+  box-shadow: 0 0 22rpx rgba(227, 164, 92, 0.8);
+}
+
+.hero-txt {
+  position: relative;
+  width: 60%;
+}
+
+.hero-k {
+  display: block;
+  font-size: 18rpx;
+  letter-spacing: 4rpx;
+  color: var(--cyan2);
+  margin-bottom: 14rpx;
+}
+
+.hero-t {
+  display: block;
+  font-size: 56rpx;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 2rpx;
+  color: var(--ink);
+}
+
+.hero-t2 {
+  background: linear-gradient(100deg, #2A7F90, #3E9DAE 40%, #D98BA3 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-s {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: var(--sub);
+}
+
+.hero-btns {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 30rpx;
+}
+
+.hero-btn {
+  flex: 1;
+  min-height: 88rpx;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.hero-btn-arrow { margin-left: 12rpx; font-size: 30rpx; }
+
+.hero-btn2 {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  min-height: 88rpx;
+  padding: 0 30rpx;
+  font-size: 25rpx;
+}
+
+/* ---------- 场景横滑 ---------- */
+.ix-scenes {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.ix-scene-row {
+  display: inline-flex;
+  padding-left: 32rpx;
+}
+
+.ix-scene-pad { width: 32rpx; height: 10rpx; flex-shrink: 0; }
+
+.sc-card {
+  position: relative;
+  flex-shrink: 0;
+  width: 292rpx;
+  height: 232rpx;
+  margin-right: 20rpx;
+  padding: 24rpx;
+  box-sizing: border-box;
+  border-radius: 34rpx;
+  overflow: hidden;
+  border: 1rpx solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 16rpx 38rpx rgba(30, 44, 60, 0.24);
+}
+
+.sc-orb {
+  position: absolute;
+  right: -36rpx;
+  top: -40rpx;
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 50%;
+  opacity: 0.36;
+}
+
+.sc-body {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sc-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.sc-sub {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  line-height: 1.5;
+  opacity: 0.7;
+  width: 84%;
+  white-space: normal;
+}
+
+.sc-foot {
+  margin-top: auto;
+  justify-content: space-between;
+}
+
+.sc-spark { font-size: 20rpx; letter-spacing: 1rpx; }
+.sc-audio { font-size: 18rpx; opacity: 0.5; }
+
+/* ---------- 心情 ---------- */
+.mood-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.mood-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 118rpx;
+  padding: 10rpx 0;
+}
+
+.mood-ball {
+  position: relative;
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 50%;
+  box-shadow: inset 0 -8rpx 18rpx rgba(60, 80, 100, 0.12), 0 12rpx 24rpx rgba(46, 74, 90, 0.12);
+}
+
+.mood-ball-in {
+  position: absolute;
+  left: 18rpx;
+  top: 16rpx;
+  width: 26rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.66);
+  transform: rotate(-24deg);
+}
+
+.mood-n {
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  color: var(--ink2);
+  letter-spacing: 1rpx;
+}
+
+/* ---------- 精选画廊 ---------- */
+.ix-feat {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.ix-feat-row {
+  display: inline-flex;
+  padding-left: 32rpx;
+  align-items: flex-start;
+}
+
+.ft-card {
+  flex-shrink: 0;
+  width: 300rpx;
+  margin-right: 22rpx;
+  border-radius: 32rpx;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 14rpx 34rpx rgba(46, 74, 90, 0.1);
+  overflow: hidden;
+}
+
+.ft-pic {
+  position: relative;
+  width: 300rpx;
+  height: 340rpx;
+  overflow: hidden;
+}
+
+.ft-img { width: 100%; height: 100%; display: block; }
+
+.ft-tag {
+  position: absolute;
+  left: 16rpx;
+  top: 16rpx;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--ink2);
+}
+
+.ft-meta { padding: 18rpx 20rpx 20rpx; }
+
+.ft-t {
+  display: block;
+  font-size: 27rpx;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 1rpx;
+}
+
+.ft-a { font-size: 20rpx; color: var(--sub); margin-top: 8rpx; flex: 1; }
+.ft-like { font-size: 20rpx; color: var(--pink); margin-left: 10rpx; }
+
+/* ---------- 我的最近 ---------- */
+.my-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.my-card {
+  display: flex;
+  align-items: center;
+  padding: 18rpx;
+  margin-bottom: 18rpx;
+  border-radius: 32rpx;
+}
+
+.my-cover {
+  position: relative;
+  width: 164rpx;
+  height: 196rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.my-img { width: 100%; height: 100%; }
+
+.my-veil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60rpx;
+  background: linear-gradient(to top, rgba(20, 30, 40, 0.4), rgba(20, 30, 40, 0));
+}
+
+.my-date {
+  position: absolute;
+  left: 14rpx;
+  bottom: 10rpx;
+  font-size: 18rpx;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 1rpx;
+}
+
+.my-meta {
+  flex: 1;
+  min-width: 0;
+  margin-left: 24rpx;
+}
+
+.my-t { font-size: 30rpx; font-weight: 600; color: var(--ink); letter-spacing: 1rpx; }
+.my-s { font-size: 21rpx; color: var(--cyan2); margin-top: 8rpx; }
+.my-q { font-size: 22rpx; color: var(--sub); line-height: 1.55; margin-top: 10rpx; }
+
+/* ---------- 数据 ---------- */
+.ix-stats {
+  margin-top: 14rpx;
+  padding: 28rpx 10rpx;
+  border-radius: 32rpx;
+}
+
+.ix-stat {
+  flex: 1;
+  align-items: center;
+}
+
+.ix-stat-v {
+  font-size: 42rpx;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.ix-stat-k {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  color: var(--sub);
+  letter-spacing: 1rpx;
+}
+
+.ix-stat-sep {
+  width: 1rpx;
+  height: 48rpx;
+  background: var(--line);
+}
+
+.ix-foot {
+  padding: 56rpx 0 20rpx;
+}
+
+.ix-foot-t {
+  font-size: 24rpx;
+  color: var(--sub);
+  letter-spacing: 6rpx;
+}
+
+.ix-foot-s {
+  margin-top: 10rpx;
+  font-size: 18rpx;
+  color: var(--dim);
+  letter-spacing: 3rpx;
+}

@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/list/list",
+    "pages/detail/detail",
+    "pages/book/book",
+    "pages/ticket/ticket",
+    "pages/trips/trips",
+    "pages/orders/orders",
+    "pages/mine/mine",
+    "pages/passengers/passengers"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#0E2A4F",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "铁路出行",
+    "backgroundColor": "#F5F7FA",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#93A1B5",
+    "selectedColor": "#2E6BE6",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "购票",
+        "iconPath": "images/tab/ticket-off.png",
+        "selectedIconPath": "images/tab/ticket-on.png"
+      },
+      {
+        "pagePath": "pages/trips/trips",
+        "text": "行程",
+        "iconPath": "images/tab/route-off.png",
+        "selectedIconPath": "images/tab/route-on.png"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "订单",
+        "iconPath": "images/tab/order-off.png",
+        "selectedIconPath": "images/tab/order-on.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab/user-off.png",
+        "selectedIconPath": "images/tab/user-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

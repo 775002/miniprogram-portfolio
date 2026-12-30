@@ -1,0 +1,42 @@
+<nav-bar title="分类" />
+
+<view class="ex">
+
+  <view class="ex-desc serif">{{desc}}</view>
+
+  <view class="chips">
+    <view class="chip {{active === 'all' ? 'on' : ''}}" data-k="all" bindtap="setCat">全部</view>
+    <view class="chip {{active === item.key ? 'on' : ''}}" wx:for="{{cats}}" wx:key="key"
+          data-k="{{item.key}}" bindtap="setCat">{{item.name}}</view>
+  </view>
+
+  <view class="sortbar">
+    <text class="cnt num">共 {{list.length}} 条</text>
+    <view class="sorts">
+      <text class="sort {{sort === 'new' ? 'on' : ''}}" data-s="new" bindtap="setSort">最新</text>
+      <text class="sort-dot">/</text>
+      <text class="sort {{sort === 'warm' ? 'on' : ''}}" data-s="warm" bindtap="setSort">最暖</text>
+    </view>
+  </view>
+
+  <view class="list">
+    <view class="it" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="it-top">
+        <text class="it-no num">№ {{item.no}}</text>
+        <text class="it-cat">{{item.catName}}</text>
+        <text class="it-warm num">{{item.warmthText}} 暖</text>
+      </view>
+      <view class="it-title serif">{{item.title}}</view>
+      <view class="it-ex ell2">{{item.excerpt}}</view>
+      <view class="it-meta">{{item.author}} · {{item.dateText}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!list.length}}" class="empty">
+    <image class="empty-img" src="/images/empty.jpg" mode="aspectFit"></image>
+    <view class="empty-t">这个抽屉还是空的</view>
+    <view class="empty-s">要不要写一条，把它填上</view>
+  </view>
+
+  <view class="foot-space"></view>
+</view>

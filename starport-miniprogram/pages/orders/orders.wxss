@@ -1,0 +1,129 @@
+.od-hd {
+  padding-top: 30rpx;
+}
+
+.od-title {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 58rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+  line-height: 1.24;
+}
+
+.od-sub {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: var(--sub);
+  letter-spacing: 1rpx;
+}
+
+.od-search {
+  display: flex;
+  align-items: center;
+  height: 86rpx;
+  margin-top: 26rpx;
+  padding: 0 26rpx;
+  border-radius: 100rpx;
+}
+
+.mag {
+  position: relative;
+  width: 22rpx;
+  height: 22rpx;
+  border-radius: 50%;
+  border: 2rpx solid var(--sub);
+  flex-shrink: 0;
+}
+
+.mag::after {
+  content: "";
+  position: absolute;
+  right: -8rpx;
+  bottom: -6rpx;
+  width: 12rpx;
+  height: 2rpx;
+  background: var(--sub);
+  transform: rotate(45deg);
+}
+
+.od-input {
+  flex: 1;
+  height: 84rpx;
+  margin: 0 16rpx;
+  font-size: 25rpx;
+  color: var(--ink);
+}
+
+.od-clear {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: var(--sub);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.od-tabs {
+  margin-top: 28rpx;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.od-tab-row {
+  display: inline-flex;
+  padding: 0 34rpx;
+}
+
+.od-tab {
+  position: relative;
+  margin-right: 34rpx;
+  padding: 12rpx 0 20rpx;
+  font-size: 25rpx;
+  color: var(--dim);
+  letter-spacing: 1rpx;
+  transition: color 0.2s ease;
+}
+
+.od-tab.on {
+  color: #DDFBFF;
+}
+
+.od-tab-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 4rpx;
+  width: 40rpx;
+  height: 4rpx;
+  margin-left: -20rpx;
+  border-radius: 4rpx;
+  background: linear-gradient(90deg, rgba(92, 255, 200, 0), #23E6FF, rgba(92, 255, 200, 0));
+  box-shadow: 0 0 14rpx rgba(35, 230, 255, 0.8);
+}
+
+.od-body {
+  margin-top: 18rpx;
+}
+
+.od-count {
+  padding: 8rpx 0 20rpx;
+}
+
+.od-count-k {
+  font-size: 20rpx;
+  color: var(--dim);
+  letter-spacing: 1rpx;
+}
+
+.sk-card {
+  padding: 34rpx 30rpx;
+  border-radius: 30rpx;
+  margin-bottom: 24rpx;
+}
+
+.sk-a { width: 36%; height: 34rpx; margin-bottom: 26rpx; }
+.sk-b { width: 100%; height: 76rpx; }

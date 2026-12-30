@@ -1,0 +1,506 @@
+/**
+ * 页间 · 全局样式
+ * 一套变量三种气质：纸感（默认 / 深色）、深空科技（.tech）、暖光治愈（.warm 复用纸感）。
+ * 图标全部用 CSS 绘制，纹理只有一张 14KB 的颗粒图。
+ */
+
+page {
+  /* 纸感 · 浅色 */
+  --bg: #F5F0E5;
+  --paper: #FFFDF8;
+  --paper-2: #F1E9D9;
+  --paper-3: #E7DDC9;
+  --ink: #1E1B16;
+  --ink-2: #695F50;
+  --ink-3: #9E917A;
+  --line: rgba(30, 27, 22, 0.075);
+  --line-2: rgba(30, 27, 22, 0.14);
+  --accent: #C05A34;
+  --accent-2: #96431F;
+  --soft: #F6E4D5;
+  --green: #4C7A66;
+  --gold: #A9832F;
+  --glow-1: rgba(255, 228, 188, 0.95);
+  --glow-2: rgba(208, 228, 214, 0.8);
+  --sh-1: 0 2rpx 6rpx rgba(92, 64, 28, 0.04), 0 10rpx 26rpx rgba(92, 64, 28, 0.05);
+  --sh-2: 0 4rpx 12rpx rgba(92, 64, 28, 0.05), 0 20rpx 48rpx rgba(92, 64, 28, 0.09);
+  --sh-3: 0 8rpx 20rpx rgba(92, 64, 28, 0.06), 0 34rpx 84rpx rgba(92, 64, 28, 0.14);
+  --shadow: var(--sh-2);
+  --mesh:
+    radial-gradient(ellipse 110% 44% at 2% -8%, rgba(255, 231, 193, 0.95), rgba(255, 231, 193, 0) 68%),
+    radial-gradient(ellipse 80% 36% at 104% 10%, rgba(203, 224, 211, 0.62), rgba(203, 224, 211, 0) 66%),
+    radial-gradient(ellipse 120% 40% at 50% 110%, rgba(238, 210, 184, 0.42), rgba(238, 210, 184, 0) 70%);
+
+  /* 深空科技（作品 / 后台等页面固定使用） */
+  --t-bg: #04060B;
+  --t-panel: #0A101A;
+  --t-panel-2: #111B28;
+  --t-ink: #DCE7F5;
+  --t-ink-2: #7C8DA6;
+  --t-line: rgba(110, 200, 255, 0.16);
+  --cyan: #3AD9F5;
+  --violet: #7E6BFF;
+  --lime: #9DF26B;
+
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 28rpx;
+  line-height: 1.75;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+view, text, scroll-view, button, input, textarea, image {
+  box-sizing: border-box;
+}
+
+/* 纸感 · 深色 */
+.dark {
+  --bg: #131110;
+  --paper: #1D1A16;
+  --paper-2: #27221B;
+  --paper-3: #322B22;
+  --ink: #F0E8DA;
+  --ink-2: #A89D8A;
+  --ink-3: #746A59;
+  --line: rgba(255, 246, 230, 0.09);
+  --line-2: rgba(255, 246, 230, 0.16);
+  --accent: #E2744F;
+  --accent-2: #F09A7A;
+  --soft: #3A241C;
+  --green: #7FA890;
+  --gold: #CBA35A;
+  --glow-1: rgba(140, 78, 44, 0.55);
+  --glow-2: rgba(64, 88, 80, 0.4);
+  --sh-1: 0 2rpx 8rpx rgba(0, 0, 0, 0.3), 0 14rpx 34rpx rgba(0, 0, 0, 0.28);
+  --sh-2: 0 6rpx 16rpx rgba(0, 0, 0, 0.34), 0 24rpx 60rpx rgba(0, 0, 0, 0.42);
+  --sh-3: 0 10rpx 26rpx rgba(0, 0, 0, 0.4), 0 40rpx 90rpx rgba(0, 0, 0, 0.55);
+  --mesh:
+    radial-gradient(ellipse 100% 40% at 0% -6%, rgba(124, 68, 38, 0.48), rgba(124, 68, 38, 0) 66%),
+    radial-gradient(ellipse 80% 34% at 100% 8%, rgba(52, 74, 68, 0.4), rgba(52, 74, 68, 0) 64%),
+    radial-gradient(ellipse 120% 40% at 50% 108%, rgba(74, 44, 24, 0.35), rgba(74, 44, 24, 0) 70%);
+}
+
+/* 深空科技底 */
+.tech {
+  --bg: var(--t-bg);
+  --paper: var(--t-panel);
+  --paper-2: var(--t-panel-2);
+  --paper-3: #16233A;
+  --ink: var(--t-ink);
+  --ink-2: var(--t-ink-2);
+  --ink-3: #4F5F75;
+  --line: var(--t-line);
+  --line-2: rgba(110, 200, 255, 0.3);
+  --accent: var(--cyan);
+  --accent-2: #8FE9FF;
+  --soft: rgba(58, 217, 245, 0.1);
+  --gold: #9DF26B;
+  --glow-1: rgba(58, 217, 245, 0.28);
+  --glow-2: rgba(126, 107, 255, 0.26);
+  --sh-1: 0 2rpx 8rpx rgba(0, 0, 0, 0.45), 0 16rpx 40rpx rgba(0, 0, 0, 0.45);
+  --sh-2: 0 6rpx 18rpx rgba(0, 0, 0, 0.5), 0 26rpx 60rpx rgba(0, 0, 0, 0.55);
+  --sh-3: 0 12rpx 30rpx rgba(0, 0, 0, 0.55), 0 40rpx 90rpx rgba(0, 0, 0, 0.6);
+  --shadow: var(--sh-2);
+  --mesh:
+    radial-gradient(ellipse 90% 34% at 4% -6%, rgba(58, 217, 245, 0.2), rgba(58, 217, 245, 0) 68%),
+    radial-gradient(ellipse 70% 30% at 100% 6%, rgba(126, 107, 255, 0.18), rgba(126, 107, 255, 0) 66%),
+    radial-gradient(ellipse 100% 40% at 50% 106%, rgba(58, 217, 245, 0.07), rgba(58, 217, 245, 0) 70%);
+  color: var(--ink);
+}
+
+/* ---------- 排版 ---------- */
+
+.serif {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+}
+
+.mono {
+  font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.tiny { font-size: 22rpx; }
+.sm { font-size: 24rpx; }
+.lg { font-size: 32rpx; }
+.xl { font-size: 40rpx; }
+.muted { color: var(--ink-2); }
+.faint { color: var(--ink-3); }
+.accent { color: var(--accent); }
+.ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clamp2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.clamp3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.pre { white-space: pre-line; }
+
+/* 小标签：一行细线 + 大字距的英文小字 */
+.kicker {
+  display: flex;
+  align-items: center;
+  font-size: 18rpx;
+  letter-spacing: 6rpx;
+  line-height: 1.4;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+.kicker::before {
+  content: "";
+  width: 28rpx;
+  height: 1rpx;
+  margin-right: 16rpx;
+  background: var(--line-2);
+  flex-shrink: 0;
+}
+.kicker-c::before { display: none; }
+
+/* ---------- 布局 ---------- */
+
+.page {
+  min-height: 100vh;
+  position: relative;
+  background-color: var(--bg);
+  background-image: var(--mesh);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  color: var(--ink);
+  padding-bottom: 40rpx;
+}
+
+/* 纸张颗粒：整页一层，很轻，只负责质感 */
+.page::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 800;
+  pointer-events: none;
+  background-image: url(/images/art/grain.png);
+  background-size: 210rpx 210rpx;
+  opacity: 0.3;
+}
+
+.page.tech::after { opacity: 0.14; }
+.page.dark::after { opacity: 0.2; }
+
+.pad { padding-left: 36rpx; padding-right: 36rpx; }
+
+.row { display: flex; flex-direction: row; align-items: center; }
+.col { display: flex; flex-direction: column; }
+.between { display: flex; flex-direction: row; align-items: center; justify-content: space-between; }
+.wrap { flex-wrap: wrap; }
+.center { align-items: center; justify-content: center; }
+.grow { flex: 1; min-width: 0; }
+
+.hair {
+  height: 1rpx;
+  background: var(--line);
+}
+
+.rule {
+  height: 1rpx;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0), var(--line-2) 16%, var(--line-2) 84%, rgba(0, 0, 0, 0));
+}
+
+.card {
+  background: var(--paper);
+  border: 1rpx solid var(--line);
+  border-radius: 28rpx;
+  box-shadow: var(--sh-1);
+}
+
+.tap { transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0.18s ease; }
+.tap:active { transform: scale(0.975); opacity: 0.92; }
+
+/* ---------- 光晕 / 光泽 / 装饰 ---------- */
+
+/* 放在 position:relative;z-index:0 的容器里，位于内容下方 */
+.aurora {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora::before {
+  content: "";
+  position: absolute;
+  left: -20%;
+  top: -46%;
+  width: 76%;
+  height: 158%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow-1), rgba(255, 255, 255, 0));
+  animation: auroraA 15s ease-in-out infinite alternate;
+}
+.aurora::after {
+  content: "";
+  position: absolute;
+  right: -24%;
+  top: -34%;
+  width: 66%;
+  height: 140%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow-2), rgba(255, 255, 255, 0));
+  animation: auroraB 19s ease-in-out infinite alternate;
+}
+.tech .aurora::before {
+  background: radial-gradient(closest-side, rgba(58, 217, 245, 0.3), rgba(58, 217, 245, 0));
+}
+.tech .aurora::after {
+  background: radial-gradient(closest-side, rgba(126, 107, 255, 0.28), rgba(126, 107, 255, 0));
+}
+.dark .aurora::before {
+  background: radial-gradient(closest-side, var(--glow-1), rgba(0, 0, 0, 0));
+}
+.dark .aurora::after {
+  background: radial-gradient(closest-side, var(--glow-2), rgba(0, 0, 0, 0));
+}
+
+/* 卡片上缓慢掠过的一道光 */
+.sheen { position: relative; overflow: hidden; }
+.sheen::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 46%;
+  height: 120%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0));
+  transform: translateX(-170%) skewX(-16deg);
+  animation: sweep 7.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 极细的四角准星（科技页装饰） */
+.tick { position: relative; }
+.tick::before,
+.tick::after {
+  content: "";
+  position: absolute;
+  width: 16rpx;
+  height: 16rpx;
+  border: 1rpx solid var(--line-2);
+  pointer-events: none;
+}
+.tick::before {
+  left: 0;
+  top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-top-left-radius: 6rpx;
+}
+.tick::after {
+  right: 0;
+  bottom: 0;
+  border-left: 0;
+  border-top: 0;
+  border-bottom-right-radius: 6rpx;
+}
+
+/* ---------- 标签 / 按钮 ---------- */
+
+.tag {
+  display: inline-block;
+  padding: 4rpx 18rpx;
+  border-radius: 100rpx;
+  font-size: 21rpx;
+  line-height: 1.65;
+  letter-spacing: 1rpx;
+  color: var(--accent);
+  background: var(--soft);
+  border: 1rpx solid rgba(192, 90, 52, 0.16);
+}
+.tech .tag { border-color: rgba(58, 217, 245, 0.22); }
+.dark .tag { border-color: rgba(226, 116, 79, 0.2); }
+
+.btn {
+  height: 88rpx;
+  padding: 0 44rpx;
+  border-radius: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  line-height: 1;
+  letter-spacing: 1rpx;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 0 12rpx 28rpx rgba(30, 27, 22, 0.18);
+}
+
+.btn-line {
+  border: 1rpx solid var(--line-2);
+  color: var(--ink);
+  background: transparent;
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #FFF8F1;
+  box-shadow: 0 12rpx 30rpx rgba(192, 90, 52, 0.26);
+}
+.tech .btn-accent { color: #04121A; box-shadow: 0 12rpx 34rpx rgba(58, 217, 245, 0.3); }
+
+.btn-disabled {
+  opacity: 0.4;
+  box-shadow: none;
+}
+
+/* ---------- 空状态 ---------- */
+
+.empty {
+  padding: 140rpx 60rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ---------- 动效 ---------- */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(30rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes riseFast {
+  from { opacity: 0; transform: translateY(14rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -300rpx 0; }
+  100% { background-position: 420rpx 0; }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sweep {
+  0% { transform: translateX(-190%) skewX(-16deg); }
+  62%, 100% { transform: translateX(340%) skewX(-16deg); }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.72); opacity: 0.55; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+
+@keyframes auroraA {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.72; }
+  100% { transform: translate3d(9%, 7%, 0) scale(1.16); opacity: 1; }
+}
+
+@keyframes auroraB {
+  0% { transform: translate3d(0, 0, 0) scale(1.06); opacity: 0.55; }
+  100% { transform: translate3d(-7%, 5%, 0) scale(0.94); opacity: 0.92; }
+}
+
+/* 渐变描边：科技页卡片用 */
+.edge {
+  position: relative;
+  background-clip: padding-box;
+}
+.edge::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  padding: 1rpx;
+  background: linear-gradient(140deg, rgba(58, 217, 245, 0.5), rgba(126, 107, 255, 0.12) 36%, rgba(58, 217, 245, 0.04) 64%, rgba(126, 107, 255, 0.38));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.rise { animation: rise 0.56s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+.fade { animation: fadeIn 0.5s ease both; }
+.floaty { animation: floaty 5.6s ease-in-out infinite; }
+
+/* 骨架屏 */
+.sk {
+  background: var(--paper-2);
+  border-radius: 12rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.sk::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 260rpx;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  background-size: 300rpx 100%;
+  animation: shimmer 1.35s linear infinite;
+}
+
+.dark .sk::after,
+.tech .sk::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+}
+
+/* 入场：按 index 递延 */
+.d1 { animation-delay: 60ms; }
+.d2 { animation-delay: 120ms; }
+.d3 { animation-delay: 180ms; }
+.d4 { animation-delay: 240ms; }
+.d5 { animation-delay: 300ms; }
+.d6 { animation-delay: 360ms; }
+
+/* 细滚动条（横向 scroll-view） */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* tab 页底部给悬浮 tabBar 留位 */
+.has-tab {
+  padding-bottom: calc(180rpx + env(safe-area-inset-bottom));
+}

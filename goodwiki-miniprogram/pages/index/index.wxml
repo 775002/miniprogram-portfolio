@@ -1,0 +1,151 @@
+<view class="home">
+
+  <!-- 顶部主视觉：晨光、茶杯、窗台 -->
+  <view class="hero">
+    <image class="hero-img" src="/images/hero.jpg" mode="aspectFill"></image>
+    <view class="hero-veil"></view>
+    <canvas type="2d" id="mote" class="mote" disable-scroll="true"></canvas>
+    <view class="hero-top" style="padding-top:{{statusBarHeight + 10}}px;">
+      <view class="brand serif">佳事百科</view>
+      <view class="brand-en">GOOD THINGS, FILED</view>
+    </view>
+  </view>
+
+  <!-- 问候 -->
+  <view class="greet">
+    <view class="greet-row">
+      <view class="grow">
+        <view class="hi serif">{{greet}}</view>
+        <view class="sub">{{dateLine}}</view>
+      </view>
+      <view class="search-btn tap" bindtap="goSearch">
+        <view class="search-ico"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日佳事 -->
+  <view class="daily {{dailyOpen ? 'open' : ''}}" bindtap="toggleDaily">
+    <view class="daily-head">
+      <view class="daily-tag">今日佳事</view>
+      <view class="daily-shuffle tap" catchtap="shuffleDaily">
+        <view class="shuffle-ico"></view>
+        <text>换一条</text>
+      </view>
+    </view>
+
+    <view class="daily-title serif">{{daily.title}}</view>
+
+    <view class="daily-fold">
+      <text class="daily-ex ell2">{{daily.excerpt}}</text>
+    </view>
+
+    <view class="daily-body {{dailyOpen ? 'on' : ''}}">
+      <text class="daily-p" wx:for="{{daily.body}}" wx:key="index">{{item}}</text>
+    </view>
+
+    <view class="daily-foot">
+      <text class="daily-meta">№ {{daily.no}} · {{daily.catName}}</text>
+      <view wx:if="{{!dailyOpen}}" class="daily-hint">
+        <text>轻触翻开</text>
+        <view class="chev-d"></view>
+      </view>
+      <view wx:else class="daily-hint clay" catchtap="goDaily">
+        <text>读全文</text>
+        <view class="chev-r"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 正在发生 -->
+  <view class="sec">
+    <view class="sec-dot"></view>
+    <text class="sec-title serif">正在发生</text>
+    <text class="sec-sub">有人刚好被善待</text>
+  </view>
+
+  <scroll-view class="feat-scroll" scroll-x>
+    <view class="feat" wx:for="{{featured}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <image class="feat-img" src="{{item.img}}" mode="aspectFill"></image>
+      <view class="feat-veil"></view>
+      <view class="feat-txt">
+        <view class="feat-cat">{{item.catName}}</view>
+        <view class="feat-title serif">{{item.title}}</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 影像 -->
+  <view class="sec">
+    <view class="sec-dot"></view>
+    <text class="sec-title serif">影像</text>
+    <text class="sec-sub">会动的好事</text>
+    <text class="sec-more" bindtap="goFeed">全部 →</text>
+  </view>
+
+  <scroll-view class="film-scroll" scroll-x="{{true}}">
+    <view class="film" wx:for="{{films}}" wx:key="id" data-key="{{item.id}}" bindtap="openFilm">
+      <image class="film-img" src="{{item.poster}}" mode="aspectFill"></image>
+      <view class="film-shade"></view>
+      <view wx:if="{{item.kind === 'video'}}" class="film-play"><view class="fp"></view></view>
+      <view wx:if="{{item.kind === 'video'}}" class="film-dur num">00:0{{item.dur}}</view>
+      <view class="film-txt">
+        <view class="film-tag">{{item.tag}}</view>
+        <view class="film-title serif ell">{{item.title}}</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 六个抽屉 -->
+  <view class="sec">
+    <view class="sec-dot"></view>
+    <text class="sec-title serif">六个抽屉</text>
+    <text class="sec-more" bindtap="goExplore">全部 →</text>
+  </view>
+
+  <view class="cats">
+    <view class="cat" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="goCat">
+      <view class="cat-idx num">0{{index + 1}}</view>
+      <view class="cat-name serif">{{item.name}}</view>
+      <view class="cat-count num">{{item.count}} 条</view>
+    </view>
+  </view>
+
+  <!-- 最近收进来 -->
+  <view class="sec">
+    <view class="sec-dot"></view>
+    <text class="sec-title serif">最近收进来</text>
+  </view>
+
+  <view class="list">
+    <view class="li" wx:for="{{recent}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="li-side">
+        <text class="li-no num">№ {{item.no}}</text>
+        <text class="li-cat">{{item.catName}}</text>
+      </view>
+      <view class="li-main">
+        <view class="li-title serif">{{item.title}}</view>
+        <view class="li-ex ell2">{{item.excerpt}}</view>
+        <view class="li-meta">
+          <text>{{item.author}}</text>
+          <text class="dot">·</text>
+          <text>{{item.dateText}}</text>
+          <text class="dot">·</text>
+          <text class="num">{{item.warmthText}}</text>
+          <text> 人觉得暖</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot">
+    <view class="foot-mark serif">佳</view>
+    <view class="foot-txt">已收录 {{total}} 条 · 都来自普通人</view>
+  </view>
+
+  <view class="fab tap" bindtap="goWrite">
+    <view class="plus"></view>
+    <text>写一条</text>
+  </view>
+
+</view>

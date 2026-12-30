@@ -1,0 +1,68 @@
+<view class="page">
+
+  <!-- ============ 头部 ============ -->
+  <view class="head">
+    <view class="avatar">
+      <text class="avatar-t">{{avatarLetter}}</text>
+    </view>
+
+    <view class="user">
+      <view class="user-row">
+        <text class="nick">{{profile.nickname}}</text>
+        <text class="level">{{profile.level}}</text>
+      </view>
+      <text class="phone">{{profile.phone}}</text>
+    </view>
+
+    <view class="setting" bindtap="clearData">
+      <text class="setting-t">重置</text>
+    </view>
+  </view>
+
+  <!-- ============ 数据 ============ -->
+  <view class="stats">
+    <view class="stat">
+      <text class="stat-n mono">{{stats.trips}}</text>
+      <text class="stat-k">出行次数</text>
+    </view>
+    <view class="stat-line"></view>
+    <view class="stat">
+      <text class="stat-n mono">{{stats.km}}</text>
+      <text class="stat-k">累计里程 km</text>
+    </view>
+    <view class="stat-line"></view>
+    <view class="stat">
+      <text class="stat-n mono">{{stats.coupons}}</text>
+      <text class="stat-k">优惠券</text>
+    </view>
+  </view>
+
+  <!-- ============ 菜单 ============ -->
+  <view class="menu">
+    <view
+      class="m-item"
+      wx:for="{{menus}}"
+      wx:key="k"
+      bindtap="tapMenu"
+      data-k="{{item.k}}"
+    >
+      <view class="m-icon m-{{item.k}}">
+        <text class="m-glyph">{{item.icon}}</text>
+      </view>
+
+      <view class="m-body">
+        <text class="m-title">{{item.title}}</text>
+        <text class="m-desc">{{item.desc}}</text>
+      </view>
+
+      <text class="m-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="foot">
+    <text class="foot-line">铁路出行 · 火车票预订演示</text>
+    <text class="foot-ver">v1.0.0 · 数据仅供演示</text>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

@@ -1,0 +1,9 @@
+<view class="fab" style="bottom: calc({{bottom}}rpx + env(safe-area-inset-bottom)); transform: translate3d({{x}}px, {{y}}px, 0)">
+  <view class="fab-inner {{in ? 'in' : ''}}" catchtouchstart="tStart" catchtouchmove="tMove" catchtouchend="tEnd" catchtouchcancel="tEnd" bindtap="tap">
+    <view class="fab-halo"></view>
+    <view class="fab-core">
+      <view class="fab-plus"></view>
+    </view>
+    <text class="fab-label">记一笔</text>
+  </view>
+</view>

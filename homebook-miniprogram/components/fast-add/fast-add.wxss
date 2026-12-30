@@ -1,0 +1,76 @@
+.fab {
+  position: fixed;
+  right: 26rpx;
+  width: 140rpx;
+  display: flex;
+  justify-content: center;
+  z-index: 80;
+  transition: transform 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fab-inner {
+  width: 140rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: scale(0.6) translateY(20rpx);
+  transition: opacity 0.32s ease, transform 0.36s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.fab-inner.in {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+.fab-halo {
+  position: absolute;
+  top: 0;
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: rgba(197, 139, 116, 0.22);
+  animation: pulse 2.4s ease-out infinite;
+}
+.fab-core {
+  position: relative;
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #D3A089 0%, #B4734F 100%);
+  box-shadow: 0 14rpx 34rpx rgba(180, 115, 79, 0.34), inset 0 2rpx 4rpx rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fab-plus {
+  position: relative;
+  width: 40rpx;
+  height: 40rpx;
+}
+.fab-plus::before,
+.fab-plus::after {
+  content: "";
+  position: absolute;
+  background: #FFFDF8;
+  border-radius: 6rpx;
+}
+.fab-plus::before {
+  left: 0;
+  top: 17rpx;
+  width: 40rpx;
+  height: 6rpx;
+}
+.fab-plus::after {
+  left: 17rpx;
+  top: 0;
+  width: 6rpx;
+  height: 40rpx;
+}
+.fab-label {
+  margin-top: 12rpx;
+  font-size: 20rpx;
+  color: #8A6A55;
+  background: rgba(255, 253, 249, 0.9);
+  padding: 4rpx 16rpx;
+  border-radius: 100rpx;
+  box-shadow: 0 6rpx 16rpx rgba(110, 95, 80, 0.12);
+  letter-spacing: 1rpx;
+}

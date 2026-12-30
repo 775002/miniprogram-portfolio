@@ -1,0 +1,103 @@
+<view class="page">
+
+  <view class="tip">
+    <text class="tip-icon">i</text>
+    <text class="tip-txt">乘客信息仅保存在本机，用于自动填充购票信息</text>
+  </view>
+
+  <view class="list">
+    <view class="p-card" wx:for="{{list}}" wx:key="id">
+      <view class="pc-left">
+        <view class="pc-avatar">
+          <text>{{item.initial}}</text>
+        </view>
+        <view class="pc-info">
+          <view class="pc-row">
+            <text class="pc-name">{{item.name}}</text>
+            <text class="pc-type">{{item.type}}</text>
+          </view>
+          <text class="pc-id">{{item.idType}} {{item.masked}}</text>
+        </view>
+      </view>
+
+      <view class="pc-right">
+        <text class="pc-edit" bindtap="openEdit" data-id="{{item.id}}">编辑</text>
+        <text class="pc-del" bindtap="remove" data-id="{{item.id}}">删除</text>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{!list.length}}">
+      <text class="empty-t">还没有常用乘客</text>
+      <text class="empty-s">添加后购票可以一键选择</text>
+    </view>
+  </view>
+
+  <view class="add-btn" bindtap="openAdd">
+    <text class="add-plus">＋</text>
+    <text>添加乘客</text>
+  </view>
+
+  <view class="bottom-note">
+    <text>· 儿童票、学生票需在乘车时出示相应证件</text>
+    <text>· 一个订单最多可为 5 位乘客购票</text>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>
+
+<!-- ============ 表单弹层 ============ -->
+<view class="mask {{showForm ? 'on' : ''}}" bindtap="closeForm"></view>
+
+<view class="form-sheet {{showForm ? 'on' : ''}}" catchtap="stop">
+  <view class="fs-bar"></view>
+
+  <view class="fs-head">
+    <text class="fs-title">{{formTitle}}</text>
+    <view class="fs-close" bindtap="closeForm">✕</view>
+  </view>
+
+  <view class="fs-body">
+    <view class="field">
+      <text class="field-label">姓名</text>
+      <input
+        class="field-input"
+        placeholder="请输入乘车人真实姓名"
+        placeholder-class="ph"
+        value="{{form.name}}"
+        bindinput="onName"
+        maxlength="20"
+      />
+    </view>
+
+    <view class="field">
+      <text class="field-label">证件号</text>
+      <input
+        class="field-input"
+        placeholder="请输入身份证号"
+        placeholder-class="ph"
+        value="{{form.idNo}}"
+        bindinput="onIdNo"
+        maxlength="18"
+      />
+    </view>
+
+    <view class="field-col">
+      <text class="field-label">票种</text>
+      <view class="type-row">
+        <view
+          class="type-chip {{typeMap[item] ? 'on' : ''}}"
+          wx:for="{{types}}"
+          wx:key="*this"
+          bindtap="chooseType"
+          data-type="{{item}}"
+        >{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="fs-foot">
+    <view class="save-btn {{canSave ? '' : 'disabled'}}" bindtap="save">
+      <text>保存</text>
+    </view>
+  </view>
+</view>

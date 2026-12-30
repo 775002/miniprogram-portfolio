@@ -1,0 +1,207 @@
+<view class="page has-tab">
+  <aura-bg density="20" tone="warm"></aura-bg>
+
+  <view class="stage">
+    <!-- 品牌行 -->
+    <view class="pad ix-top row between">
+      <view class="row">
+        <view class="ix-mark"><text class="ix-mark-t">灵</text></view>
+        <view class="col ix-brand">
+          <text class="ix-name">灵画</text>
+          <text class="ix-en">LUMINA · STUDIO</text>
+        </view>
+      </view>
+      <view class="ix-mood tap" bindtap="goEmotion">
+        <view class="ix-mood-dot"></view>
+        <text>今日心情</text>
+      </view>
+    </view>
+
+    <!-- 问候 -->
+    <view class="pad ix-greet rise">
+      <text class="ix-hello">{{greeting}}，{{userName}}</text>
+      <text class="ix-sub">今天想画点什么？ · {{dateLine}}</text>
+    </view>
+
+    <!-- 主视觉 -->
+    <view class="pad">
+      <view class="hero glass hot rise d1">
+        <view class="hero-glow"></view>
+        <view class="hero-art">
+          <view class="hero-ring hero-ring-a spin"></view>
+          <view class="hero-ring hero-ring-b"></view>
+          <image class="hero-img breathe" src="/images/art/hero.jpg" mode="aspectFill"></image>
+          <view class="hero-sat floaty"></view>
+        </view>
+        <view class="hero-txt">
+          <text class="hero-k">HOLOGRAPHIC · CANVAS</text>
+          <text class="hero-t">把心情，</text>
+          <text class="hero-t hero-t2">画成天气</text>
+          <text class="hero-s">指下滑动，笔触会洇开、会发光、会落成花瓣。</text>
+        </view>
+        <view class="hero-btns">
+          <view class="btn btn-main hero-btn tap" bindtap="goStudio">
+            <text>开始一幅画</text>
+            <text class="hero-btn-arrow">→</text>
+          </view>
+          <view class="btn btn-ghost hero-btn2 tap" bindtap="goEmotion">今日心情</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 沉浸场景 -->
+    <view class="pad">
+      <view class="sec">
+        <view class="col">
+          <text class="sec-k">IMMERSIVE SCENES</text>
+          <text class="sec-t">挑一个地方，坐下来画</text>
+        </view>
+        <text class="sec-more tap" bindtap="goScene">全部 ›</text>
+      </view>
+    </view>
+    <scroll-view scroll-x class="ix-scenes" enhanced show-scrollbar="{{false}}">
+      <view class="ix-scene-row">
+        <view
+          wx:for="{{scenes}}"
+          wx:key="id"
+          class="sc-card tap rise {{index < 3 ? 'd' + (index + 1) : ''}}"
+          style="background: {{item.bg}}; color: {{item.ink}}"
+          data-id="{{item.id}}"
+          bindtap="onScene"
+        >
+          <view class="sc-orb breathe" style="background: {{item.accent}}; box-shadow: 0 0 40rpx {{item.accent}}"></view>
+          <view class="sc-body">
+            <text class="sc-name" style="color: {{item.ink}}">{{item.name}}</text>
+            <text class="sc-sub" style="color: {{item.ink}}">{{item.sub}}</text>
+            <view class="sc-foot row">
+              <text class="sc-spark" style="color: {{item.accent}}">✦ {{item.spark}}</text>
+              <text wx:if="{{item.audio}}" class="sc-audio" style="color: {{item.ink}}">♪ 有声音</text>
+            </view>
+          </view>
+        </view>
+        <view class="ix-scene-pad"></view>
+      </view>
+    </scroll-view>
+
+    <!-- 今日心情 -->
+    <view class="pad">
+      <view class="sec">
+        <view class="col">
+          <text class="sec-k">MOOD TICKETS</text>
+          <text class="sec-t">今天的心情，是哪一种颜色</text>
+        </view>
+        <text class="sec-more tap" bindtap="goEmotion">抽一张 ›</text>
+      </view>
+      <view class="mood-row">
+        <view
+          wx:for="{{moods}}"
+          wx:key="id"
+          class="mood-chip tap rise {{index < 3 ? 'd' + (index + 1) : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onMood"
+        >
+          <view class="mood-ball" style="background: {{item.color}}">
+            <view class="mood-ball-in"></view>
+          </view>
+          <text class="mood-n">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 灵感画廊 -->
+    <view class="sec pad">
+      <view class="col">
+        <text class="sec-k">GALLERY</text>
+        <text class="sec-t">看看别人画下的天气</text>
+      </view>
+      <text class="sec-more tap" bindtap="goGallery">进画廊 ›</text>
+    </view>
+    <scroll-view scroll-x class="ix-feat" enhanced show-scrollbar="{{false}}">
+      <view class="ix-feat-row">
+        <view
+          wx:for="{{featured}}"
+          wx:key="id"
+          class="ft-card tap rise {{index < 3 ? 'd' + (index + 1) : ''}}"
+          data-id="{{item.id}}"
+          bindtap="goArt"
+        >
+          <view class="ft-pic" style="background: {{item.sceneBg}}">
+            <image class="ft-img" src="{{item.img}}" mode="aspectFill"></image>
+            <view class="ft-tag tag plain">{{item.tag}}</view>
+          </view>
+          <view class="ft-meta">
+            <text class="ft-t ellipsis">{{item.title}}</text>
+            <view class="row between">
+              <text class="ft-a ellipsis">{{item.author}} · {{item.sceneName}}</text>
+              <text class="ft-like">♡ {{item.likes}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="ix-scene-pad"></view>
+      </view>
+    </scroll-view>
+
+    <!-- 我的最近 -->
+    <view class="pad">
+      <view class="sec">
+        <view class="col">
+          <text class="sec-k">MY CANVAS</text>
+          <text class="sec-t">最近的画</text>
+        </view>
+        <text class="sec-more tap" bindtap="goMine">全部作品 ›</text>
+      </view>
+
+      <view wx:if="{{loading}}" class="sk" style="height: 220rpx"></view>
+
+      <view wx:elif="{{works.length}}" class="my-row">
+        <view
+          wx:for="{{works}}"
+          wx:key="id"
+          class="my-card glass tap"
+          data-id="{{item.id}}"
+          bindtap="goArt"
+        >
+          <view class="my-cover" style="background: linear-gradient(140deg, {{item.colors[0]}}, {{item.colors[1]}} 55%, {{item.colors[2]}})">
+            <image wx:if="{{item.img}}" class="my-img" src="{{item.img}}" mode="aspectFill"></image>
+            <view class="my-veil"></view>
+            <text class="my-date num">{{item.date}}</text>
+          </view>
+          <view class="my-meta col">
+            <text class="my-t ellipsis">{{item.title}}</text>
+            <text class="my-s ellipsis">{{item.moodName}} · {{item.sceneName}}</text>
+            <text class="my-q clamp2">{{item.quote}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view wx:else class="glass empty-box">
+        <text class="empty-t">画布还是空的</text>
+        <text class="empty-s">第一笔不用想太多，选个颜色点下去就好</text>
+        <view class="btn btn-main sm-btn" style="margin-top: 26rpx" bindtap="goStudio">去画一幅</view>
+      </view>
+
+      <!-- 数据行 -->
+      <view class="ix-stats glass row">
+        <view class="ix-stat col">
+          <text class="ix-stat-v num">{{stats.works}}</text>
+          <text class="ix-stat-k">幅画作</text>
+        </view>
+        <view class="ix-stat-sep"></view>
+        <view class="ix-stat col">
+          <text class="ix-stat-v num">{{stats.days}}</text>
+          <text class="ix-stat-k">天陪伴</text>
+        </view>
+        <view class="ix-stat-sep"></view>
+        <view class="ix-stat col">
+          <text class="ix-stat-v num">{{stats.likes}}</text>
+          <text class="ix-stat-k">次心动</text>
+        </view>
+      </view>
+
+      <view class="ix-foot col center">
+        <text class="ix-foot-t">指尖落处，万物生长</text>
+        <text class="ix-foot-s">LUMINA · 用颜色记录心情</text>
+      </view>
+    </view>
+  </view>
+</view>

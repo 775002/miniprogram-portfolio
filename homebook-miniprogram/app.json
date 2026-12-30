@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/ledger/ledger",
+    "pages/stats/stats",
+    "pages/family/family",
+    "pages/record/record",
+    "pages/books/books",
+    "pages/detail/detail",
+    "pages/budget/budget"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F7F2EC",
+    "navigationBarTitleText": "合记",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F2EC",
+    "backgroundColorTop": "#F7F2EC",
+    "backgroundColorBottom": "#F7F2EC",
+    "backgroundTextStyle": "dark",
+    "onReachBottomDistance": 80
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#A2ABA9",
+    "selectedColor": "#4F7A6B",
+    "backgroundColor": "#FFFDF9",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab/home-off.png",
+        "selectedIconPath": "images/tab/home-on.png"
+      },
+      {
+        "pagePath": "pages/ledger/ledger",
+        "text": "流水",
+        "iconPath": "images/tab/list-off.png",
+        "selectedIconPath": "images/tab/list-on.png"
+      },
+      {
+        "pagePath": "pages/stats/stats",
+        "text": "统计",
+        "iconPath": "images/tab/chart-off.png",
+        "selectedIconPath": "images/tab/chart-on.png"
+      },
+      {
+        "pagePath": "pages/family/family",
+        "text": "我们家",
+        "iconPath": "images/tab/family-off.png",
+        "selectedIconPath": "images/tab/family-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {}
+}

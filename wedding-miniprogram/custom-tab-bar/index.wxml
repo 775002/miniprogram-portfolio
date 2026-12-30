@@ -1,0 +1,16 @@
+<view class="tabbar {{visible ? '' : 'hidden'}}">
+  <view class="tabbar-bg"></view>
+  <view
+    class="tab {{selected === index ? 'on' : ''}}"
+    wx:for="{{list}}"
+    wx:key="pagePath"
+    data-index="{{index}}"
+    bindtap="onTap"
+  >
+    <view class="icon-wrap">
+      <image class="icon" src="{{selected === index ? item.active : item.icon}}" mode="aspectFit" />
+      <view class="dot" wx:if="{{selected === index}}"></view>
+    </view>
+    <text class="label">{{item.text}}</text>
+  </view>
+</view>

@@ -1,0 +1,192 @@
+<view class="page cf">
+  <view class="stage" wx:if="{{payload}}">
+    <view class="cf-hd pad">
+      <text class="hud">CONTRACT · SIGN</text>
+      <text class="cf-title grad-t">签署寄件契约</text>
+      <text class="cf-sub">核对信息，确认后生成运单号与取件码</text>
+    </view>
+
+    <!-- 路线 -->
+    <view class="pad">
+      <view class="cf-route glass edge tick rise">
+        <view class="fr-top">
+          <view class="fr-end">
+            <text class="fr-tag mono">FROM</text>
+            <text class="fr-city">{{payload.from.city}}</text>
+          </view>
+          <view class="fr-mid">
+            <view class="fr-dash"></view>
+            <view class="fr-node">✦</view>
+          </view>
+          <view class="fr-end right">
+            <text class="fr-tag mono">TO</text>
+            <text class="fr-city">{{payload.to.city}}</text>
+          </view>
+        </view>
+
+        <view class="fr-line"></view>
+
+        <view class="fr-person">
+          <view class="fr-badge">寄</view>
+          <view class="grow">
+            <view class="between">
+              <text class="fr-n">{{payload.from.name}}</text>
+              <text class="fr-ph num">{{payload.from.phoneMask}}</text>
+            </view>
+            <text class="fr-a">{{payload.from.detail}}</text>
+          </view>
+        </view>
+        <view class="fr-person">
+          <view class="fr-badge to">收</view>
+          <view class="grow">
+            <view class="between">
+              <text class="fr-n">{{payload.to.name}}</text>
+              <text class="fr-ph num">{{payload.to.phoneMask}}</text>
+            </view>
+            <text class="fr-a">{{payload.to.detail}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 物品 -->
+    <view class="pad">
+      <view class="glass edge cf-card rise d1">
+        <view class="between">
+          <text class="cf-label">包裹信息</text>
+          <text class="cf-tip">{{payload.item.kindName}}</text>
+        </view>
+        <text class="cf-item-name">{{payload.item.name}}</text>
+        <view class="cf-chips">
+          <text class="tag plain">{{payload.item.weight}} kg</text>
+          <text class="tag plain">{{payload.item.packagingName}}</text>
+          <text wx:if="{{payload.item.insured > 0}}" class="tag amber">保价 ¥{{payload.item.insured}}</text>
+          <text wx:if="{{payload.item.dimsText}}" class="tag violet">{{payload.item.dimsText}}</text>
+        </view>
+        <view class="cf-slot between">
+          <view class="col">
+            <text class="cf-k">取件时段</text>
+            <text class="cf-v">{{payload.slot.day}} · {{payload.slot.range}}</text>
+          </view>
+          <text class="tag">{{payload.slot.tag}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="pad">
+      <view class="glass edge cf-card rise d2">
+        <text class="cf-label">给快递员的话</text>
+        <input
+          class="field cf-note"
+          placeholder="例如：放宿管阿姨处，到了打电话"
+          placeholder-class="field-ph"
+          maxlength="40"
+          value="{{note}}"
+          bindinput="onNote"
+        />
+      </view>
+    </view>
+
+    <!-- 费用 -->
+    <view class="pad">
+      <view class="glass edge cf-card rise d3">
+        <view class="between">
+          <text class="cf-label">费用明细</text>
+          <text class="cf-tip">{{quote.zoneName || '同城'}} · 计费重 {{quote.chargeWeight}}kg</text>
+        </view>
+
+        <view class="cf-lines">
+          <view class="cf-row" wx:for="{{linesView}}" wx:key="k">
+            <view class="col grow">
+              <text class="cf-row-k">{{item.k}}</text>
+              <text class="cf-row-n">{{item.note}}</text>
+            </view>
+            <text class="cf-row-v num">{{item.vText}}</text>
+          </view>
+        </view>
+
+        <view class="cf-coupon between tap" bindtap="pickCoupon">
+          <view class="row">
+            <view class="cf-cp-ico">券</view>
+            <text class="cf-cp-t">{{coupon ? coupon.title : '选择优惠券'}}</text>
+          </view>
+          <view class="row">
+            <text wx:if="{{coupon}}" class="cf-cp-v num">-¥{{discountText}}</text>
+            <text wx:else class="cf-cp-hint">未使用</text>
+            <text class="cf-arrow">›</text>
+          </view>
+        </view>
+
+        <view class="cf-total between">
+          <text class="cf-total-k">合计</text>
+          <view class="row">
+            <text class="cf-cur">¥</text>
+            <text class="cf-total-v num">{{totalText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="cf-space"></view>
+  </view>
+
+  <!-- 底部支付 -->
+  <view wx:if="{{payload}}" class="paybar">
+    <view class="paybar-in glass hot">
+      <view class="col">
+        <text class="pay-k">应付金额</text>
+        <view class="row">
+          <text class="pay-cur">¥</text>
+          <text class="pay-v num">{{totalText}}</text>
+        </view>
+      </view>
+      <view class="btn btn-main pay-btn tap {{paying ? 'disabled' : ''}}" bindtap="pay">{{paying ? '签署中…' : '确认支付'}}</view>
+    </view>
+  </view>
+
+  <!-- 全息达成动画 -->
+  <view wx:if="{{success}}" class="done">
+    <view class="done-veil"></view>
+    <view class="sparks">
+      <view
+        wx:for="{{sparks}}"
+        wx:key="id"
+        class="spark"
+        style="left:{{item.left}}%;top:{{item.top}}%;width:{{item.size}}rpx;height:{{item.size}}rpx;animation-delay:{{item.delay}}s;animation-duration:{{item.dur}}s"
+      ></view>
+    </view>
+
+    <view class="done-stage">
+      <view class="done-rings">
+        <view class="dr r1"></view>
+        <view class="dr r2"></view>
+        <view class="dr r3"></view>
+      </view>
+      <view class="done-check">✓</view>
+    </view>
+
+    <text class="done-t grad-t">时空任务已签署</text>
+    <text class="done-s">包裹已进入星驿网络，快递员正在赶来的路上</text>
+
+    <view class="done-card glass">
+      <view class="between">
+        <text class="dc-k">运单号</text>
+        <text class="dc-v mono">{{paidOrder.no}}</text>
+      </view>
+      <view class="between">
+        <text class="dc-k">取件码</text>
+        <text class="dc-v mono dc-code">{{paidOrder.pickupCode}}</text>
+      </view>
+      <view class="between">
+        <text class="dc-k">预计送达</text>
+        <text class="dc-v">{{paidOrder.etaText}}</text>
+      </view>
+    </view>
+
+    <view class="done-btns">
+      <view class="btn btn-main done-btn tap" bindtap="goTrack">查看时空轨迹</view>
+      <view class="btn btn-ghost done-btn ghost tap" bindtap="goHome">回到首页</view>
+    </view>
+  </view>
+</view>

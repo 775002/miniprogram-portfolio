@@ -1,0 +1,13 @@
+<view class="et">
+  <view class="et-art">
+    <view class="et-paper">
+      <view class="et-line"></view>
+      <view class="et-line et-short"></view>
+      <view class="et-line"></view>
+    </view>
+    <view class="et-pen"></view>
+    <view class="et-dot"></view>
+  </view>
+  <text class="et-t">{{text}}</text>
+  <text wx:if="{{sub}}" class="et-s">{{sub}}</text>
+</view>

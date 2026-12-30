@@ -1,0 +1,105 @@
+<view class="fd">
+
+  <swiper class="fd-sw" vertical="{{true}}" current="{{cur}}" duration="320"
+          bindchange="onSwipe" circular="{{false}}">
+
+    <swiper-item wx:for="{{items}}" wx:key="key">
+      <view class="fi" data-i="{{index}}" bindtap="onTap">
+
+        <!-- 垫底封面，视频未挂载时就是它 -->
+        <image class="fi-bg" src="{{item.poster}}" mode="aspectFill"></image>
+
+        <!-- 只在当前页挂视频，滑走即卸载，省内存也省电 -->
+        <video wx:if="{{item.kind === 'video' && index === cur}}"
+               id="v{{index}}" class="fi-video"
+               src="{{item.src}}" poster="{{item.poster}}"
+               object-fit="cover" loop="{{true}}" muted="{{muted}}"
+               autoplay="{{true}}" controls="{{false}}"
+               show-center-play-btn="{{false}}" show-play-btn="{{false}}"
+               show-fullscreen-btn="{{false}}" show-progress="{{false}}"
+               enable-progress-gesture="{{false}}"
+               data-i="{{index}}" bindtap="onTap"
+               bindtimeupdate="onTime" bindplay="onPlay" bindpause="onPause"></video>
+
+        <!-- 图片条目：极缓慢的呼吸缩放，静图也有呼吸感 -->
+        <image wx:if="{{item.kind === 'photo' && index === cur}}"
+               class="fi-photo kb-anim" src="{{item.src}}" mode="aspectFill"
+               show-menu-by-longpress="{{true}}"></image>
+
+        <view class="fi-veil"></view>
+
+        <!-- 暂停 -->
+        <view wx:if="{{paused && index === cur}}" class="fi-pause">
+          <view class="pp"></view>
+        </view>
+
+        <!-- 双击的心 -->
+        <view wx:if="{{heartAt === index}}" class="fi-heart {{heartOn ? 'go' : ''}}">♥</view>
+
+        <!-- 右侧竖排操作 -->
+        <view class="fi-side" catchtap="noop">
+          <view class="sd-ava serif" data-id="{{item.sid}}" bindtap="goDetail">{{item.initial}}</view>
+
+          <view class="sd" data-key="{{item.key}}" bindtap="onWarm">
+            <view class="sd-ico"><view class="flame {{item.warmed ? 'hot' : ''}}"></view></view>
+            <text class="sd-n num">{{item.warmthText}}</text>
+          </view>
+
+          <view class="sd" data-key="{{item.key}}" bindtap="onCollect">
+            <view class="sd-ico"><view class="ico-jar {{item.collected ? 'on' : ''}}"></view></view>
+            <text class="sd-n">收好</text>
+          </view>
+
+          <view class="sd" data-id="{{item.sid}}" bindtap="goDetail">
+            <view class="sd-ico"><view class="ico-echo"></view></view>
+            <text class="sd-n">回声</text>
+          </view>
+
+          <button class="sd sd-btn" open-type="share" data-id="{{item.sid}}">
+            <view class="sd-ico"><view class="ico-share"></view></view>
+            <text class="sd-n">转发</text>
+          </button>
+        </view>
+
+        <!-- 底部文案 -->
+        <view class="fi-foot" catchtap="noop">
+          <view class="ff-tag">{{item.tag || item.catName}}</view>
+          <view class="ff-title serif">{{item.title}}</view>
+          <view class="ff-ex ell2">{{item.excerpt}}</view>
+          <view class="ff-row">
+            <text class="ff-by">{{item.author}} · {{item.catName}}</text>
+            <view class="ff-more" data-id="{{item.sid}}" bindtap="goDetail">
+              <text>读全文</text>
+              <view class="arr"></view>
+            </view>
+          </view>
+        </view>
+
+      </view>
+    </swiper-item>
+
+  </swiper>
+
+  <!-- 顶部：返回 / 序号 / 声音 -->
+  <view class="fd-top" style="padding-top:{{statusBarHeight + 6}}px;">
+    <view class="fd-back tap" bindtap="goBack"><view class="bk"></view></view>
+    <view class="fd-idx num">{{cur + 1}} / {{items.length}}</view>
+    <view class="fd-snd tap" bindtap="toggleMute">
+      <view class="snd {{muted ? 'off' : ''}}">
+        <view class="snd-box"></view>
+        <view class="snd-wave"></view>
+        <view class="snd-slash"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 播放进度 -->
+  <view class="fd-prog"><view class="fd-prog-in" style="width:{{prog}}%"></view></view>
+
+  <!-- 第一次进来的提示 -->
+  <view class="fd-hint {{hint ? '' : 'gone'}}">
+    <view class="hi-up"></view>
+    <text>上滑，看下一条</text>
+  </view>
+
+</view>

@@ -1,0 +1,235 @@
+<view class="page pg-profile {{calm ? 'calm' : ''}}">
+  <tide-bg />
+
+  <view class="wrap" wx:if="{{!loading && p}}">
+    <view class="page-head">
+      <text class="kicker">MINE · 潮人档案</text>
+      <text class="h1">我的潮间</text>
+      <text class="lede">住在海边的人，手机里总有一张潮汐表和一个装过海水的小桶。</text>
+    </view>
+
+    <!-- 潮人证 -->
+    <view class="id-card glass-deep">
+      <view class="id-caustic"></view>
+      <view class="id-top">
+        <text class="id-brand">TIDE PASS · 潮人证</text>
+        <text class="id-no">NO. {{p.profile.code}}</text>
+      </view>
+      <view class="id-main">
+        <view class="id-avatar-ring">
+          <image class="id-avatar" src="{{p.profile.avatar}}" mode="aspectFill"></image>
+        </view>
+        <view class="id-info">
+          <text class="id-name serif">{{p.profile.name}}</text>
+          <text class="id-bio">{{p.profile.bio}}</text>
+          <view class="id-loc">
+            <view class="id-loc-dot"></view>
+            <text>{{p.profile.city}} · 环岛路</text>
+          </view>
+        </view>
+      </view>
+      <view class="id-stats">
+        <view class="id-stat">
+          <text class="id-sn serif num">{{p.stats.tideDays}}</text>
+          <text class="id-sk">天潮龄</text>
+        </view>
+        <view class="id-sdiv"></view>
+        <view class="id-stat">
+          <text class="id-sn serif num">{{p.stats.seen}}</text>
+          <text class="id-sk">种已遇见 / {{p.totalSpecies}}</text>
+        </view>
+        <view class="id-sdiv"></view>
+        <view class="id-stat">
+          <text class="id-sn serif num">{{p.wishCount}}</text>
+          <text class="id-sk">种想遇见</text>
+        </view>
+      </view>
+      <view class="id-wave">
+        <view class="id-wave-in" style="width: {{p.stats.seen / p.totalSpecies * 100}}%"></view>
+      </view>
+    </view>
+
+    <!-- 潮汐日历 -->
+    <view class="cal-card glass">
+      <view class="cal-head">
+        <view>
+          <text class="card-title">潮汐日历</text>
+          <text class="cal-sub">点一天，看当天潮时</text>
+        </view>
+        <text class="cal-month serif">{{p.calendar.title}}</text>
+      </view>
+      <view class="cal-week">
+        <text wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="cal-grid">
+        <view class="cal-cell {{item.empty ? 'empty' : ''}} {{item.isToday ? 'today' : ''}} {{item.prime ? 'prime' : ''}} {{item.hasLog ? 'has' : ''}}" wx:for="{{p.calendar.cells}}" wx:key="key" data-date="{{item.dateStr}}" bindtap="tapDay">
+          <text class="cal-d" wx:if="{{!item.empty}}">{{item.day}}</text>
+          <view class="cal-dot" wx:if="{{item.hasLog}}"></view>
+        </view>
+      </view>
+      <view class="cal-legend">
+        <view class="cal-lg"><view class="cal-dot"></view><text>有手账</text></view>
+        <view class="cal-lg"><view class="cal-ring"></view><text>赶海指数 82+</text></view>
+        <view class="cal-lg"><view class="cal-today"></view><text>今天</text></view>
+      </view>
+    </view>
+
+    <!-- 徽章 -->
+    <view class="section-head">
+      <text class="section-title">我的徽章</text>
+      <text class="section-more">{{p.badges[0].unlocked ? '点开看条件' : '写一篇就点亮'}}</text>
+    </view>
+    <view class="badge-row glass">
+      <view class="badge {{item.unlocked ? '' : 'locked'}}" wx:for="{{p.badges}}" wx:key="id" data-id="{{item.id}}" bindtap="openBadge">
+        <image class="badge-img" src="{{item.img}}" mode="aspectFit"></image>
+        <text class="badge-n">{{item.name}}</text>
+        <text class="badge-p num">{{item.progressText}}</text>
+      </view>
+    </view>
+
+    <!-- 我的海篓 -->
+    <view class="section-head">
+      <text class="section-title">我的海篓</text>
+      <text class="section-more">{{p.stats.seen}} 种 · 点开图鉴</text>
+    </view>
+    <scroll-view scroll-x class="basket" enhanced show-scrollbar="{{false}}">
+      <view class="basket-in">
+        <view class="basket-item" wx:for="{{p.seenSpecies}}" wx:key="id" data-id="{{item.id}}" bindtap="goSpecies">
+          <image class="basket-img" src="{{item.img}}" mode="aspectFill"></image>
+          <text class="basket-n">{{item.name}}</text>
+        </view>
+        <view class="basket-more" bindtap="goAtlas">
+          <text class="basket-more-n serif">{{p.totalSpecies - p.stats.seen}}</text>
+          <text class="basket-more-t">种还没遇见</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 设置 -->
+    <view class="section-head">
+      <text class="section-title">偏好与说明</text>
+    </view>
+    <view class="set-card glass">
+      <view class="set-row">
+        <view class="set-l">
+          <text class="set-k">出发前提醒</text>
+          <text class="set-h">演示版只记住选择，不推送系统通知</text>
+        </view>
+        <view class="switch {{p.settings.remind ? 'on' : ''}}" data-key="remind" bindtap="toggleSetting"><view class="switch-knob"></view></view>
+      </view>
+      <view class="set-row">
+        <view class="set-l">
+          <text class="set-k">触感反馈</text>
+          <text class="set-h">点选和长按时轻震一下</text>
+        </view>
+        <view class="switch {{p.settings.haptic ? 'on' : ''}}" data-key="haptic" bindtap="toggleSetting"><view class="switch-knob"></view></view>
+      </view>
+      <view class="set-row">
+        <view class="set-l">
+          <text class="set-k">舒缓动效</text>
+          <text class="set-h">停掉背景光斑与光束的漂移</text>
+        </view>
+        <view class="switch {{p.settings.calm ? 'on' : ''}}" data-key="calm" bindtap="toggleSetting"><view class="switch-knob"></view></view>
+      </view>
+      <view class="set-row" bindtap="toggleUnit">
+        <view class="set-l">
+          <text class="set-k">潮高单位</text>
+          <text class="set-h">切换后新的手账与提示按此显示</text>
+        </view>
+        <view class="set-val"><text>{{p.settings.unit === 'm' ? '米 m' : '厘米 cm'}}</text><view class="chev"></view></view>
+      </view>
+      <view class="set-row" bindtap="goAbout">
+        <view class="set-l">
+          <text class="set-k">关于潮间</text>
+          <text class="set-h">潮汐模型、数据与安全说明</text>
+        </view>
+        <view class="set-val"><view class="chev"></view></view>
+      </view>
+      <view class="set-row danger" bindtap="resetDemo">
+        <view class="set-l">
+          <text class="set-k">重置演示数据</text>
+          <text class="set-h">恢复 7 篇预置手账与初始清单</text>
+        </view>
+        <view class="set-val"><view class="chev"></view></view>
+      </view>
+    </view>
+
+    <view class="foot-note">
+      <text>潮间 TIDELINE · 1.0.0 · 2026 期末项目</text>
+      <text>演示日期 2026-12-25 · 所有记录只保存在本机</text>
+    </view>
+  </view>
+
+  <!-- 骨架 -->
+  <view class="wrap" wx:if="{{loading}}">
+    <view class="sk-title skeleton"></view>
+    <view class="sk-id skeleton"></view>
+    <view class="sk-card skeleton"></view>
+    <view class="sk-card skeleton"></view>
+  </view>
+
+  <!-- 徽章弹层 -->
+  <view class="mask" wx:if="{{sheet === 'badge' && badge}}" bindtap="closeSheet">
+    <view class="sheet badge-sheet" catchtap="noop">
+      <view class="sheet-grip"></view>
+      <view class="bs-head">
+        <image class="bs-img {{badge.unlocked ? '' : 'locked'}}" src="{{badge.img}}" mode="aspectFit"></image>
+        <view class="bs-info">
+          <text class="sheet-title">{{badge.name}}</text>
+          <text class="sheet-note">{{badge.desc}}</text>
+          <view class="bs-pill {{badge.unlocked ? 'on' : ''}}">{{badge.unlocked ? '已点亮' : '还差 ' + (badge.need - badge.cur) + ' 步'}}</view>
+        </view>
+      </view>
+      <view class="bs-bar"><view class="bs-bar-in" style="width: {{badge.pct}}%"></view></view>
+      <view class="bs-foot">
+        <text class="bs-progress num">{{badge.progressText}}</text>
+        <view class="link-row" bindtap="goEdit"><text>去写手账</text><view class="arrow-line"></view></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 某一天 -->
+  <view class="mask" wx:if="{{sheet === 'day' && day}}" bindtap="closeSheet">
+    <view class="sheet day-sheet" catchtap="noop">
+      <view class="sheet-grip"></view>
+      <view class="ds-head">
+        <view>
+          <text class="sheet-title">{{day.dateLabel}}</text>
+          <text class="sheet-note">{{day.moon.name}} · 赶海指数 {{day.index}} · {{day.indexText}}</text>
+        </view>
+        <view class="ds-window" wx:if="{{day.window}}">
+          <text class="ds-wk">退潮窗口</text>
+          <text class="ds-wv num">{{day.window.short}}</text>
+        </view>
+      </view>
+
+      <view class="ds-events">
+        <view class="ds-ev {{item.type === 'low' ? 'low' : 'high'}} {{item.active ? 'on' : ''}}" wx:for="{{day.events}}" wx:key="key">
+          <text class="ds-ev-n">{{item.name}}</text>
+          <text class="ds-ev-t serif num">{{item.time}}</text>
+          <text class="ds-ev-h num">{{item.heightText}}</text>
+        </view>
+      </view>
+
+      <view class="ds-logs" wx:if="{{day.logs.length}}">
+        <text class="ds-logs-k">这一天写了 {{day.logs.length}} 篇</text>
+        <view class="ds-log" wx:for="{{day.logs}}" wx:key="id" data-id="{{item.id}}" bindtap="goLog">
+          <image class="ds-log-img" src="{{item.sceneImg}}" mode="aspectFill"></image>
+          <view class="ds-log-b">
+            <text class="ds-log-title serif">{{item.title}}</text>
+            <text class="ds-log-meta">{{item.typeName}} · {{item.spotShort}} · {{item.durationText}}</text>
+          </view>
+          <view class="chev"></view>
+        </view>
+      </view>
+      <view class="ds-empty" wx:if="{{!day.logs.length}}">
+        <text>这一天还没有手账。潮时已经替你记下了。</text>
+      </view>
+
+      <view class="ds-btns">
+        <view class="btn btn-soft ds-btn" bindtap="closeSheet">收起</view>
+        <view class="btn ds-btn" bindtap="goEditDay">写这一天的手账</view>
+      </view>
+    </view>
+  </view>
+</view>

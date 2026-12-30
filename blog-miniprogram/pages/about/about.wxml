@@ -1,0 +1,93 @@
+<view class="page {{theme === 'dark' ? 'dark' : ''}} ab">
+
+  <canvas type="2d" id="motes" class="motes"></canvas>
+
+  <!-- 封面 -->
+  <view class="ab-cover">
+    <view class="ab-cover-zoom">
+      <image class="ab-cover-img" src="/images/art/about-cover.jpg" mode="aspectFill" style="transform: translate3d(0, {{shift}}px, 0)"></image>
+    </view>
+    <view class="ab-cover-shade"></view>
+    <text class="ab-cover-tag serif">关于我</text>
+  </view>
+
+  <!-- 头像与名字 -->
+  <view class="ab-head">
+    <view class="ab-ava-wrap">
+      <view class="ab-ava-ring"></view>
+      <image class="ab-ava" src="/images/art/avatar.jpg" mode="aspectFill"></image>
+    </view>
+    <text class="ab-name serif">刘子琳</text>
+    <text class="ab-role">计算机与人工智能学院 · 软件技术</text>
+    <view class="ab-quote">
+      <text class="ab-quote-t serif {{quoteIn ? 'in' : ''}}">{{quotes[quoteIdx]}}</text>
+    </view>
+  </view>
+
+  <view class="ab-body">
+
+    <view class="ab-h">
+      <text class="ab-h-t serif">说说我自己</text>
+      <view class="ab-h-line"></view>
+    </view>
+
+    <view class="ab-p serif">我是刘子琳，软件技术专业，2024 年入学。白天在机房写页面，晚上在宿舍写日记。名字里的「琳」，是两块玉靠在一起——我挺喜欢这个意思的。</view>
+    <view class="ab-p serif">我做的第一个小程序，是给姐姐婚礼的一份请柬；第二个是仿航旅纵横的火车票；第三个叫「佳事百科」，想给那些很小的好事修一本词典。第四个，就是你正在看的这里。</view>
+    <view class="ab-p serif">我信两件事：好的界面先让人安心，再让人看懂；以及，把东西做轻，是给使用它的人留余地。</view>
+
+    <view class="ab-tags">
+      <text wx:for="{{tags}}" wx:key="*this" class="ab-tag"># {{item}}</text>
+    </view>
+
+    <!-- 日常短片 -->
+    <view class="ab-h">
+      <text class="ab-h-t serif">日常的一小段</text>
+      <text class="ab-h-n num">6 秒</text>
+      <view class="ab-h-line"></view>
+    </view>
+    <view class="ab-video">
+      <video
+        class="ab-video-el"
+        id="clip"
+        src="/images/art/life-clip.mp4"
+        poster="/images/art/life-poster.jpg"
+        controls="{{true}}"
+        loop="{{true}}"
+        muted="{{true}}"
+        object-fit="cover"
+        show-center-play-btn="{{true}}"
+      ></video>
+      <text class="ab-video-cap">某个下午，光在桌面上移了一小格</text>
+    </view>
+
+    <!-- 时间线 -->
+    <view class="ab-h">
+      <text class="ab-h-t serif">一些记得的日子</text>
+      <view class="ab-h-line"></view>
+    </view>
+    <view class="ab-time">
+      <view wx:for="{{memories}}" wx:key="id" class="ab-tl rise" style="animation-delay:{{index * 80}}ms">
+        <view class="ab-tl-dot"></view>
+        <view class="ab-tl-body">
+          <text class="ab-tl-date num">{{item.dateText}}</text>
+          <text class="ab-tl-t serif">{{item.title}}</text>
+          <text class="ab-tl-x">{{item.text}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="ab-more tap" bindtap="goMemory">
+      <image class="ab-more-img" src="/images/art/memory-1.jpg" mode="aspectFill"></image>
+      <view class="ab-more-m">
+        <text class="ab-more-t serif">去翻翻旧时光</text>
+        <text class="ab-more-s">还有 {{memoryTotal}} 段记忆，随机抽一张给你</text>
+      </view>
+      <view class="ab-more-ar"></view>
+    </view>
+
+    <view class="ab-end">
+      <text class="ab-end-t serif">愿你把日子，过成可以回看的句子。</text>
+      <text class="ab-end-s num">— {{site.name}} · {{year}}</text>
+    </view>
+  </view>
+</view>

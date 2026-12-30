@@ -1,0 +1,31 @@
+{
+  "description": "晨摘 CHENZHAI · 浮光鲜果蔬商城小程序",
+  "packOptions": { "ignore": [], "include": [] },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true,
+    "ignoreUploadUnusedFiles": true,
+    "babelSetting": { "ignore": [], "disablePlugins": [], "outputPath": "" }
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.5.5",
+  "appid": "touristappid",
+  "projectname": "chenzhai-miniprogram",
+  "condition": {
+    "miniprogram": {
+      "list": [
+        { "name": "首页", "pathName": "pages/index/index", "query": "", "launchMode": "default", "scene": null },
+        { "name": "分类搜索", "pathName": "pages/category/category", "query": "", "launchMode": "default", "scene": null },
+        { "name": "商品详情", "pathName": "pages/detail/detail", "query": "id=strawberry", "launchMode": "default", "scene": null },
+        { "name": "菜篮", "pathName": "pages/cart/cart", "query": "", "launchMode": "default", "scene": null },
+        { "name": "订单物流", "pathName": "pages/orders/orders", "query": "", "launchMode": "default", "scene": null },
+        { "name": "拼团", "pathName": "pages/group/group", "query": "", "launchMode": "default", "scene": null },
+        { "name": "厨房窍门", "pathName": "pages/kitchen/kitchen", "query": "", "launchMode": "default", "scene": null }
+      ]
+    }
+  }
+}

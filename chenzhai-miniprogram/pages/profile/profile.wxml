@@ -1,0 +1,255 @@
+<view class="page pf">
+  <view class="stage">
+    <view class="pf-hd pad">
+      <view class="pf-hd-l">
+        <text class="pf-title serif">我的</text>
+        <text class="pf-sub">杭州西湖区前置仓直送 · 天亮前摘，晚饭前到</text>
+      </view>
+    </view>
+
+    <!-- 会员卡：轻点翻面 -->
+    <view class="pad" wx:if="{{!loading}}">
+      <view class="pf-flip {{flip ? 'flipped' : ''}}" bindtap="flipCard">
+        <view class="pf-inner">
+          <view class="pf-face pf-front paper">
+            <view class="pf-front-glow"></view>
+            <view class="pf-u">
+              <image class="pf-ava" src="{{user.avatar}}" mode="aspectFill" />
+              <view class="pf-u-mid">
+                <text class="pf-u-name serif">{{user.name}}</text>
+                <view class="pf-u-row">
+                  <text class="pf-lv">{{user.level}}</text>
+                  <text class="pf-u-day">每周三会员日</text>
+                </view>
+              </view>
+              <text class="pf-u-stamp">青叶</text>
+            </view>
+
+            <view class="pf-pts">
+              <view class="pf-pts-l">
+                <text class="pf-pts-k">晨摘积分</text>
+                <view class="pf-pts-v">
+                  <text class="pf-pts-n num">{{user.pointsText}}</text>
+                  <text class="pf-pts-u">分</text>
+                </view>
+              </view>
+              <view class="pf-pts-r">
+                <text class="pf-pts-tip">{{user.upgradeText}}</text>
+                <view class="pf-lvbar">
+                  <view class="pf-lvbar-in" style="width:{{user.lvPct}}%"></view>
+                </view>
+                <text class="pf-pts-note">100 积分抵 ¥1，结算时可勾选</text>
+              </view>
+            </view>
+
+            <view class="pf-hint">
+              <view class="pf-hint-ico"></view>
+              <text>轻点翻面 · 看会员权益</text>
+            </view>
+          </view>
+
+          <view class="pf-face pf-back">
+            <view class="pf-back-glow"></view>
+            <view class="pf-b-hd">
+              <text class="pf-b-k serif">青叶会员 · 四项权益</text>
+              <text class="pf-b-lv num">LV.{{user.levelNo}}</text>
+            </view>
+            <view class="pf-bens">
+              <view wx:for="{{benefits}}" wx:key="*this" class="pf-ben">
+                <view class="pf-ben-dot"></view>
+                <text class="pf-ben-t">{{item}}</text>
+              </view>
+            </view>
+            <view class="pf-bars">
+              <view wx:for="{{bars}}" wx:key="index" class="pf-bar" style="height:{{item * 4}}rpx;animation-delay:{{index * 35}}ms"></view>
+            </view>
+            <text class="pf-b-fb">近 18 天会员省下的菜钱 · 累计 ¥86</text>
+            <view class="pf-b-hint">
+              <view class="pf-hint-ico"></view>
+              <text>轻点翻回</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="pad" wx:if="{{loading}}">
+      <view class="sk" style="height:448rpx;border-radius:34rpx;margin-top:24rpx"></view>
+      <view class="sk" style="height:168rpx;border-radius:28rpx;margin-top:24rpx"></view>
+      <view class="sk" style="height:420rpx;border-radius:28rpx;margin-top:24rpx"></view>
+    </view>
+
+    <block wx:if="{{!loading}}">
+      <!-- 订单四格 -->
+      <view class="sec">
+        <view class="sec-l">
+          <text class="sec-t">我的订单</text>
+          <text class="sec-s">缺货自动退款 · 坏果拍照即赔</text>
+        </view>
+        <view class="sec-more" data-status="all" bindtap="goOrders">查看全部</view>
+      </view>
+      <view class="pad">
+        <view class="pf-orders paper rim">
+          <view class="pf-oc {{orderCounts.waiting ? 'has' : ''}}" data-status="waiting" bindtap="goOrders">
+            <text class="pf-oc-n num">{{orderCounts.waiting}}</text>
+            <text class="pf-oc-l">待配送</text>
+          </view>
+          <view class="pf-oc {{orderCounts.delivering ? 'has' : ''}}" data-status="delivering" bindtap="goOrders">
+            <text class="pf-oc-n num">{{orderCounts.delivering}}</text>
+            <text class="pf-oc-l">配送中</text>
+          </view>
+          <view class="pf-oc {{orderCounts.done ? 'has' : ''}}" data-status="done" bindtap="goOrders">
+            <text class="pf-oc-n num">{{orderCounts.done}}</text>
+            <text class="pf-oc-l">已完成</text>
+          </view>
+          <view class="pf-oc has" data-status="all" bindtap="goOrders">
+            <text class="pf-oc-n num">{{orderTotal}}</text>
+            <text class="pf-oc-l">全部</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 常用 -->
+      <view class="sec">
+        <view class="sec-l">
+          <text class="sec-t">常用</text>
+        </view>
+      </view>
+      <view class="pad">
+        <view class="pf-menu paper rim">
+          <view class="pf-row" data-k="coupon" bindtap="onMenu">
+            <view class="pf-seal seal-citrus">券</view>
+            <view class="pf-row-mid">
+              <text class="pf-row-t">券包</text>
+              <text class="pf-row-s">满减券在结算时自动匹配一张</text>
+            </view>
+            <text class="pf-row-v">{{couponsCount}} 张可用</text>
+            <view class="pf-arr"></view>
+          </view>
+          <view class="pf-row" data-k="addr" bindtap="onMenu">
+            <view class="pf-seal seal-leaf">址</view>
+            <view class="pf-row-mid">
+              <text class="pf-row-t">收货地址</text>
+              <text class="pf-row-s">杭州西湖区 · 冷链直送范围 3 公里</text>
+            </view>
+            <text class="pf-row-v">{{addresses.length}} 个</text>
+            <view class="pf-arr"></view>
+          </view>
+          <view class="pf-row" data-k="group" bindtap="onMenu">
+            <view class="pf-seal seal-mist">团</view>
+            <view class="pf-row-mid">
+              <text class="pf-row-t">我的拼团</text>
+              <text class="pf-row-s">差一人也能成，24 小时有效</text>
+            </view>
+            <text class="pf-row-v">{{groupCount}} 个参与中</text>
+            <view class="pf-arr"></view>
+          </view>
+          <view class="pf-row" data-k="kitchen" bindtap="onMenu">
+            <view class="pf-seal seal-citrus">厨</view>
+            <view class="pf-row-mid">
+              <text class="pf-row-t">厨房窍门</text>
+              <text class="pf-row-s">保鲜、去涩、十分钟上桌</text>
+            </view>
+            <view class="pf-arr"></view>
+          </view>
+          <view class="pf-row" data-k="msg" bindtap="onMenu">
+            <view class="pf-seal seal-leaf">信</view>
+            <view class="pf-row-mid">
+              <text class="pf-row-t">消息中心</text>
+              <text class="pf-row-s">配送进度、成团提醒、今日到店</text>
+            </view>
+            <view class="pf-row-vv">
+              <view class="pf-unread" wx:if="{{unread}}"></view>
+              <text class="pf-row-v {{unread ? 'hot' : ''}}">{{unread ? unread + ' 条未读' : '全部已读'}}</text>
+            </view>
+            <view class="pf-arr"></view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 其他 -->
+      <view class="sec">
+        <view class="sec-l">
+          <text class="sec-t">设置与说明</text>
+        </view>
+      </view>
+      <view class="pad">
+        <view class="pf-menu paper rim">
+          <view class="pf-row" data-k="reset" bindtap="onMenu">
+            <view class="pf-seal seal-dim">重</view>
+            <view class="pf-row-mid">
+              <text class="pf-row-t">重置演示数据</text>
+              <text class="pf-row-s">菜篮、订单、积分、消息回到初始状态</text>
+            </view>
+            <view class="pf-arr"></view>
+          </view>
+          <view class="pf-row" data-k="about" bindtap="onMenu">
+            <view class="pf-seal seal-dim">晨</view>
+            <view class="pf-row-mid">
+              <text class="pf-row-t">关于晨摘</text>
+              <text class="pf-row-s">v1.0.0 · 插画与图标均为自绘</text>
+            </view>
+            <view class="pf-arr"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="pf-foot">
+        <text class="pf-foot-t serif">天亮前摘，晚饭前到</text>
+        <text class="pf-foot-s">晨摘 CHENZHAI · 演示版 · 数据保存在本机缓存</text>
+      </view>
+    </block>
+    <view class="safe-b"></view>
+  </view>
+
+  <!-- 券包弹层 -->
+  <view class="sheet-mask {{sheet === 'coupon' ? 'on' : ''}}" bindtap="closeSheet">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-grip"></view>
+      <view class="pf-sheet-hd">
+        <text class="sheet-t">券包</text>
+        <text class="sheet-sub">{{couponsCount}} 张可用 · 一单只用一张，门槛按商品合计算</text>
+      </view>
+      <view class="pf-cps">
+        <view wx:for="{{coupons}}" wx:key="id" class="pf-cp {{item.used ? 'used' : ''}}">
+          <view class="pf-cp-l">
+            <view class="pf-cp-amt">
+              <text class="pf-cp-y">¥</text>
+              <text class="pf-cp-n num">{{item.amountText}}</text>
+            </view>
+            <text class="pf-cp-th">{{item.thresholdText}}</text>
+          </view>
+          <view class="pf-cp-dash"></view>
+          <view class="pf-cp-r">
+            <text class="pf-cp-t serif">{{item.title}}</text>
+            <text class="pf-cp-s">{{item.scope}} · 有效至 {{item.expire}}</text>
+            <text class="pf-cp-used" wx:if="{{item.used}}">已使用</text>
+            <text class="pf-cp-can" wx:else>下单时可选</text>
+          </view>
+        </view>
+      </view>
+      <view class="btn btn-leaf pf-sheet-btn" bindtap="closeSheet">知道了</view>
+    </view>
+  </view>
+
+  <!-- 地址弹层 -->
+  <view class="sheet-mask {{sheet === 'addr' ? 'on' : ''}}" bindtap="closeSheet">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-grip"></view>
+      <view class="pf-sheet-hd">
+        <text class="sheet-t">收货地址</text>
+        <text class="sheet-sub">演示版内置两个地址，结算页可切换</text>
+      </view>
+      <view wx:for="{{addresses}}" wx:key="id" class="pf-ad">
+        <view class="pf-ad-hd">
+          <text class="pf-ad-tag">{{item.tag}}</text>
+          <text class="pf-ad-name">{{item.name}}</text>
+          <text class="pf-ad-phone num">{{item.phone}}</text>
+          <text class="pf-ad-def" wx:if="{{item.isDefault}}">默认</text>
+        </view>
+        <text class="pf-ad-detail">{{item.detail}}</text>
+      </view>
+      <view class="btn btn-leaf pf-sheet-btn" bindtap="closeSheet">知道了</view>
+    </view>
+  </view>
+</view>

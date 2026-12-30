@@ -1,0 +1,171 @@
+<view class="page ix has-tab">
+  <view class="pt-l" wx:if="{{particles.length}}">
+    <view wx:for="{{particles}}" wx:key="id" class="pt {{item.gold ? 'gold' : ''}}"
+      style="left:{{item.left}}%;top:{{item.top}}%;width:{{item.size}}rpx;height:{{item.size}}rpx;animation-delay:{{item.delay}}ms;animation-duration:{{item.dur}}ms"></view>
+  </view>
+
+  <view class="stage">
+    <!-- 品牌与天气 -->
+    <view class="ix-hd pad">
+      <view class="ix-brand">
+        <text class="ix-logo serif">晨摘</text>
+        <view class="ix-brand-r">
+          <text class="ix-en">CHENZHAI</text>
+          <text class="ix-slogan">天亮前摘，晚饭前到</text>
+        </view>
+      </view>
+      <view class="ix-loc">
+        <view class="ix-loc-dot"></view>
+        <text>杭州 · 今晨 05:20 开棚</text>
+      </view>
+    </view>
+    <view class="ix-greet pad">
+      <text class="ix-hi">{{greeting}}</text>
+      <text class="ix-date">{{dateLine}} · 今日到店 {{stats.today}} 款</text>
+    </view>
+
+    <!-- 浮光搜索 -->
+    <view class="ix-searchwrap pad">
+      <view class="ix-search glass-strong" bindtap="goSearch" hover-class="ix-search-hit">
+        <view class="ix-sico"></view>
+        <text class="ix-sph">搜一搜：草莓 / 冬笋 / 车厘子</text>
+        <view class="ix-sgo">搜索</view>
+      </view>
+    </view>
+
+    <!-- 头图 -->
+    <view class="ix-hero pad">
+      <view class="ix-swiper-wrap">
+        <swiper class="ix-swiper" autoplay="{{true}}" interval="4600" duration="720" circular="{{true}}" bindchange="onBanner">
+          <swiper-item wx:for="{{banners}}" wx:key="id">
+            <view class="banner" data-i="{{index}}" bindtap="goBanner">
+              <image class="banner-img" src="{{item.img}}" mode="aspectFill" />
+              <view class="banner-veil {{item.tone === 'light' ? 'veil-dark' : 'veil-light'}}"></view>
+              <view class="banner-txt {{item.tone === 'light' ? 'on-dark' : 'on-light'}}">
+                <text class="banner-k">{{item.kicker}}</text>
+                <text class="banner-a serif">{{item.titleA}}</text>
+                <text class="banner-b serif">{{item.titleB}}</text>
+                <text class="banner-s">{{item.sub}}</text>
+                <view class="banner-go">
+                  <text>去看看</text>
+                  <view class="banner-arrow"></view>
+                </view>
+              </view>
+            </view>
+          </swiper-item>
+        </swiper>
+        <view class="ix-dots">
+          <view wx:for="{{banners}}" wx:key="id" class="ix-dot {{bannerIdx === index ? 'on' : ''}}"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 分类圆标 -->
+    <view class="ix-cats">
+      <view wx:for="{{cats}}" wx:key="id" class="cat" data-id="{{item.id}}" bindtap="goCat" hover-class="cat-hit" hover-stay-time="120">
+        <view class="cat-shade"></view>
+        <view class="cat-ring">
+          <image class="cat-ico" src="{{item.icon}}" mode="aspectFill" />
+        </view>
+        <text class="cat-t">{{item.name}}</text>
+        <text class="cat-c">{{item.count}} 款</text>
+      </view>
+    </view>
+
+    <!-- 今日鲜选 -->
+    <view class="sec">
+      <view class="sec-l">
+        <text class="sec-t">今日鲜选</text>
+        <text class="sec-s">今晨 08:00 前到店 · 按采摘时间排</text>
+      </view>
+      <view class="sec-more" bindtap="goAll">全部 {{stats.total}} 款</view>
+    </view>
+    <scroll-view class="pick-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+      <view class="pick-track">
+        <view wx:for="{{picks}}" wx:key="id" class="pick press" data-id="{{item.id}}" bindtap="goDetail">
+          <view class="pick-imgwrap">
+            <image class="pick-img" src="{{item.img}}" mode="aspectFill" lazy-load="{{true}}" />
+            <text class="pick-badge">{{item.badge}}</text>
+            <view class="pick-fresh pf-{{item.fresh.level}}">
+              <view class="pick-dot"></view>
+              <text>{{item.fresh.levelText}}</text>
+            </view>
+          </view>
+          <text class="pick-name ellipsis">{{item.name}}</text>
+          <text class="pick-spec ellipsis">{{item.spec}}</text>
+          <view class="pick-row">
+            <view class="pick-price">
+              <text class="pick-y">¥</text>
+              <text class="pick-p num">{{item.priceInt}}</text>
+              <text class="pick-d num" wx:if="{{item.priceDec}}">{{item.priceDec}}</text>
+              <text class="pick-u">/{{item.unit}}</text>
+            </view>
+            <text class="pick-orig num">¥{{item.origText}}</text>
+          </view>
+        </view>
+        <view class="pick-more press" bindtap="goKitchen">
+          <view class="pick-more-ring">
+            <view class="pick-more-arrow"></view>
+          </view>
+          <text class="pick-more-t">厨房窍门</text>
+          <text class="pick-more-s">怎么存、怎么吃</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 拼团条 -->
+    <view class="pad" wx:if="{{groups.length}}">
+      <view class="gp" bindtap="goGroup">
+        <view class="gp-glow"></view>
+        <view class="gp-hd">
+          <view class="gp-hd-l">
+            <text class="gp-k">拼团</text>
+            <text class="gp-t serif">三个人分一箱，便宜一截</text>
+          </view>
+          <view class="gp-more">
+            <text>去拼团</text>
+            <view class="gp-arrow"></view>
+          </view>
+        </view>
+        <view class="gp-list">
+          <view wx:for="{{groups}}" wx:key="id" class="gp-item">
+            <image class="gp-img" src="{{item.product.img}}" mode="aspectFill" />
+            <view class="gp-mid">
+              <text class="gp-name ellipsis">{{item.product.name}}</text>
+              <text class="gp-sub">{{item.size}} 人团 · {{item.leftText}} 后结束</text>
+            </view>
+            <view class="gp-right">
+              <view class="gp-price"><text class="gp-y">¥</text><text class="gp-p num">{{item.priceText}}</text></view>
+              <text class="gp-need">还差 {{item.need}} 人</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 双列瀑布流（轻点翻面看溯源） -->
+    <view class="sec">
+      <view class="sec-l">
+        <text class="sec-t">当季好物</text>
+        <text class="sec-s">轻点卡片翻面，能看到产地与采摘时间</text>
+      </view>
+    </view>
+    <view class="flow" wx:if="{{!loading}}">
+      <view wx:for="{{flow}}" wx:key="id" class="flow-item rise {{index < 4 ? 'd' + (index % 4 + 1) : ''}}">
+        <fresh-card product="{{item}}" bind:add="onAdd" />
+      </view>
+    </view>
+    <view class="flow" wx:if="{{loading}}">
+      <view wx:for="{{[1,2,3,4]}}" wx:key="*this" class="flow-item">
+        <view class="sk" style="height:540rpx;border-radius:26rpx"></view>
+      </view>
+    </view>
+
+    <view class="ix-foot">
+      <text class="ix-foot-a serif">天亮前摘，晚饭前到</text>
+      <text class="ix-foot-b">晨摘鲜果 · 杭州西湖前置仓 · 06:00–22:00</text>
+      <view class="ix-foot-line"></view>
+      <text class="ix-foot-c">插画与图标均为项目自绘，放在 images 目录</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,58 @@
+<view class="s-head" style="padding-top:{{statusBarHeight}}px;">
+  <view class="s-row">
+    <view class="s-box">
+      <view class="s-ico"></view>
+      <input class="s-input" focus="{{autoFocus}}" placeholder="搜一条佳事" placeholder-class="s-ph"
+             value="{{kw}}" bindinput="onInput" bindconfirm="onConfirm" confirm-type="search" />
+      <view wx:if="{{kw}}" class="s-x" bindtap="clearKw"></view>
+    </view>
+    <view class="s-cancel" bindtap="back">取消</view>
+  </view>
+</view>
+
+<view class="s-body">
+
+  <block wx:if="{{!kw}}">
+    <view wx:if="{{history.length}}" class="blk">
+      <view class="blk-head">
+        <text>最近搜过</text>
+        <view class="blk-clear" bindtap="clearHis">清空</view>
+      </view>
+      <view class="tags">
+        <view class="tg" wx:for="{{history}}" wx:key="*this" data-k="{{item}}" bindtap="tapWord">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="blk">
+      <view class="blk-head"><text>大家在找</text></view>
+      <view class="tags">
+        <view class="tg hot" wx:for="{{hot}}" wx:key="*this" data-k="{{item}}" bindtap="tapWord">{{item}}</view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="res-head num">找到 {{list.length}} 条</view>
+
+    <view class="res" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="res-top">
+        <text class="res-no num">№ {{item.no}}</text>
+        <text class="res-cat">{{item.catName}}</text>
+        <text class="res-warm num">{{item.warmthText}} 暖</text>
+      </view>
+      <view class="res-t serif">
+        <text wx:for="{{item.titleParts}}" wx:for-item="p" wx:key="k" class="{{p.hl ? 'hl' : ''}}">{{p.t}}</text>
+      </view>
+      <view class="res-ex">
+        <text wx:for="{{item.exParts}}" wx:for-item="p" wx:key="k" class="{{p.hl ? 'hl' : ''}}">{{p.t}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{!list.length}}" class="no-res">
+      <view class="no-t serif">没有找到「{{kw}}」</view>
+      <view class="no-s">换一个词试试，或者自己写一条</view>
+      <view class="no-btn" bindtap="goWrite">去写一条</view>
+    </view>
+  </block>
+
+</view>

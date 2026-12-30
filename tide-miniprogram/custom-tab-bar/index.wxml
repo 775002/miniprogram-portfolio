@@ -1,0 +1,11 @@
+<view class="dock-wrap" wx:if="{{!hidden}}">
+  <view class="dock glass-strong">
+    <view class="dock-drop" style="transform: translateX({{selected * 100}}%)">
+      <view class="dock-drop-in {{moving ? 'moving' : ''}}"></view>
+    </view>
+    <view class="dock-item {{selected === index ? 'on' : ''}}" wx:for="{{list}}" wx:key="icon" data-i="{{index}}" bindtap="select">
+      <image class="dock-ico" src="/images/tab/{{item.icon}}-{{selected === index ? 'on' : 'off'}}.png" mode="aspectFit"></image>
+      <text class="dock-txt">{{item.text}}</text>
+    </view>
+  </view>
+</view>

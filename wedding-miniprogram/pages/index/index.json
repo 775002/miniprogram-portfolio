@@ -1,0 +1,7 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "请柬",
+  "backgroundColor": "#FAF7F3",
+  "enablePullDownRefresh": false,
+  "usingComponents": {}
+}

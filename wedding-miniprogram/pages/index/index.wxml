@@ -1,0 +1,202 @@
+<view class="home">
+
+  <!-- ==================== 请柬内容 ==================== -->
+  <view class="content-wrap" wx:if="{{opened}}">
+    <view class="float-header {{headerSolid ? 'solid' : ''}}" style="padding-top:{{statusBarHeight}}px">
+      <text class="fh-title serif">Wedding Invitation</text>
+    </view>
+
+    <scroll-view
+      class="content"
+      scroll-y
+      enable-flex
+      show-scrollbar="{{false}}"
+      bindscroll="onScroll"
+    >
+      <!-- 顶部主视觉 -->
+      <view class="hero" style="padding-top:{{statusBarHeight + 74}}px">
+        <view class="seal anim-in">
+          <text class="seal-word serif">囍</text>
+        </view>
+        <text class="hero-en anim-up">WE ARE GETTING MARRIED</text>
+        <view class="hero-names anim-up">
+          <text class="hname serif">{{wedding.groom.name}}</text>
+          <text class="hamp serif">&</text>
+          <text class="hname serif">{{wedding.bride.name}}</text>
+        </view>
+        <view class="hero-date anim-up">
+          <view class="h-line"></view>
+          <text class="h-date">2026 . 05 . 20</text>
+          <view class="h-line"></view>
+        </view>
+        <text class="hero-meta">{{wedding.weekday}} · {{wedding.lunar}}</text>
+      </view>
+
+      <!-- 倒计时 -->
+      <view class="countdown anim-up">
+        <text class="cd-cap">距 婚 礼 还 有</text>
+        <view class="cd-row">
+          <view class="cd-cell">
+            <text class="cd-num serif">{{cd.d}}</text>
+            <text class="cd-unit">天</text>
+          </view>
+          <text class="cd-sep">:</text>
+          <view class="cd-cell">
+            <text class="cd-num serif">{{cd.h}}</text>
+            <text class="cd-unit">时</text>
+          </view>
+          <text class="cd-sep">:</text>
+          <view class="cd-cell">
+            <text class="cd-num serif">{{cd.m}}</text>
+            <text class="cd-unit">分</text>
+          </view>
+          <text class="cd-sep">:</text>
+          <view class="cd-cell">
+            <text class="cd-num serif">{{cd.s}}</text>
+            <text class="cd-unit">秒</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 邀请信 -->
+      <view class="letter anim-up">
+        <view class="letter-frame">
+          <text class="letter-hi serif">致 亲 爱 的 你</text>
+          <text class="letter-body serif">{{wedding.inviteSub}}</text>
+          <view class="letter-sign">
+            <view class="ls-line"></view>
+            <text class="sign serif">{{wedding.groom.name}} · {{wedding.bride.name}}</text>
+            <text class="sign-en">BRIDE &amp; GROOM</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 时间与地点 -->
+      <view class="info card">
+        <view class="info-row">
+          <text class="info-k">时 间</text>
+          <view class="info-v">
+            <text class="info-main">{{wedding.dateText}} · {{wedding.weekday}}</text>
+            <text class="info-sub">{{wedding.timeText}}</text>
+          </view>
+        </view>
+        <view class="info-divider"></view>
+        <view class="info-row" bindtap="goMap">
+          <text class="info-k">地 点</text>
+          <view class="info-v">
+            <text class="info-main">{{wedding.hotel.name}}</text>
+            <text class="info-sub">{{wedding.hotel.address}}</text>
+          </view>
+          <text class="info-arrow">›</text>
+        </view>
+        <view class="info-actions">
+          <view class="mini-btn" bindtap="copyAddress">复制地址</view>
+          <view class="mini-btn primary" bindtap="goMap">查看路线</view>
+        </view>
+      </view>
+
+      <!-- 联系新人 -->
+      <view class="contacts">
+        <view class="contact card" bindtap="callPhone" data-phone="{{wedding.groom.phone}}">
+          <text class="c-role">新 郎</text>
+          <text class="c-name serif">{{wedding.groom.name}}</text>
+          <text class="c-phone">{{wedding.groom.phone}}</text>
+          <view class="c-call">拨 打</view>
+        </view>
+        <view class="contact card" bindtap="callPhone" data-phone="{{wedding.bride.phone}}">
+          <text class="c-role">新 娘</text>
+          <text class="c-name serif">{{wedding.bride.name}}</text>
+          <text class="c-phone">{{wedding.bride.phone}}</text>
+          <view class="c-call">拨 打</view>
+        </view>
+      </view>
+
+      <!-- 流程预览 -->
+      <view class="flow">
+        <view class="sec-head">
+          <text class="sec-en">SCHEDULE</text>
+          <text class="sec-cn serif">当 日 流 程</text>
+        </view>
+        <view class="flow-item" wx:for="{{schedulePreview}}" wx:key="time">
+          <text class="flow-time serif">{{item.time}}</text>
+          <view class="flow-axis">
+            <view class="flow-dot"></view>
+            <view class="flow-line" wx:if="{{index !== schedulePreview.length - 1}}"></view>
+          </view>
+          <view class="flow-body">
+            <text class="flow-title">{{item.title}}</text>
+            <text class="flow-desc">{{item.desc}}</text>
+          </view>
+        </view>
+        <view class="flow-more" bindtap="goMap">查看完整流程与路线 ›</view>
+      </view>
+
+      <!-- 入口 -->
+      <view class="entries">
+        <view class="entry" bindtap="goPhotos">
+          <text class="entry-num serif">01</text>
+          <text class="entry-cn serif">婚纱照</text>
+          <text class="entry-en">PHOTOS</text>
+        </view>
+        <view class="entry" bindtap="goMoments">
+          <text class="entry-num serif">02</text>
+          <text class="entry-cn serif">美好时光</text>
+          <text class="entry-en">OUR STORY</text>
+        </view>
+      </view>
+
+      <view class="cta" bindtap="goGuest">
+        <text class="cta-t serif">写下你的祝福</text>
+        <text class="cta-s">LEAVE A WISH</text>
+      </view>
+
+      <view class="footer">
+        <text class="f-line serif">— 期待与你相见 —</text>
+        <text class="f-small">HANGZHOU · 2026</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- ==================== 封面 ==================== -->
+  <view class="cover {{opened ? 'closing' : ''}}" wx:if="{{!coverGone}}" bindtap="openInvite">
+    <image class="cover-img" src="/images/cover.jpg" mode="aspectFill" />
+    <view class="cover-mask"></view>
+
+    <view class="cover-inner">
+      <view class="cover-top">
+        <text class="ct-line">WEDDING INVITATION</text>
+      </view>
+
+      <view class="cover-center">
+        <text class="cc-date">2 0 2 6 · 0 5 · 2 0</text>
+        <view class="cc-names">
+          <text class="cc-name serif">{{wedding.groom.name}}</text>
+          <text class="cc-amp">&</text>
+          <text class="cc-name serif">{{wedding.bride.name}}</text>
+        </view>
+        <view class="cc-rule"></view>
+        <text class="cc-sub serif">{{wedding.inviteText}}</text>
+      </view>
+
+      <view class="cover-bottom">
+        <view class="open-pulse">
+          <view class="pulse-ring"></view>
+          <view class="pulse-ring d2"></view>
+        </view>
+        <text class="ob-text">轻触开启请柬</text>
+        <text class="ob-hint">TAP TO OPEN</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 背景音乐 -->
+  <view class="music {{musicOn ? 'on' : ''}} {{opened ? 'raised' : ''}}" catchtap="toggleMusic">
+    <view class="music-disc">
+      <view class="disc-hole"></view>
+    </view>
+    <text class="music-icon">{{musicOn ? '❚❚' : '♪'}}</text>
+  </view>
+
+  <!-- 花瓣雨：封面与内容页共用一层，脱离封面所以开启后依然飘落 -->
+  <canvas type="2d" id="petal" class="petal-layer" disable-scroll="true"></canvas>
+</view>

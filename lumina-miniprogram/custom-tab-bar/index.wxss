@@ -1,0 +1,73 @@
+.dock {
+  position: fixed;
+  left: 30rpx;
+  right: 30rpx;
+  bottom: calc(20rpx + env(safe-area-inset-bottom));
+  height: 116rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 12rpx;
+  border-radius: 60rpx;
+  background: rgba(255, 253, 249, 0.92);
+  border: 1rpx solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 18rpx 50rpx rgba(46, 74, 90, 0.16);
+  backdrop-filter: blur(24rpx);
+  -webkit-backdrop-filter: blur(24rpx);
+  z-index: 900;
+  transition: transform 0.3s ease, opacity 0.24s ease;
+}
+
+.dock.hide {
+  transform: translateY(200rpx);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dock-item {
+  position: relative;
+  flex: 1;
+  height: 92rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 46rpx;
+  transition: transform 0.18s ease;
+}
+
+.dock-hover { transform: scale(0.95); }
+
+.dock-pill {
+  position: absolute;
+  left: 14rpx;
+  right: 14rpx;
+  top: 6rpx;
+  bottom: 6rpx;
+  border-radius: 42rpx;
+  background: linear-gradient(160deg, rgba(62, 157, 174, 0.14), rgba(217, 139, 163, 0.10));
+  animation: pillIn 0.28s ease both;
+}
+
+@keyframes pillIn {
+  0% { opacity: 0; transform: scale(0.86); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.dock-ico {
+  position: relative;
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.dock-txt {
+  position: relative;
+  margin-top: 4rpx;
+  font-size: 19rpx;
+  letter-spacing: 1rpx;
+  color: #A3B0B9;
+}
+
+.dock-item.on .dock-txt {
+  color: #1F5E6B;
+  font-weight: 600;
+}

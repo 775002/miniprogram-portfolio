@@ -1,0 +1,68 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/atlas/atlas",
+    "pages/shore/shore",
+    "pages/journal/journal",
+    "pages/profile/profile",
+    "pages/species/species",
+    "pages/logEdit/logEdit",
+    "pages/logDetail/logDetail",
+    "pages/about/about"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#E9F3EE",
+    "navigationBarTitleText": "潮间",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#E9F3EE",
+    "backgroundColorTop": "#E9F3EE",
+    "backgroundColorBottom": "#E9F3EE",
+    "backgroundTextStyle": "dark",
+    "onReachBottomDistance": 100
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#5E7E7F",
+    "selectedColor": "#06262E",
+    "backgroundColor": "#F7FBF8",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "潮汐",
+        "iconPath": "images/tab/tide-off.png",
+        "selectedIconPath": "images/tab/tide-on.png"
+      },
+      {
+        "pagePath": "pages/atlas/atlas",
+        "text": "图鉴",
+        "iconPath": "images/tab/atlas-off.png",
+        "selectedIconPath": "images/tab/atlas-on.png"
+      },
+      {
+        "pagePath": "pages/shore/shore",
+        "text": "赶海",
+        "iconPath": "images/tab/shore-off.png",
+        "selectedIconPath": "images/tab/shore-on.png"
+      },
+      {
+        "pagePath": "pages/journal/journal",
+        "text": "手账",
+        "iconPath": "images/tab/journal-off.png",
+        "selectedIconPath": "images/tab/journal-on.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab/me-off.png",
+        "selectedIconPath": "images/tab/me-on.png"
+      }
+    ]
+  },
+  "usingComponents": {
+    "tide-bg": "/components/tide-bg/tide-bg"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

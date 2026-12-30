@@ -1,0 +1,188 @@
+<view class="page st" style="background: {{sceneInfo.bg}}">
+  <!-- 顶栏 -->
+  <view class="st-top">
+    <view class="row">
+      <view class="st-dot" style="background: {{sceneInfo.accent}}; box-shadow: 0 0 18rpx {{sceneInfo.accent}}"></view>
+      <view class="col">
+        <text class="st-scene" style="color: {{sceneInfo.ink}}">{{sceneInfo.name}}</text>
+        <text class="st-scene-en" style="color: {{sceneInfo.ink}}">{{sceneInfo.en}}</text>
+      </view>
+    </view>
+    <view class="row st-acts">
+      <view class="st-act tap {{canUndo ? '' : 'off'}}" bindtap="undo">撤销</view>
+      <view class="st-act tap {{canRedo ? '' : 'off'}}" bindtap="redo">重做</view>
+      <view class="st-act tap {{strokes ? '' : 'off'}}" bindtap="clearAll">清空</view>
+    </view>
+  </view>
+
+  <!-- 画布 -->
+  <view class="st-canvas {{alive ? 'alive' : ''}}">
+    <canvas
+      type="2d"
+      id="art"
+      class="cv"
+      catchtouchstart="onDown"
+      catchtouchmove="onMove"
+      catchtouchend="onUp"
+      catchtouchcancel="onUp"
+    ></canvas>
+
+    <!-- 四角 HUD -->
+    <view class="st-hud" style="color: {{sceneInfo.ink}}">
+      <text class="st-hud-k">LIVE CANVAS</text>
+      <text class="st-hud-v num">{{strokes}} 笔 · {{brushName}}</text>
+    </view>
+
+    <!-- 首次提示 -->
+    <view wx:if="{{hint}}" class="st-hint">
+      <view class="st-hint-ring breathe" style="border-color: {{sceneInfo.accent}}"></view>
+      <text class="st-hint-t" style="color: {{sceneInfo.ink}}">用指尖在这里画一笔</text>
+      <text class="st-hint-s" style="color: {{sceneInfo.ink}}">笔触会跟着你，洇开、发光、落成花瓣</text>
+    </view>
+
+    <!-- 来自画签 -->
+    <view wx:if="{{moodChip}}" class="st-mood tap" style="color: {{sceneInfo.ink}}" bindtap="clearMoodChip">
+      <text class="st-mood-t ellipsis">{{moodChip}}</text>
+      <text class="st-mood-x">✕</text>
+    </view>
+
+    <!-- 活化提示 -->
+    <view wx:if="{{alive}}" class="st-alive">
+      <text class="st-alive-t">✦ 画作正在呼吸</text>
+    </view>
+  </view>
+
+  <!-- 工具面板 -->
+  <view class="st-panel {{panel ? 'open' : ''}}">
+    <!-- 笔刷 -->
+    <view wx:if="{{panel === 'brush'}}" class="pn">
+      <scroll-view scroll-x class="pn-brushes" enhanced show-scrollbar="{{false}}">
+        <view class="pn-brush-row">
+          <view
+            wx:for="{{brushes}}"
+            wx:key="id"
+            class="pn-brush {{brush === item.id ? 'on' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="pickBrush"
+          >
+            <view class="pn-brush-prev prev-{{item.id}}">
+              <view class="pn-brush-dot" style="background: {{color}}"></view>
+            </view>
+            <text class="pn-brush-n">{{item.name}}</text>
+            <text class="pn-brush-s">{{item.sub}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 颜色 -->
+    <view wx:if="{{panel === 'color'}}" class="pn">
+      <view class="pn-groups row">
+        <view
+          wx:for="{{groups}}"
+          wx:key="key"
+          class="pn-group {{pGroup === index ? 'on' : ''}}"
+          data-i="{{index}}"
+          bindtap="pickGroup"
+        >{{item.name}}</view>
+        <view class="grow"></view>
+        <view class="pn-cur row">
+          <view class="pn-cur-dot" style="background: {{color}}"></view>
+          <text class="pn-cur-n">{{colorName}}</text>
+        </view>
+      </view>
+      <view class="pn-colors">
+        <view
+          wx:for="{{groups[pGroup].colors}}"
+          wx:key="hex"
+          class="cl {{color === item.hex ? 'on' : ''}}"
+          data-hex="{{item.hex}}"
+          bindtap="pickColor"
+        >
+          <view class="cl-dot" style="background: {{item.hex}}"></view>
+          <text class="cl-n">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 粗细 -->
+    <view wx:if="{{panel === 'size'}}" class="pn">
+      <view class="pn-size row">
+        <view class="pn-size-prev">
+          <view class="pn-size-dot" style="width: {{size}}rpx; height: {{size}}rpx; background: {{color}}"></view>
+        </view>
+        <view class="grow">
+          <slider
+            class="pn-slider"
+            min="8"
+            max="56"
+            step="2"
+            value="{{size}}"
+            activeColor="{{sceneInfo.accent}}"
+            backgroundColor="rgba(72,96,112,0.12)"
+            block-color="{{sceneInfo.accent}}"
+            block-size="22"
+            bindchanging="onSize"
+            bindchange="onSize"
+          />
+          <view class="row between pn-size-meta">
+            <text class="tiny dim">细 · 适合勾线</text>
+            <text class="tiny dim num">{{size}} rpx</text>
+            <text class="tiny dim">粗 · 适合铺色</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 场景 -->
+    <view wx:if="{{panel === 'scene'}}" class="pn">
+      <scroll-view scroll-x class="pn-scenes" enhanced show-scrollbar="{{false}}">
+        <view class="pn-scene-row">
+          <view
+            wx:for="{{scenes}}"
+            wx:key="id"
+            class="pn-scene {{sceneId === item.id ? 'on' : ''}}"
+            style="background: {{item.bg}}; color: {{item.ink}}"
+            data-id="{{item.id}}"
+            bindtap="pickScene"
+          >
+            <view class="pn-scene-orb" style="background: {{item.accent}}"></view>
+            <text class="pn-scene-n">{{item.name}}</text>
+            <text class="pn-scene-s">{{item.audio ? '♪ 有环境音' : '安静无音'}}</text>
+            <view wx:if="{{sceneId === item.id}}" class="pn-scene-on">正在这里</view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 底部工具条 -->
+  <view class="st-bar">
+    <view class="st-tool tap {{panel === 'brush' ? 'on' : ''}}" data-k="brush" bindtap="togglePanel">
+      <view class="st-tool-ico ico-brush"><view class="ico-brush-line" style="background: {{color}}"></view></view>
+      <text class="st-tool-k">笔刷</text>
+      <text class="st-tool-v">{{brushName}}</text>
+    </view>
+    <view class="st-tool tap {{panel === 'color' ? 'on' : ''}}" data-k="color" bindtap="togglePanel">
+      <view class="st-tool-ico"><view class="ico-color" style="background: {{color}}"></view></view>
+      <text class="st-tool-k">颜色</text>
+      <text class="st-tool-v">{{colorName}}</text>
+    </view>
+    <view class="st-tool tap {{panel === 'size' ? 'on' : ''}}" data-k="size" bindtap="togglePanel">
+      <view class="st-tool-ico"><view class="ico-size" style="width: {{size > 36 ? 36 : (size > 18 ? 24 : 14)}}rpx; height: {{size > 36 ? 36 : (size > 18 ? 24 : 14)}}rpx; background: {{color}}"></view></view>
+      <text class="st-tool-k">粗细</text>
+      <text class="st-tool-v num">{{size}}</text>
+    </view>
+    <view class="st-tool tap {{panel === 'scene' ? 'on' : ''}}" data-k="scene" bindtap="togglePanel">
+      <view class="st-tool-ico"><view class="ico-scene" style="border-color: {{sceneInfo.accent}}"></view></view>
+      <text class="st-tool-k">场景</text>
+      <text class="st-tool-v ellipsis">{{sceneInfo.name}}</text>
+    </view>
+    <view class="st-save tap" bindtap="finish">
+      <text class="st-save-t">完成</text>
+    </view>
+  </view>
+
+  <!-- 隐藏缩略图画布 -->
+  <canvas type="2d" id="thumb" class="thumb-cv"></canvas>
+</view>

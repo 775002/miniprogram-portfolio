@@ -1,0 +1,58 @@
+<view class="page sc">
+  <view class="stage">
+    <view class="pad sc-hd">
+      <text class="sc-k">IMMERSIVE SCENES</text>
+      <text class="sc-t">换个地方，坐下来画</text>
+      <text class="sc-s">每个场景都会同时换掉画布底色、氛围粒子和背景音</text>
+    </view>
+
+    <view class="pad">
+      <view
+        wx:for="{{scenes}}"
+        wx:key="id"
+        class="scn rise {{index < 4 ? 'd' + (index + 1) : ''}}"
+        style="background: {{item.bg}}; color: {{item.ink}}"
+      >
+        <!-- 氛围层 -->
+        <view wx:if="{{item.id === 'rain'}}" class="scn-rain">
+          <view class="scn-drop d1"></view>
+          <view class="scn-drop d2"></view>
+          <view class="scn-drop d3"></view>
+          <view class="scn-drop d4"></view>
+          <view class="scn-drop d5"></view>
+        </view>
+        <view wx:if="{{item.id === 'night'}}" class="scn-flies">
+          <view class="scn-fly f1"></view>
+          <view class="scn-fly f2"></view>
+          <view class="scn-fly f3"></view>
+          <view class="scn-fly f4"></view>
+        </view>
+
+        <view class="scn-orb" style="background: {{item.accent}}"></view>
+
+        <view class="scn-in">
+          <text class="scn-en" style="color: {{item.accent}}">{{item.en}}</text>
+          <text class="scn-n">{{item.name}}</text>
+          <text class="scn-sub">{{item.sub}}</text>
+          <text class="scn-desc">{{item.desc}}</text>
+
+          <view class="scn-foot row">
+            <view class="scn-acts row">
+              <view
+                class="scn-btn scn-btn-ghost tap {{playing === item.id ? 'on' : ''}}"
+                data-id="{{item.id}}"
+                catchtap="preview"
+              >{{!item.audio ? '安静无音' : (playing === item.id ? '❚❚ 暂停' : '▶ 试听')}}</view>
+              <view class="scn-btn scn-btn-go tap" data-id="{{item.id}}" catchtap="enter">在这里画 →</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="scn-tip row">
+        <view class="scn-tip-dot"></view>
+        <text class="scn-tip-t">环境音会跟着你进画板，画到一半也能在「场景」里换掉</text>
+      </view>
+    </view>
+  </view>
+</view>

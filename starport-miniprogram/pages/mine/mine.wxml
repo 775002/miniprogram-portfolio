@@ -1,0 +1,189 @@
+<view class="page has-tab mn">
+  <holo-bg density="{{18}}"></holo-bg>
+
+  <view class="stage">
+    <!-- 个人信息 -->
+    <view class="mn-hd pad">
+      <view class="between mn-top">
+        <text class="hud">STARPORT ID</text>
+        <view class="mn-live">
+          <view class="live-dot"></view>
+          <text class="mono">ONLINE</text>
+        </view>
+      </view>
+
+      <view class="mn-user">
+        <view class="mn-ava-wrap">
+          <image class="mn-ava" src="/images/art/avatar.jpg" mode="aspectFill"></image>
+          <view class="mn-ava-ring"></view>
+        </view>
+        <view class="col grow">
+          <text class="mn-name">{{user.name}}</text>
+          <view class="row mn-role-row">
+            <text class="tag">{{user.level}}</text>
+            <text class="mn-id mono">ID · 20240101074</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 数据 -->
+      <view class="mn-stats glass edge">
+        <view class="ms">
+          <text class="ms-n num">{{stats.orders}}</text>
+          <text class="ms-l">累计寄件</text>
+        </view>
+        <view class="ms-sep"></view>
+        <view class="ms">
+          <text class="ms-n num">{{stats.km}}</text>
+          <text class="ms-l">运送里程 km</text>
+        </view>
+        <view class="ms-sep"></view>
+        <view class="ms">
+          <text class="ms-n num mint">{{stats.carbon}}</text>
+          <text class="ms-l">减碳 kg</text>
+        </view>
+      </view>
+
+      <!-- 资产 -->
+      <view class="mn-assets">
+        <view class="asset glass tap" bindtap="goCoupons">
+          <text class="as-n num">{{stats.coupons}}</text>
+          <view class="col">
+            <text class="as-t">优惠券</text>
+            <text class="as-s">张可用</text>
+          </view>
+          <text class="as-arrow">›</text>
+        </view>
+        <view class="asset glass tap" bindtap="goAddress">
+          <text class="as-n num">{{stats.addresses}}</text>
+          <view class="col">
+            <text class="as-t">地址簿</text>
+            <text class="as-s">位联系人</text>
+          </view>
+          <text class="as-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 菜单 -->
+    <view class="pad">
+      <view class="mn-menu glass edge">
+        <view class="mn-item between tap" bindtap="goOrders">
+          <view class="row">
+            <view class="mi-ico">单</view>
+            <view class="col">
+              <text class="mi-t">我的订单</text>
+              <text class="mi-s">查看全部寄件与轨迹</text>
+            </view>
+          </view>
+          <text class="mi-arrow">›</text>
+        </view>
+        <view class="mn-item between tap" bindtap="goAddress">
+          <view class="row">
+            <view class="mi-ico violet">址</view>
+            <view class="col">
+              <text class="mi-t">地址簿</text>
+              <text class="mi-s">管理寄件人与收件人</text>
+            </view>
+          </view>
+          <text class="mi-arrow">›</text>
+        </view>
+        <view class="mn-item between tap" bindtap="goCoupons">
+          <view class="row">
+            <view class="mi-ico mint">券</view>
+            <view class="col">
+              <text class="mi-t">我的优惠券</text>
+              <text class="mi-s">下单时自动抵扣</text>
+            </view>
+          </view>
+          <text class="mi-arrow">›</text>
+        </view>
+        <view class="mn-item between tap" bindtap="goShip">
+          <view class="row">
+            <view class="mi-ico amber">寄</view>
+            <view class="col">
+              <text class="mi-t">去寄一件</text>
+              <text class="mi-s">AR 识别或手动填单</text>
+            </view>
+          </view>
+          <text class="mi-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 设置 -->
+    <view class="pad">
+      <view class="sec">
+        <view class="col">
+          <text class="sec-k">PREFERENCES</text>
+          <text class="sec-t">动效与反馈</text>
+        </view>
+      </view>
+
+      <view class="mn-set glass edge">
+        <view class="set-block">
+          <view class="between">
+            <view class="col">
+              <text class="mi-t">粒子动效强度</text>
+              <text class="mi-s">低端机建议切到标准或关闭</text>
+            </view>
+          </view>
+          <view class="segs">
+            <view
+              wx:for="{{motions}}"
+              wx:key="key"
+              class="seg {{settings.motion === item.key ? 'on' : ''}}"
+              data-key="{{item.key}}"
+              bindtap="onMotion"
+            >
+              <text class="seg-n">{{item.name}}</text>
+              <text class="seg-d">{{item.desc}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="hr"></view>
+
+        <view class="between set-row">
+          <view class="col">
+            <text class="mi-t">震动反馈</text>
+            <text class="mi-s">识别成功、签署达成时轻震一下</text>
+          </view>
+          <switch checked="{{settings.haptic}}" bindchange="onHaptic" color="#23E6FF" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 其他 -->
+    <view class="pad">
+      <view class="mn-menu glass edge">
+        <view class="mn-item between tap" bindtap="showService">
+          <view class="row">
+            <view class="mi-ico">客</view>
+            <text class="mi-t">客服中心</text>
+          </view>
+          <text class="mi-arrow">›</text>
+        </view>
+        <view class="mn-item between tap" bindtap="showAbout">
+          <view class="row">
+            <view class="mi-ico violet">驿</view>
+            <text class="mi-t">关于星驿</text>
+          </view>
+          <text class="mi-arrow">›</text>
+        </view>
+        <view class="mn-item between tap" bindtap="resetDemo">
+          <view class="row">
+            <view class="mi-ico red">重</view>
+            <text class="mi-t red">重置演示数据</text>
+          </view>
+          <text class="mi-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="mn-foot">
+      <text class="mono">STARPORT v1.0.0</text>
+      <text class="mn-foot-s">数据保存在本机 · 换设备不同步</text>
+    </view>
+  </view>
+</view>

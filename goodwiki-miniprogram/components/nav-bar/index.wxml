@@ -1,0 +1,10 @@
+<view class="holder" style="height:{{total}}px;"></view>
+
+<view class="nav" style="height:{{total}}px;padding-top:{{statusBarHeight}}px;">
+  <view class="bar" style="height:{{navBarHeight}}px;">
+    <view wx:if="{{back}}" class="back tap" bindtap="onBack">
+      <view class="chev"></view>
+    </view>
+    <view class="title {{back ? 'mid' : 'left'}}">{{title}}</view>
+  </view>
+</view>

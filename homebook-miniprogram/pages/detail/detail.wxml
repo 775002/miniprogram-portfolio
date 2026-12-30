@@ -1,0 +1,67 @@
+<view class="page dt">
+  <view class="stage pad dt-stage">
+
+    <block wx:if="{{bill}}">
+      <view class="dt-hero">
+        <view class="dt-hero-glow"></view>
+        <image class="dt-ico" src="{{bill.icon}}" mode="aspectFit"></image>
+        <text class="dt-cat">{{bill.catName}} · {{bill.bookName}}</text>
+        <view class="dt-amt {{bill.type}}">
+          <text class="dt-sign">{{bill.sign}}</text>
+          <text class="dt-y">¥</text>
+          <text class="dt-v num">{{bill.amountText}}</text>
+        </view>
+        <view class="row center">
+          <text class="tag {{bill.type === 'in' ? '' : 'clay'}}">{{bill.type === 'in' ? '收入' : '支出'}}</text>
+          <text class="tag plain dt-tag" wx:if="{{bill.auto}}">周期账生成</text>
+        </view>
+        <text class="dt-note">{{bill.note}}</text>
+      </view>
+
+      <view class="dt-card">
+        <view class="dt-row">
+          <text class="dt-k">日期</text>
+          <text class="dt-v-s num">{{bill.date}}</text>
+        </view>
+        <view class="dt-row">
+          <text class="dt-k">星期</text>
+          <text class="dt-v-s">{{bill.weekText}}</text>
+        </view>
+        <view class="dt-row">
+          <text class="dt-k">账本</text>
+          <text class="dt-v-s">{{bill.bookName}}</text>
+        </view>
+        <view class="dt-row">
+          <text class="dt-k">记录人</text>
+          <text class="dt-v-s">{{bill.byName}}</text>
+        </view>
+        <view class="dt-row">
+          <text class="dt-k">来源</text>
+          <text class="dt-v-s">{{bill.auto ? '周期账自动生成' : '手动记录'}}</text>
+        </view>
+        <view class="dt-row">
+          <text class="dt-k">备注</text>
+          <text class="dt-v-s">{{bill.note}}</text>
+        </view>
+      </view>
+
+      <view class="dt-acts">
+        <view class="btn btn-main dt-btn tap" bindtap="edit">改一笔</view>
+        <view class="btn btn-ghost dt-btn dt-del tap" bindtap="remove">删除</view>
+      </view>
+      <text class="dt-hint">在流水页左滑这笔账，也能编辑或删除</text>
+    </block>
+
+    <view class="empty-box" wx:if="{{missing}}">
+      <view class="dt-miss-orb"></view>
+      <text class="empty-t">这笔账找不到了</text>
+      <text class="empty-s">可能已经被删掉了</text>
+      <view class="btn btn-main sm-btn dt-back tap" bindtap="goBack">返回</view>
+    </view>
+
+    <view wx:if="{{loading}}">
+      <view class="sk dt-sk"></view>
+      <view class="sk dt-sk2"></view>
+    </view>
+  </view>
+</view>

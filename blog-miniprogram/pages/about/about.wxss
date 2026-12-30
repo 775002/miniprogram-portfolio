@@ -1,0 +1,464 @@
+.ab {
+  position: relative;
+  overflow-x: hidden;
+  padding-bottom: 50rpx;
+}
+
+.motes {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 封面 */
+.ab-cover {
+  position: relative;
+  height: 560rpx;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+
+.ab-cover-zoom {
+  width: 100%;
+  height: 114%;
+  transform-origin: center 40%;
+  animation: coverZoom 24s ease-in-out infinite alternate;
+}
+
+.ab-cover-img {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes coverZoom {
+  from { transform: scale(1.0); }
+  to { transform: scale(1.07); }
+}
+
+.ab-cover-shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(30, 20, 10, 0.16) 0%, rgba(30, 20, 10, 0) 34%, var(--bg) 100%);
+}
+
+.ab-cover-tag {
+  position: absolute;
+  left: 40rpx;
+  top: 56rpx;
+  font-size: 42rpx;
+  letter-spacing: 12rpx;
+  color: #FFF9EF;
+  text-shadow: 0 4rpx 24rpx rgba(60, 40, 20, 0.45);
+}
+
+/* 头像区 */
+.ab-head {
+  position: relative;
+  z-index: 2;
+  margin-top: -96rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 56rpx;
+}
+
+.ab-ava-wrap {
+  position: relative;
+  width: 184rpx;
+  height: 184rpx;
+}
+
+.ab-ava {
+  width: 184rpx;
+  height: 184rpx;
+  border-radius: 50%;
+  border: 8rpx solid var(--bg);
+  background: var(--paper);
+}
+
+.ab-ava-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 176rpx;
+  height: 176rpx;
+  margin: -88rpx 0 0 -88rpx;
+  border-radius: 50%;
+  border: 2rpx solid var(--accent);
+  opacity: 0.3;
+  animation: pulseRing 4.2s ease-out infinite;
+}
+
+.ab-name {
+  margin-top: 26rpx;
+  font-size: 46rpx;
+  font-weight: 600;
+  letter-spacing: 6rpx;
+  color: var(--ink);
+}
+
+.ab-role {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: var(--ink-3);
+  letter-spacing: 1rpx;
+}
+
+.ab-quote {
+  margin-top: 30rpx;
+  min-height: 84rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ab-quote-t {
+  font-size: 28rpx;
+  color: var(--ink-2);
+  text-align: center;
+  letter-spacing: 1rpx;
+  opacity: 0;
+  transform: translateY(10rpx);
+  transition: opacity 0.42s ease, transform 0.42s ease;
+}
+
+.ab-quote-t.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 正文 */
+.ab-body {
+  position: relative;
+  z-index: 2;
+  padding: 40rpx 44rpx 0;
+}
+
+.ab-h {
+  display: flex;
+  align-items: center;
+  margin: 56rpx 0 26rpx;
+}
+
+.ab-h-t {
+  font-size: 31rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  color: var(--ink);
+}
+
+.ab-h-n {
+  font-size: 21rpx;
+  color: var(--ink-3);
+  margin-left: 14rpx;
+}
+
+.ab-h-line {
+  flex: 1;
+  height: 1rpx;
+  background: var(--line-2);
+  margin-left: 24rpx;
+}
+
+.ab-p {
+  font-size: 29rpx;
+  line-height: 1.96;
+  color: var(--ink-2);
+  margin-bottom: 28rpx;
+  text-align: justify;
+}
+
+.ab-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 10rpx;
+}
+
+.ab-tag {
+  font-size: 22rpx;
+  color: var(--ink-2);
+  background: var(--paper);
+  border: 1rpx solid var(--line);
+  border-radius: 100rpx;
+  padding: 6rpx 20rpx;
+  margin: 0 14rpx 14rpx 0;
+}
+
+/* 短片 */
+.ab-video {
+  border-radius: 26rpx;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.ab-video-el {
+  width: 100%;
+  height: 400rpx;
+  display: block;
+}
+
+.ab-video-cap {
+  display: block;
+  padding: 16rpx 24rpx 22rpx;
+  font-size: 21rpx;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+/* 时间线 */
+.ab-time {
+  position: relative;
+  padding-left: 36rpx;
+}
+
+.ab-time::before {
+  content: "";
+  position: absolute;
+  left: 8rpx;
+  top: 14rpx;
+  bottom: 26rpx;
+  width: 1rpx;
+  background: var(--line-2);
+}
+
+.ab-tl {
+  position: relative;
+  padding-bottom: 36rpx;
+}
+
+.ab-tl-dot {
+  position: absolute;
+  left: -37rpx;
+  top: 12rpx;
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3rpx solid var(--accent);
+  box-sizing: border-box;
+}
+
+.ab-tl-date {
+  font-size: 21rpx;
+  color: var(--ink-3);
+  letter-spacing: 2rpx;
+}
+
+.ab-tl-t {
+  display: block;
+  margin: 4rpx 0 6rpx;
+  font-size: 30rpx;
+  color: var(--ink);
+}
+
+.ab-tl-x {
+  font-size: 24rpx;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+/* 去旧时光 */
+.ab-more {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+  padding: 22rpx;
+  border-radius: 24rpx;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.ab-more-img {
+  width: 116rpx;
+  height: 116rpx;
+  border-radius: 18rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.ab-more-m {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ab-more-t {
+  font-size: 30rpx;
+  color: var(--ink);
+}
+
+.ab-more-s {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  color: var(--ink-3);
+}
+
+.ab-more-ar {
+  width: 16rpx;
+  height: 16rpx;
+  margin-left: 12rpx;
+  border-top: 2rpx solid var(--ink-3);
+  border-right: 2rpx solid var(--ink-3);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.ab-end {
+  padding: 80rpx 0 40rpx;
+  text-align: center;
+}
+
+.ab-end-t {
+  display: block;
+  font-size: 27rpx;
+  color: var(--ink-2);
+  letter-spacing: 2rpx;
+}
+
+.ab-end-s {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 20rpx;
+  color: var(--ink-3);
+  letter-spacing: 2rpx;
+}
+
+/* ================= 视觉升级 v2 ================= */
+
+.ab-cover {
+  height: 520rpx;
+}
+
+.ab-cover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(44, 30, 12, 0.42) 0%, rgba(44, 30, 12, 0.1) 26%, rgba(44, 30, 12, 0) 48%);
+}
+
+.ab-cover-shade {
+  background: linear-gradient(180deg, rgba(30, 20, 10, 0.06) 0%, rgba(30, 20, 10, 0) 26%, rgba(245, 240, 229, 0) 58%, var(--bg) 98%);
+}
+
+.ab-cover-tag {
+  font-size: 38rpx;
+  letter-spacing: 16rpx;
+  z-index: 2;
+}
+
+.ab-cover-tag::before {
+  content: "";
+  display: block;
+  width: 48rpx;
+  height: 1rpx;
+  margin-bottom: 20rpx;
+  background: rgba(255, 249, 239, 0.72);
+}
+
+.ab-name {
+  font-size: 52rpx;
+  letter-spacing: 8rpx;
+}
+
+.ab-role {
+  letter-spacing: 2rpx;
+}
+
+.ab-quote {
+  position: relative;
+  margin-top: 34rpx;
+  padding-top: 26rpx;
+}
+
+.ab-quote::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 30rpx;
+  height: 1rpx;
+  margin-left: -15rpx;
+  background: var(--line-2);
+}
+
+.ab-quote-t {
+  font-size: 29rpx;
+  line-height: 1.8;
+  letter-spacing: 1.5rpx;
+}
+
+.ab-h {
+  margin: 64rpx 0 28rpx;
+}
+
+.ab-h-t {
+  font-size: 33rpx;
+  letter-spacing: 3rpx;
+}
+
+.ab-p {
+  font-size: 30rpx;
+  line-height: 2;
+  text-indent: 2em;
+  letter-spacing: 0.5rpx;
+  margin-bottom: 30rpx;
+  color: var(--ink);
+  opacity: 0.84;
+}
+
+.ab-tag {
+  background: var(--paper);
+  box-shadow: 0 2rpx 8rpx rgba(92, 64, 28, 0.05);
+  margin: 0 14rpx 16rpx 0;
+  padding: 8rpx 22rpx;
+  letter-spacing: 1rpx;
+}
+
+.ab-video {
+  border-radius: 28rpx;
+  border: 1rpx solid var(--line);
+  box-shadow: 0 2rpx 8rpx rgba(92, 64, 28, 0.05), 0 26rpx 56rpx rgba(92, 64, 28, 0.16);
+}
+
+.ab-cover-img {
+  filter: saturate(1.35) contrast(1.14) brightness(0.92) sepia(0.06);
+}
+
+.ab-cover-tag {
+  color: #FFFAF0;
+  text-shadow: 0 2rpx 18rpx rgba(40, 26, 10, 0.5);
+}
+
+.ab-cover-shade {
+  background: linear-gradient(180deg, rgba(30, 20, 10, 0.04) 0%, rgba(30, 20, 10, 0) 20%, rgba(245, 240, 229, 0) 62%, var(--bg) 98%);
+}
+
+.ab-cover::after {
+  background: linear-gradient(180deg, rgba(44, 30, 12, 0.5) 0%, rgba(44, 30, 12, 0.16) 28%, rgba(44, 30, 12, 0) 52%);
+}
+
+/* 让画面主要落在窗台和绿植上，底部留白少一点 */
+.ab-cover-zoom {
+  position: absolute;
+  left: 0;
+  top: -14%;
+  width: 100%;
+  height: 134%;
+}
+
+.ab-cover-tag {
+  margin-top: 6rpx;
+}

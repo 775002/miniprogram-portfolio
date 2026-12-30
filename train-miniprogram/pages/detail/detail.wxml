@@ -1,0 +1,145 @@
+<view class="page" wx:if="{{train}}">
+
+  <!-- ============ 顶部车次卡 ============ -->
+  <view class="hero">
+    <view class="hero-top">
+      <view class="ht-left">
+        <text class="ht-code">{{train.code}}</text>
+        <text class="ht-type">{{train.type}}</text>
+      </view>
+      <text class="ht-date">{{dateText}}</text>
+    </view>
+
+    <view class="hero-main">
+      <view class="he">
+        <text class="he-time mono">{{train.depart}}</text>
+        <text class="he-st">{{from}}</text>
+      </view>
+
+      <view class="he-mid">
+        <text class="he-dur">{{durationText}}</text>
+        <view class="he-line">
+          <view class="he-dot"></view>
+          <view class="he-dash"></view>
+          <view class="he-tri"></view>
+        </view>
+        <text class="he-set">{{train.trainset}}</text>
+      </view>
+
+      <view class="he right">
+        <text class="he-time mono">{{train.arrive}}</text>
+        <text class="he-st">{{to}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============ 经停站 ============ -->
+  <view class="card stops-card">
+    <view class="stops-head" bindtap="toggleStops">
+      <text class="sh-title">经停站信息</text>
+      <view class="sh-right">
+        <text class="sh-count">共 {{train.stops.length}} 站</text>
+        <text class="sh-arrow {{showStops ? 'up' : ''}}">⌄</text>
+      </view>
+    </view>
+
+    <view class="stops-body" wx:if="{{showStops}}">
+      <view
+        class="stop {{item.isFirst ? 'first' : ''}} {{item.isLast ? 'last' : ''}}"
+        wx:for="{{train.stops}}"
+        wx:key="name"
+      >
+        <view class="stop-axis">
+          <view class="stop-dot"></view>
+          <view class="stop-line" wx:if="{{!item.isLast}}"></view>
+        </view>
+
+        <view class="stop-main">
+          <view class="stop-left">
+            <text class="stop-name">{{item.name}}</text>
+            <text class="stop-stay" wx:if="{{item.stay}}">{{item.stay}}</text>
+            <text class="stop-tag" wx:if="{{item.isFirst}}">始发</text>
+            <text class="stop-tag end" wx:if="{{item.isLast}}">终到</text>
+          </view>
+
+          <view class="stop-right">
+            <view class="stop-time" wx:if="{{item.arrive}}">
+              <text class="stt-label">到</text>
+              <text class="stt-val mono">{{item.arrive}}</text>
+            </view>
+            <view class="stop-time" wx:if="{{item.depart}}">
+              <text class="stt-label">发</text>
+              <text class="stt-val mono">{{item.depart}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============ 席别 ============ -->
+  <view class="card seat-card">
+    <view class="sc-head">
+      <text class="sh-title">选择席别</text>
+      <text class="sc-tip">价格为二等座基准，已含浮动</text>
+    </view>
+
+    <view class="seat-list">
+      <view
+        class="seat-item {{picked === item.type ? 'on' : ''}} {{item.available ? '' : 'off'}}"
+        wx:for="{{seats}}"
+        wx:key="type"
+        bindtap="pickSeat"
+        data-type="{{item.type}}"
+      >
+        <view class="si-left">
+          <view class="si-name-row">
+            <text class="si-name">{{item.type}}</text>
+            <text class="si-tag" wx:if="{{item.type === '商务座'}}">宽体座椅</text>
+            <text class="si-tag" wx:if="{{item.type === '二等座'}}">性价比</text>
+          </view>
+          <text class="si-left-num {{item.left < 10 && item.available ? 'urgent' : ''}}">
+            {{item.available ? (item.left < 10 ? '仅剩 ' + item.left + ' 张' : '余票 ' + item.left + ' 张') : '已售完'}}
+          </text>
+        </view>
+
+        <view class="si-right">
+          <text class="si-price mono {{item.available ? '' : 'off'}}">¥{{item.price}}</text>
+          <view class="si-radio {{picked === item.type ? 'on' : ''}}">
+            <text class="si-tick" wx:if="{{picked === item.type}}">✓</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="seat-note">
+      <text class="sn-icon">i</text>
+      <text class="sn-txt">儿童票、学生票请在「我的－乘客」中修改乘客类型</text>
+    </view>
+  </view>
+
+  <view class="bottom-space"></view>
+
+  <!-- ============ 底部预订 ============ -->
+  <view class="fixed-bottom book-bar">
+    <view class="bb-left">
+      <view class="bb-price-row" wx:if="{{pickedSeat}}">
+        <text class="bb-cur">¥</text>
+        <text class="bb-price mono">{{pickedSeat.price}}</text>
+        <text class="bb-unit">/人</text>
+      </view>
+      <view class="bb-price-row" wx:else>
+        <text class="bb-empty">请选择席别</text>
+      </view>
+      <text class="bb-seat">{{pickedSeat ? pickedSeat.type : '共 ' + seats.length + ' 种席别'}}</text>
+    </view>
+
+    <view class="bb-btn {{picked ? '' : 'disabled'}}" bindtap="book">
+      <text>预订</text>
+    </view>
+  </view>
+</view>
+
+<view class="loading" wx:else>
+  <text>车次加载中…</text>
+</view>

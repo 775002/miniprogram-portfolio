@@ -1,0 +1,230 @@
+<view class="page pg-index {{calm ? 'calm' : ''}}">
+  <tide-bg />
+
+  <view class="wrap" wx:if="{{!loading && home}}">
+    <!-- 顶部：品牌与位置 -->
+    <view class="top">
+      <view class="brand">
+        <view class="brand-mark"><view class="brand-sun"></view><view class="brand-wave"></view></view>
+        <view class="brand-txt">
+          <text class="brand-cn serif">潮间</text>
+          <text class="brand-en">TIDELINE · XIAMEN</text>
+        </view>
+      </view>
+      <view class="loc glass-lite">
+        <view class="loc-dot"></view>
+        <text>{{home.location}}</text>
+      </view>
+    </view>
+
+    <!-- 问候 -->
+    <view class="hello">
+      <text class="hello-date">{{home.dateLine}}</text>
+      <text class="hello-title serif">{{home.greeting}}，{{home.profile.name}}</text>
+      <view class="hello-meta">
+        <text>{{home.moon.name}}</text>
+        <text class="dot-sep"></text>
+        <text>月龄 {{home.moon.age}} 天</text>
+        <text class="dot-sep"></text>
+        <text>{{home.weather}}</text>
+      </view>
+    </view>
+
+    <!-- 主视觉：深水玻璃罐 -->
+    <view class="hero" id="hero" bindtap="tapHero">
+      <view class="hero-caustic"></view>
+      <view class="hero-glow"></view>
+      <view class="hero-top">
+        <view class="status">
+          <view class="status-dot"></view>
+          <text>{{home.status}}</text>
+        </view>
+        <text class="hero-loc">厦门岛 · 环岛路</text>
+      </view>
+
+      <view class="hero-main">
+        <view class="hero-left">
+          <text class="hero-k">距{{home.nextName}}还有</text>
+          <text class="hero-count serif num">{{countdown}}</text>
+          <text class="hero-at">{{home.nextName}} {{home.nextTime}} · {{home.nextHeightText}}</text>
+          <text class="hero-after">之后 {{home.afterName}} {{home.afterTime}} · {{home.afterHeightText}}</text>
+        </view>
+        <view class="tube">
+          <view class="tube-ticks">
+            <text>4m</text>
+            <text>2m</text>
+            <text>0</text>
+          </view>
+          <view class="tube-body">
+            <view class="tube-fill" style="height:{{home.levelPct}}%">
+              <view class="tube-surface"></view>
+            </view>
+            <view class="tube-shine"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="hero-foot">
+        <text class="hero-now">此刻潮高 <text class="num">{{home.nowHeightText}}</text></text>
+        <text class="dot-sep"></text>
+        <text>水温 17.2°C</text>
+        <text class="hero-hint">轻点水面，起一圈涟漪</text>
+      </view>
+
+      <view class="ripple" wx:for="{{ripples}}" wx:key="id" style="left:{{item.x}}%;top:{{item.y}}%"></view>
+    </view>
+
+    <!-- 赶海指数 -->
+    <view class="idx-card glass">
+      <view class="gauge" style="background: conic-gradient(#F26B4F 0% {{home.index}}%, rgba(6,38,46,0.08) {{home.index}}% 100%)">
+        <view class="gauge-hole">
+          <text class="gauge-n serif num">{{home.index}}</text>
+          <text class="gauge-u">/ 100</text>
+        </view>
+      </view>
+      <view class="idx-body">
+        <text class="idx-title serif">{{home.indexText}}</text>
+        <text class="idx-reason">{{home.indexReason}}</text>
+        <view class="idx-window">
+          <text class="idx-wk">退潮窗口</text>
+          <text class="idx-wv num">{{home.window.short}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 潮汐曲线 -->
+    <view class="curve-card glass">
+      <view class="card-head">
+        <text class="card-title">潮汐曲线</text>
+        <text class="card-note">按住拖动，看任意时刻</text>
+      </view>
+
+      <scroll-view scroll-x class="days" enhanced show-scrollbar="{{false}}">
+        <view class="days-in">
+          <view class="day {{dayIdx === index ? 'on' : ''}}" wx:for="{{days}}" wx:key="dateStr" data-i="{{index}}" bindtap="pickDay">
+            <text class="day-w">{{item.label}}</text>
+            <text class="day-n serif num">{{item.dayNum}}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="curve-wrap" wx:if="{{activeDay}}">
+        <view class="y-axis">
+          <text>4m</text>
+          <text>2m</text>
+          <text>0</text>
+        </view>
+        <view class="curve-right">
+          <view class="curve-box" id="curveBox" catchtouchstart="curveStart" catchtouchmove="curveMove" catchtouchend="curveEnd">
+            <canvas type="2d" id="tideCurve" class="curve-canvas" data-img="{{activeDay.curveImg}}"></canvas>
+            <view class="curve-plot">
+              <view class="mark now" wx:if="{{activeDay.nowX !== null}}" style="left:{{activeDay.nowX}}%;bottom:{{activeDay.nowY}}%"></view>
+              <view class="mark cursor" wx:if="{{cursor}}" style="left:{{cursor.x}}%;bottom:{{cursor.y}}%"></view>
+              <view class="curve-tip {{cursor.below ? 'below' : ''}}" wx:if="{{cursor}}" style="{{cursor.tipStyle}}">
+                <text class="tip-time num">{{cursor.time}}</text>
+                <text class="tip-h num">{{cursor.heightText}}</text>
+                <text class="tip-s">{{cursor.state}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="x-axis">
+            <text>00</text>
+            <text>06</text>
+            <text>12</text>
+            <text>18</text>
+            <text>24</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="events" wx:if="{{activeDay}}">
+        <view class="ev {{item.active ? 'on' : ''}} {{item.type}}" wx:for="{{activeDay.events}}" wx:key="key">
+          <view class="ev-dot"></view>
+          <view class="ev-body">
+            <text class="ev-name">{{item.name}}</text>
+            <text class="ev-time serif num">{{item.time}}</text>
+            <text class="ev-h num">{{item.heightText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 退潮窗口 -->
+    <view class="win-card glass" bindtap="goShore">
+      <view class="win-head">
+        <view class="win-left">
+          <text class="win-k">今天的退潮窗口</text>
+          <text class="win-time serif num">{{home.window.start}} — {{home.window.end}}</text>
+        </view>
+        <view class="win-badge">
+          <text class="win-bn serif num">{{home.window.durationMin}}</text>
+          <text class="win-bu">分钟</text>
+        </view>
+      </view>
+      <view class="win-bar">
+        <view class="win-bar-in" style="left:{{home.window.startPct}}%;width:{{home.window.endPct - home.window.startPct}}%"></view>
+        <view class="win-now" wx:if="{{home.day.nowX !== null}}" style="left:{{home.day.nowX}}%"></view>
+      </view>
+      <view class="win-ticks">
+        <text>00</text>
+        <text>06</text>
+        <text>12</text>
+        <text>18</text>
+        <text>24</text>
+      </view>
+      <view class="win-foot">
+        <text class="win-note">{{home.window.note}}</text>
+        <view class="link-row">
+          <text>去赶海</text>
+          <view class="arrow-line"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 图鉴推荐 -->
+    <view class="section-head">
+      <text class="section-title">潮间图鉴 · 本周新见</text>
+      <text class="section-more" bindtap="goAtlas">全部 24 种 <view class="chev"></view></text>
+    </view>
+    <scroll-view scroll-x class="picks" enhanced show-scrollbar="{{false}}">
+      <view class="picks-in">
+        <view class="pick glass" wx:for="{{home.picks}}" wx:key="id" data-id="{{item.id}}" bindtap="goSpecies">
+          <image class="pick-img" src="{{item.img}}" mode="aspectFill"></image>
+          <view class="pick-row">
+            <text class="pick-name">{{item.name}}</text>
+            <view class="pick-flag {{item.seen ? 'on' : ''}}"></view>
+          </view>
+          <text class="pick-tag">{{item.zone}} · {{item.alias}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 最近手账 -->
+    <view class="section-head">
+      <text class="section-title">最近手账</text>
+      <text class="section-more" bindtap="goJournal">全部记录 <view class="chev"></view></text>
+    </view>
+    <view class="log-mini glass" wx:for="{{home.logs}}" wx:key="id" data-id="{{item.id}}" bindtap="goLog">
+      <image class="lm-img" src="{{item.sceneImg}}" mode="aspectFill"></image>
+      <view class="lm-body">
+        <view class="lm-top">
+          <text class="lm-date">{{item.rel}} · {{item.weekday}}</text>
+          <text class="lm-type">{{item.typeName}}</text>
+        </view>
+        <text class="lm-title serif">{{item.title}}</text>
+        <text class="lm-note">{{item.note}}</text>
+      </view>
+      <view class="seal lm-seal">{{item.mood}}</view>
+    </view>
+
+    <view class="foot-note">潮汐为演示模型，不作航海与安全依据 · 演示日期 2026-12-25</view>
+  </view>
+
+  <!-- 骨架 -->
+  <view class="wrap" wx:if="{{loading}}">
+    <view class="sk-top skeleton"></view>
+    <view class="sk-hero skeleton"></view>
+    <view class="sk-card skeleton"></view>
+    <view class="sk-card skeleton"></view>
+  </view>
+</view>

@@ -1,0 +1,62 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/category/category",
+    "pages/projects/projects",
+    "pages/mine/mine",
+    "pages/detail/detail",
+    "pages/work/work",
+    "pages/about/about",
+    "pages/memory/memory",
+    "pages/search/search",
+    "pages/write/write",
+    "pages/manage/manage",
+    "pages/collection/collection"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#F5F0E5",
+    "navigationBarTitleText": "页间",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F0E5",
+    "backgroundColorTop": "#F5F0E5",
+    "backgroundColorBottom": "#F5F0E5",
+    "onReachBottomDistance": 90
+  },
+  "tabBar": {
+    "color": "#9E917A",
+    "selectedColor": "#C05A34",
+    "backgroundColor": "#FFFDF8",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "页间",
+        "iconPath": "images/tab/home-off.png",
+        "selectedIconPath": "images/tab/home-on.png"
+      },
+      {
+        "pagePath": "pages/category/category",
+        "text": "分类",
+        "iconPath": "images/tab/cat-off.png",
+        "selectedIconPath": "images/tab/cat-on.png"
+      },
+      {
+        "pagePath": "pages/projects/projects",
+        "text": "作品",
+        "iconPath": "images/tab/work-off.png",
+        "selectedIconPath": "images/tab/work-on.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab/me-off.png",
+        "selectedIconPath": "images/tab/me-on.png"
+      }
+    ],
+    "custom": true
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/explore/explore",
+    "pages/jar/jar",
+    "pages/mine/mine",
+    "pages/detail/detail",
+    "pages/search/search",
+    "pages/write/write",
+    "pages/feed/feed"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FBF7F0",
+    "backgroundColorTop": "#FBF7F0",
+    "backgroundColorBottom": "#FBF7F0"
+  },
+  "tabBar": {
+    "color": "#A79C8C",
+    "selectedColor": "#C0703F",
+    "backgroundColor": "#FBF7F0",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "佳事",
+        "iconPath": "images/tab/story-off.png",
+        "selectedIconPath": "images/tab/story-on.png"
+      },
+      {
+        "pagePath": "pages/explore/explore",
+        "text": "分类",
+        "iconPath": "images/tab/cat-off.png",
+        "selectedIconPath": "images/tab/cat-on.png"
+      },
+      {
+        "pagePath": "pages/jar/jar",
+        "text": "拾光",
+        "iconPath": "images/tab/jar-off.png",
+        "selectedIconPath": "images/tab/jar-on.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab/me-off.png",
+        "selectedIconPath": "images/tab/me-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

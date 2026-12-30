@@ -1,0 +1,3 @@
+<view class="aura">
+  <canvas type="2d" id="aura" class="aura-cv"></canvas>
+</view>

@@ -1,0 +1,56 @@
+<view class="page">
+
+  <view class="filters">
+    <view
+      class="f-item {{filter === item.k ? 'on' : ''}}"
+      wx:for="{{filters}}"
+      wx:key="k"
+      bindtap="switchFilter"
+      data-k="{{item.k}}"
+    >{{item.n}}</view>
+  </view>
+
+  <view class="list">
+    <view
+      class="ord fade-up"
+      wx:for="{{current}}"
+      wx:key="id"
+      bindtap="open"
+      data-id="{{item.id}}"
+    >
+      <view class="od-head">
+        <view class="od-left">
+          <text class="od-code">{{item.trainCode}}</text>
+          <text class="od-date">{{item.dateShort}}</text>
+        </view>
+        <text class="od-status {{item.statusClass}}">{{item.statusText}}</text>
+      </view>
+
+      <view class="od-main">
+        <view class="od-route">
+          <text class="od-city">{{item.from}}</text>
+          <text class="od-arrow">→</text>
+          <text class="od-city">{{item.to}}</text>
+        </view>
+        <text class="od-time">{{item.depart}} 开 · {{item.seatType}} {{item.carriage}}车{{item.seatNo}}</text>
+      </view>
+
+      <view class="od-foot">
+        <text class="od-no">订单号 {{item.id}}</text>
+        <view class="od-right">
+          <text class="od-count">{{item.count}} 人</text>
+          <text class="od-price mono">¥{{item.total}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-wrap" wx:if="{{empty}}">
+      <image class="empty-img" src="/images/empty.jpg" mode="aspectFit" />
+      <text class="empty-t">暂无相关订单</text>
+      <text class="empty-s">下单后的车票会出现在这里</text>
+      <view class="empty-btn" bindtap="goSearch">去购票</view>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

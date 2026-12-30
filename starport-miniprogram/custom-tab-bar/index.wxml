@@ -1,0 +1,17 @@
+<view class="dock">
+  <view class="dock-line"></view>
+  <view
+    wx:for="{{list}}"
+    wx:key="text"
+    class="dock-item {{selected === index ? 'on' : ''}}"
+    data-index="{{index}}"
+    bindtap="select"
+  >
+    <view class="dock-ico-wrap">
+      <image class="dock-ico" src="/images/tab/{{item.icon}}-{{selected === index ? 'on' : 'off'}}.png" mode="aspectFit"></image>
+      <view wx:if="{{selected === index}}" class="dock-glow"></view>
+    </view>
+    <text class="dock-txt">{{item.text}}</text>
+    <view wx:if="{{selected === index}}" class="dock-bar"></view>
+  </view>
+</view>

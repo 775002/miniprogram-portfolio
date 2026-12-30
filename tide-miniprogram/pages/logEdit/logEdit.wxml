@@ -1,0 +1,127 @@
+<view class="page pg-edit">
+  <tide-bg />
+
+  <view class="wrap sub">
+    <view class="page-head">
+      <text class="kicker">NEW ENTRY · 写手账</text>
+      <text class="h1">把今天记下来</text>
+      <text class="lede">先写一个细节，潮时和地点会跟着手账一起存下来。</text>
+    </view>
+
+    <!-- 日期 / 类型 / 地点 -->
+    <view class="form-card glass">
+      <view class="form-row">
+        <text class="form-k">哪一天</text>
+        <picker mode="date" value="{{form.date}}" start="2026-11-01" end="{{today}}" bindchange="onDate">
+          <view class="pick-val">
+            <text class="num">{{day ? day.dateLabel : form.date}}</text>
+            <view class="chev down"></view>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-row col">
+        <text class="form-k">这次是</text>
+        <view class="type-row">
+          <view class="type-it {{form.type === item.id ? 'on' : ''}}" wx:for="{{types}}" wx:key="id" data-id="{{item.id}}" bindtap="pickType">
+            <text class="type-n serif">{{item.name}}</text>
+            <text class="type-h">{{item.hint}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="form-row col">
+        <text class="form-k">在哪里</text>
+        <scroll-view scroll-x class="spot-pick" enhanced show-scrollbar="{{false}}">
+          <view class="spot-pick-in">
+            <view class="chip {{form.spotId === item.id ? 'on' : ''}}" wx:for="{{spots}}" wx:key="id" data-id="{{item.id}}" bindtap="pickSpot">{{item.name}}</view>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <!-- 当天潮时提示 -->
+    <view class="tide-mini glass" wx:if="{{day}}">
+      <view class="tm-left">
+        <text class="tm-k">当天低潮</text>
+        <text class="tm-v serif num">{{day.window.lowTime}}</text>
+        <text class="tm-s num">{{day.lowHeightText}} · 窗口 {{day.windowShort}}</text>
+      </view>
+      <view class="tm-events">
+        <view class="tm-ev {{item.type}}" wx:for="{{day.events}}" wx:key="key">
+          <text class="tm-et">{{item.name}}</text>
+          <text class="tm-time num">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 天气 / 心情 / 时长 -->
+    <view class="form-card glass">
+      <view class="form-row col">
+        <text class="form-k">天气</text>
+        <view class="chips">
+          <view class="chip {{form.weather === item ? 'on' : ''}}" wx:for="{{weathers}}" wx:key="*this" data-v="{{item}}" bindtap="pickWeather">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="form-row col">
+        <text class="form-k">今天的心情</text>
+        <view class="mood-row">
+          <view class="mood-it {{form.mood === item.id ? 'on' : ''}}" wx:for="{{moods}}" wx:key="id" data-v="{{item.id}}" bindtap="pickMood">
+            <view class="mood-dot serif">{{item.name}}</view>
+            <text class="mood-d">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <text class="form-k">待了多久</text>
+        <view class="stepper">
+          <view class="step-btn" data-d="-15" bindtap="stepDuration">−</view>
+          <text class="step-v num">{{form.duration}} 分钟</text>
+          <view class="step-btn" data-d="15" bindtap="stepDuration">+</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 遇见物种 -->
+    <view class="form-card glass">
+      <view class="card-head">
+        <text class="card-title">遇见了什么</text>
+        <text class="card-note">可多选 · 已选 <text class="num">{{form.species.length}}</text> 种</text>
+      </view>
+      <scroll-view scroll-y class="sp-box">
+        <view class="sp-grid">
+          <view class="sp-opt {{selMap[item.id] ? 'on' : ''}}" wx:for="{{speciesList}}" wx:key="id" data-id="{{item.id}}" bindtap="toggleSpecies">
+            <image class="sp-opt-img" src="{{item.img}}" mode="aspectFill" lazy-load="{{true}}"></image>
+            <text class="sp-opt-n">{{item.name}}</text>
+            <view class="sp-opt-tick" wx:if="{{selMap[item.id]}}"></view>
+          </view>
+        </view>
+      </scroll-view>
+      <text class="sp-hint">只勾你真正认出来的；不确定的，回头翻图鉴慢慢对。</text>
+    </view>
+
+    <!-- 标题与正文 -->
+    <view class="form-card glass">
+      <input class="title-field" value="{{form.title}}" maxlength="20" placeholder="起个名字（可不填，会自动生成）" placeholder-class="ph" bindinput="onTitle" />
+      <view class="note-div"></view>
+      <textarea class="note-field" value="{{form.note}}" maxlength="120" placeholder="写下今天看到的一个细节……" placeholder-class="ph" bindinput="onNote" auto-height="{{true}}" show-confirm-bar="{{false}}"></textarea>
+      <view class="note-foot">
+        <text>写具体看见的，比“很美”有用</text>
+        <text class="num">{{noteLen}} / 120</text>
+      </view>
+    </view>
+
+    <view class="foot-note">保存后，手账会按日期排进时间线，并在“我的海篓”里记下这一天遇见的物种</view>
+  </view>
+
+  <!-- 底部保存栏 -->
+  <view class="edit-bar glass-strong">
+    <view class="edit-sum">
+      <text class="edit-sum-k">这一篇</text>
+      <text class="edit-sum-v">{{form.date}} · {{form.duration}} 分钟 · {{form.species.length}} 种</text>
+    </view>
+    <view class="btn edit-save {{canSave ? '' : 'btn-disabled'}}" bindtap="save">{{saving ? '保存中…' : '收进手账'}}</view>
+  </view>
+</view>

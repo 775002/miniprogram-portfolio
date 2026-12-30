@@ -1,0 +1,10 @@
+<view class="bg {{calm ? 'calm' : ''}}">
+  <view class="blob b1"></view>
+  <view class="blob b2"></view>
+  <view class="blob b3"></view>
+  <view class="blob b4"></view>
+  <view class="caustic c1"></view>
+  <view class="caustic c2"></view>
+  <view class="grain"></view>
+  <view class="vignette"></view>
+</view>

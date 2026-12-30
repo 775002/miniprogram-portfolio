@@ -1,0 +1,143 @@
+<view class="page {{theme === 'dark' ? 'dark' : ''}} has-tab">
+
+  <!-- 抬头 -->
+  <view class="hd pad">
+    <view class="aurora"></view>
+    <view class="hd-top">
+      <view class="brand">
+        <text class="brand-cn serif">页间</text>
+        <view class="brand-col">
+          <text class="brand-en mono">YEBLOG</text>
+          <text class="brand-since mono">EST. 2024</text>
+        </view>
+      </view>
+      <view class="search-btn tap" bindtap="goSearch">
+        <view class="mag"></view>
+        <text class="search-t">搜文章、标签</text>
+      </view>
+    </view>
+
+    <view class="hd-hello rise">
+      <text class="hd-greet serif">{{greet}}，子琳</text>
+      <text class="hd-date num">{{dateLine}}</text>
+    </view>
+
+    <view class="hd-stat rise d1">
+      <view class="hs">
+        <text class="hs-n num">{{stat.posts}}</text>
+        <text class="hs-l">篇文章</text>
+      </view>
+      <view class="hs-sep"></view>
+      <view class="hs">
+        <text class="hs-n num">{{stat.words}}</text>
+        <text class="hs-l">字</text>
+      </view>
+      <view class="hs-sep"></view>
+      <view class="hs">
+        <text class="hs-n num">{{stat.views}}</text>
+        <text class="hs-l">次阅读</text>
+      </view>
+    </view>
+
+    <view class="hd-motto rise d2">
+      <view class="hd-motto-bar"></view>
+      <text class="hd-motto-t serif">{{motto}}</text>
+    </view>
+  </view>
+
+  <!-- 置顶轮播 -->
+  <view class="feat">
+    <swiper
+      class="feat-sw"
+      autoplay="{{true}}"
+      interval="4600"
+      duration="560"
+      circular="{{true}}"
+      previous-margin="42rpx"
+      next-margin="42rpx"
+      bindchange="onSwiper"
+    >
+      <swiper-item wx:for="{{featured}}" wx:key="id">
+        <view class="fs card sheen tap" style="background:{{item.catColor}}" data-id="{{item.id}}" bindtap="goDetail">
+          <view class="fs-glow"></view>
+          <view class="fs-ring"></view>
+          <text class="fs-glyph serif">{{item.glyph}}</text>
+          <view class="fs-meta">
+            <text class="fs-pin">置顶</text>
+            <text class="fs-cat">{{item.catName}}</text>
+          </view>
+          <view class="fs-title serif">{{item.title}}</view>
+          <view class="fs-foot num">
+            <text>{{item.md}}</text>
+            <text class="fs-dot">·</text>
+            <text>{{item.readMin}} 分钟</text>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+    <view class="dots">
+      <view wx:for="{{featured}}" wx:key="id" class="dot {{swiperCur === index ? 'on' : ''}}"></view>
+    </view>
+  </view>
+
+  <!-- 分类 -->
+  <scroll-view scroll-x="{{true}}" class="chips">
+    <view class="chip {{activeCat === '' ? 'on' : ''}}" data-id="" bindtap="onCat">全部</view>
+    <view
+      wx:for="{{cats}}"
+      wx:key="id"
+      class="chip {{activeCat === item.id ? 'on' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onCat"
+    >{{item.name}}<text class="chip-n num">{{item.count}}</text></view>
+  </scroll-view>
+
+  <!-- 列表 -->
+  <view class="list pad">
+    <view class="sec">
+      <view class="col">
+        <text class="kicker">Latest</text>
+        <text class="sec-t serif">最近写的</text>
+      </view>
+      <text class="sec-n num">{{total}} 篇</text>
+    </view>
+
+    <!-- 骨架 -->
+    <block wx:if="{{loading}}">
+      <view wx:for="{{[1,2,3]}}" wx:key="*this" class="sk-row">
+        <view class="sk sk-l1"></view>
+        <view class="sk sk-l2"></view>
+        <view class="sk sk-l3"></view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <post-card wx:for="{{list}}" wx:key="id" item="{{item}}" class="rise" style="animation-delay:{{index * 70}}ms"></post-card>
+
+      <empty-tip wx:if="{{!list.length}}" text="这个分类还没有文章" sub="换个分类，或者去写一篇"></empty-tip>
+
+      <view wx:if="{{list.length}}" class="more">
+        <view wx:if="{{loadingMore}}" class="more-loading">
+          <view class="spinner"></view>
+          <text>正在翻页</text>
+        </view>
+        <text wx:elif="{{hasMore}}" class="more-tap" bindtap="loadMore">继续往下读</text>
+        <view wx:else class="more-end">
+          <view class="more-line"></view>
+          <text class="more-end-t">已经到底了，去喝口水</text>
+          <view class="more-line"></view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="foot pad">
+    <view class="foot-orn">
+      <view class="foot-line"></view>
+      <view class="foot-dia"></view>
+      <view class="foot-line"></view>
+    </view>
+    <text class="foot-t serif">页间 · 刘子琳</text>
+    <text class="foot-s">写代码，也写日子</text>
+  </view>
+</view>

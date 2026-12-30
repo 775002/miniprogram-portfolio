@@ -1,0 +1,115 @@
+<nav-bar title="{{story.catName}}" back="{{true}}" />
+
+<view class="d">
+
+  <view class="d-head">
+    <view class="d-no num">№ {{story.no}} · {{story.catEn}}</view>
+    <view class="d-title serif">{{story.title}}</view>
+    <view class="d-by">
+      <text>{{story.author}}</text>
+      <text wx:if="{{story.city}}" class="sep">·</text>
+      <text wx:if="{{story.city}}">{{story.city}}</text>
+      <text class="sep">·</text>
+      <text>{{story.mdText}}</text>
+    </view>
+  </view>
+
+  <view class="orn">
+    <view class="orn-line"></view>
+    <view class="orn-dot"></view>
+    <view class="orn-line"></view>
+  </view>
+
+  <view class="d-body">
+    <text class="d-p" wx:for="{{paras}}" wx:key="index">{{item}}</text>
+  </view>
+
+  <view wx:if="{{media.length}}" class="d-media">
+    <block wx:for="{{media}}" wx:key="index">
+      <view wx:if="{{item.kind === 'video'}}" class="dm dm-video {{media.length > 1 ? 'dm-wide' : ''}}"
+            data-i="{{index}}" bindtap="openMedia">
+        <image class="dm-img" src="{{item.poster}}" mode="aspectFill"></image>
+        <view class="dm-veil"></view>
+        <view class="dm-play"><view class="dp"></view></view>
+        <view class="dm-badge">视频 · 轻触播放</view>
+      </view>
+
+      <view wx:else class="dm {{media.length > 1 ? 'dm-half' : ''}}"
+            data-i="{{index}}" bindtap="openMedia">
+        <image class="dm-img" src="{{item.src}}" mode="aspectFill"></image>
+        <view wx:if="{{media.length > 1}}" class="dm-num num">{{index + 1}}</view>
+      </view>
+    </block>
+  </view>
+
+  <view class="d-sign serif">— 记于 {{story.mdText}}{{story.city ? '，' + story.city : ''}}</view>
+
+  <view class="d-warm {{bump ? 'bump' : ''}}" bindtap="onWarm">
+    <view class="warm-l">
+      <view class="warm-num num">{{warmth}}</view>
+      <view class="warm-lab">人觉得暖</view>
+    </view>
+    <view class="warm-mid">
+      <view class="warm-track">
+        <view class="warm-fill" style="width:{{pct}}%"></view>
+      </view>
+      <view class="warm-tip">{{warmed ? '你也暖了它一下' : '长按或轻触，让它更暖一点'}}</view>
+    </view>
+    <view class="warm-btn {{warmed ? 'on' : ''}}">
+      <view class="flame"></view>
+    </view>
+  </view>
+
+  <view wx:if="{{collected}}" class="d-hint">
+    <view class="mini-jar"></view>
+    <text>已收进拾光罐</text>
+  </view>
+
+  <view class="d-echo">
+    <view class="echo-head">
+      <view class="sec-dot"></view>
+      <text class="echo-title serif">回声</text>
+      <text class="echo-cnt num">{{echoes.length}}</text>
+      <view class="echo-write tap" bindtap="writeEcho">写一句</view>
+    </view>
+
+    <view class="e-item" wx:for="{{echoes}}" wx:key="index">
+      <view class="e-ava serif">{{item.initial}}</view>
+      <view class="e-main">
+        <view class="e-top">
+          <text class="e-name">{{item.name}}</text>
+          <text class="e-time num">{{item.time}}</text>
+        </view>
+        <view class="e-text">{{item.text}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{!echoes.length}}" class="e-empty">
+      还没有人说话。你可以是第一个。
+    </view>
+  </view>
+
+  <view class="d-next">
+    <view class="nx" wx:if="{{prev}}" bindtap="goPrev">
+      <view class="nx-lab">← 上一条</view>
+      <view class="nx-t serif ell">{{prev.title}}</view>
+    </view>
+    <view class="nx right" wx:if="{{next}}" bindtap="goNext">
+      <view class="nx-lab">下一条 →</view>
+      <view class="nx-t serif ell">{{next.title}}</view>
+    </view>
+  </view>
+
+</view>
+
+<view class="bar">
+  <view class="bar-act {{collected ? 'on' : ''}}" bindtap="toggleCollect">
+    <view class="ico-jar {{collected ? 'on' : ''}}"></view>
+    <text>{{collected ? '已收' : '收藏'}}</text>
+  </view>
+  <view class="bar-act {{warmed ? 'on' : ''}}" bindtap="onWarm">
+    <view class="flame"></view>
+    <text>暖</text>
+  </view>
+  <button class="bar-main" open-type="share">分享这条佳事</button>
+</view>

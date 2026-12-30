@@ -1,0 +1,161 @@
+<view class="page fm has-tab">
+  <view class="stage">
+
+    <view class="fm-hd pad">
+      <view class="col">
+        <text class="fm-k">OUR HOME</text>
+        <text class="fm-t">我们家</text>
+      </view>
+      <view class="fm-sync">
+        <view class="fm-sync-dot"></view>
+        <text class="fm-sync-t">已同步 · 刚刚</text>
+      </view>
+    </view>
+
+    <!-- 家庭财务驾驶舱 -->
+    <view class="pad">
+      <view class="cp">
+        <view class="cp-glow"></view>
+        <view class="cp-top">
+          <view class="col">
+            <text class="cp-k">本月家庭支出</text>
+            <text class="cp-num num">¥{{totalText}}</text>
+          </view>
+          <view class="cp-badge">
+            <text class="cp-badge-t">{{monthTitle}}</text>
+            <text class="cp-badge-s">{{count}} 笔</text>
+          </view>
+        </view>
+        <view class="cp-share">
+          <view class="cp-row" wx:for="{{members}}" wx:key="id">
+            <image class="cp-ava" src="{{item.avatar}}" mode="aspectFill"></image>
+            <text class="cp-name">{{item.name}}</text>
+            <view class="cp-bar"><view class="cp-fill" style="width: {{item.pct}}%"></view></view>
+            <text class="cp-amt num">{{item.spentText}}</text>
+            <text class="cp-pct num">{{item.pct}}%</text>
+          </view>
+        </view>
+        <text class="cp-foot">各自记，自动汇总成一个家的账</text>
+      </view>
+
+      <!-- 成员与权限 -->
+      <view class="sec">
+        <view class="col">
+          <text class="sec-k">MEMBERS</text>
+          <text class="sec-t">成员与权限</text>
+        </view>
+        <text class="sec-more">点头像旁的角色可改</text>
+      </view>
+
+      <view class="mb-card">
+        <view class="mb {{item.role}}" wx:for="{{members}}" wx:key="id" data-id="{{item.id}}" data-role="{{item.role}}" bindtap="onRole">
+          <image class="mb-ava" src="{{item.avatar}}" mode="aspectFill"></image>
+          <view class="mb-mid">
+            <view class="row">
+              <text class="mb-n">{{item.name}}</text>
+              <text class="mb-me" wx:if="{{item.isMe}}">我</text>
+            </view>
+            <text class="mb-s">本月记了 {{item.count}} 笔 · {{item.spentText}}</text>
+          </view>
+          <view class="mb-role {{item.role}}">
+            <text>{{item.tag}}</text>
+            <view class="mb-caret" wx:if="{{item.role !== 'owner'}}"></view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 权限说明 -->
+      <view class="pm">
+        <view class="pm-i">
+          <view class="pm-dot owner"></view>
+          <view class="col">
+            <text class="pm-t">管理员</text>
+            <text class="pm-s">管成员、改预算、重置数据</text>
+          </view>
+        </view>
+        <view class="pm-i">
+          <view class="pm-dot edit"></view>
+          <view class="col">
+            <text class="pm-t">可编辑</text>
+            <text class="pm-s">能记自己的账，也能看全家</text>
+          </view>
+        </view>
+        <view class="pm-i">
+          <view class="pm-dot read"></view>
+          <view class="col">
+            <text class="pm-t">只读</text>
+            <text class="pm-s">只能看，不会误记一笔</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 邀请 -->
+      <view class="iv">
+        <view class="iv-l">
+          <text class="iv-t">把家人拉进来</text>
+          <text class="iv-s">发一张邀请，各自的记录自动汇总</text>
+        </view>
+        <button class="iv-btn" open-type="share">
+          <text>邀请家人</text>
+        </button>
+      </view>
+
+      <!-- 入口 -->
+      <view class="sec">
+        <view class="col">
+          <text class="sec-k">MANAGE</text>
+          <text class="sec-t">管理</text>
+        </view>
+      </view>
+
+      <view class="mn-list">
+        <view class="mn-i tap" bindtap="goBooks">
+          <view class="mn-ico ico-books"></view>
+          <view class="mn-mid">
+            <text class="mn-t">账本与周期账</text>
+            <text class="mn-s">装修 / 旅行 / 房租与工资的自动流水</text>
+          </view>
+          <view class="mn-caret"></view>
+        </view>
+        <view class="mn-i tap" bindtap="goBudget">
+          <view class="mn-ico ico-budget"></view>
+          <view class="mn-mid">
+            <text class="mn-t">月度预算</text>
+            <text class="mn-s">总额与分类额度，超支会轻轻提醒</text>
+          </view>
+          <view class="mn-caret"></view>
+        </view>
+        <view class="mn-i tap" bindtap="exportCsv">
+          <view class="mn-ico ico-export"></view>
+          <view class="mn-mid">
+            <text class="mn-t">导出本月账单</text>
+            <text class="mn-s">CSV 文本，可直接粘进 Excel</text>
+          </view>
+          <view class="mn-caret"></view>
+        </view>
+        <view class="mn-i tap" bindtap="resetDemo">
+          <view class="mn-ico ico-reset"></view>
+          <view class="mn-mid">
+            <text class="mn-t">重置演示数据</text>
+            <text class="mn-s">回到最初的两笔种子与六个月记录</text>
+          </view>
+          <view class="mn-caret"></view>
+        </view>
+        <view class="mn-i tap" bindtap="about">
+          <view class="mn-ico ico-about"></view>
+          <view class="mn-mid">
+            <text class="mn-t">关于合记</text>
+            <text class="mn-s">演示数据都在本机，换设备导入即可</text>
+          </view>
+          <view class="mn-caret"></view>
+        </view>
+      </view>
+
+      <view class="fm-foot">
+        <text class="fm-foot-t">合记 HOMEBOOK · 一家人，一本账</text>
+      </view>
+    </view>
+  </view>
+
+  <fast-add />
+</view>

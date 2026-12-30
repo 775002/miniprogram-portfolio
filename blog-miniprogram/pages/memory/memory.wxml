@@ -1,0 +1,69 @@
+<view class="page {{theme === 'dark' ? 'dark' : ''}} mm">
+
+  <view class="mm-sparks">
+    <view class="sp s1"></view>
+    <view class="sp s2"></view>
+    <view class="sp s3"></view>
+    <view class="sp s4"></view>
+    <view class="sp s5"></view>
+    <view class="sp s6"></view>
+  </view>
+
+  <view class="mm-hd pad">
+    <text class="mm-t serif">旧时光</text>
+    <text class="mm-s">一共 {{total}} 段，随手翻一张 · 轻触卡片也能换</text>
+  </view>
+
+  <view class="mm-stage">
+    <view class="mm-card {{cardIn ? 'in' : ''}}" bindtap="shuffle">
+      <image wx:if="{{cur.img}}" class="mm-img" src="{{cur.img}}" mode="aspectFill"></image>
+      <view wx:else class="mm-quote-bg">
+        <text class="mm-q serif">“</text>
+        <view class="mm-quote-line"></view>
+      </view>
+      <view wx:if="{{cur.img}}" class="mm-veil"></view>
+
+      <view class="mm-body {{cur.img ? 'on-img' : ''}}">
+        <view class="mm-meta">
+          <text class="mm-date num">{{cur.dateText}}</text>
+          <text class="mm-mood">{{cur.mood}}</text>
+        </view>
+        <text class="mm-title serif">{{cur.title}}</text>
+        <text class="mm-text">{{cur.text}}</text>
+      </view>
+
+      <view class="mm-tape"></view>
+    </view>
+  </view>
+
+  <view class="mm-ops">
+    <view class="mm-btn tap" bindtap="shuffle">
+      <view class="mm-shuffle"></view>
+      <text>再摇一张</text>
+    </view>
+  </view>
+
+  <view class="mm-wall pad">
+    <view class="mm-wall-h">
+      <text class="mm-wall-t serif">全部记忆</text>
+      <text class="mm-wall-n num">{{total}} 条</text>
+    </view>
+    <view class="mm-grid">
+      <view
+        wx:for="{{list}}"
+        wx:key="id"
+        class="mm-mini {{item.id === cur.id ? 'on' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="pick"
+      >
+        <text class="mm-mini-d num">{{item.dateText}}</text>
+        <text class="mm-mini-t serif clamp2">{{item.title}}</text>
+        <text class="mm-mini-x clamp3">{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="mm-end">
+    <text class="serif">这些都是真的发生过的小事。</text>
+  </view>
+</view>

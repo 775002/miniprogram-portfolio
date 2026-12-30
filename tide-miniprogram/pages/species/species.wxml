@@ -1,0 +1,117 @@
+<view class="page pg-species">
+  <tide-bg />
+
+  <view class="wrap sub" wx:if="{{!loading && sp}}">
+    <view class="sp-hero glass">
+      <image class="sp-hero-img" src="{{sp.img}}" mode="aspectFill"></image>
+      <view class="sp-hero-shade"></view>
+      <view class="sp-hero-top">
+        <text class="tag sp-hero-tag">{{sp.catLabel}}</text>
+        <text class="tag sp-hero-tag">{{sp.zone}}</text>
+        <view class="sp-hero-state {{sp.seen ? 'seen' : ''}}" wx:if="{{sp.seen}}">
+          <view class="sp-hero-dot"></view>
+          <text>已遇见</text>
+        </view>
+        <view class="sp-hero-state wish" wx:if="{{!sp.seen && sp.wish}}">
+          <view class="sp-hero-dot"></view>
+          <text>想遇见</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="title-card glass">
+      <text class="sp-name serif">{{sp.name}}</text>
+      <view class="sp-sub">
+        <text class="sp-alias">{{sp.alias}}</text>
+        <text class="dot-sep"></text>
+        <text class="sp-latin">{{sp.latin}}</text>
+      </view>
+      <view class="sp-tags">
+        <text class="tag tag-sea">{{sp.habitat}}</text>
+        <text class="tag">{{sp.season}}</text>
+        <text class="tag tag-coral" wx:if="{{sp.protect}}">保护物种 · 不采集</text>
+        <text class="tag" wx:if="{{!sp.protect}}">{{sp.use === '观察' ? '观察后放回' : (sp.use === '不采集' ? '不采集' : '可食 · 按当地规定')}}</text>
+      </view>
+    </view>
+
+    <view class="info-strip glass">
+      <view class="info-c">
+        <text class="info-k">住哪儿</text>
+        <text class="info-v">{{sp.habitat}}</text>
+      </view>
+      <view class="info-div"></view>
+      <view class="info-c">
+        <text class="info-k">常见季节</text>
+        <text class="info-v">{{sp.season}}</text>
+      </view>
+      <view class="info-div"></view>
+      <view class="info-c">
+        <text class="info-k">潮位带</text>
+        <text class="info-v">{{sp.zone}}</text>
+      </view>
+    </view>
+
+    <view class="pts-card glass">
+      <view class="card-head">
+        <text class="card-title">认出它的三个要点</text>
+        <text class="card-note">在滩上先看这三点</text>
+      </view>
+      <view class="pt" wx:for="{{sp.points}}" wx:key="*this">
+        <text class="pt-n serif num">0{{index + 1}}</text>
+        <text class="pt-t">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="note-card glass">
+      <view class="note-bar"></view>
+      <text class="note-k">在潮间带</text>
+      <text class="note-t">{{sp.note}}</text>
+    </view>
+
+    <view class="section-head">
+      <text class="section-title">我的遇见</text>
+      <text class="section-more">{{sp.records.length}} 篇手账</text>
+    </view>
+    <view wx:if="{{sp.records.length}}">
+      <view class="rec glass" wx:for="{{sp.records}}" wx:key="id" data-id="{{item.id}}" bindtap="goLog">
+        <image class="rec-img" src="{{item.sceneImg}}" mode="aspectFill"></image>
+        <view class="rec-body">
+          <text class="rec-date">{{item.dateLabel}} · {{item.weekday}} · {{item.spotShort}}</text>
+          <text class="rec-title serif">{{item.title}}</text>
+          <text class="rec-meta">{{item.typeName}} · {{item.durationText}}</text>
+        </view>
+        <view class="rec-seal seal">{{item.mood}}</view>
+      </view>
+    </view>
+    <view class="rec-empty glass" wx:if="{{!sp.records.length}}">
+      <text class="rec-empty-t">手账里还没有它。</text>
+      <text class="rec-empty-s">下次退潮留意 {{sp.zone}}，遇见后记一笔，它就会出现在“我的海篓”里。</text>
+    </view>
+
+    <view class="foot-note">图鉴提示只作观察参考 · 保护物种与幼体请勿采集</view>
+  </view>
+
+  <view class="wrap sub" wx:if="{{loading}}">
+    <view class="sk-hero skeleton"></view>
+    <view class="sk-title skeleton"></view>
+    <view class="sk-card skeleton"></view>
+  </view>
+
+  <view class="wrap sub" wx:if="{{!loading && missing}}">
+    <view class="empty">
+      <view class="empty-orb"></view>
+      <text class="empty-title">图鉴里没有这一页</text>
+      <text class="empty-text">可能链接里的编号不对</text>
+      <view class="btn btn-soft empty-btn" bindtap="back">回到图鉴</view>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="sp-bar glass-strong" wx:if="{{!loading && sp}}">
+    <view class="sp-wish {{sp.wish ? 'on' : ''}}" bindtap="toggleWish">
+      <view class="wish-dot"></view>
+      <text>{{sp.wish ? '已放进想遇见' : '想去遇见'}}</text>
+    </view>
+    <view class="btn sp-act" bindtap="goEdit">记一笔遇见</view>
+  </view>
+</view>

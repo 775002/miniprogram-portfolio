@@ -1,0 +1,96 @@
+:host { display: block; }
+
+.cl { padding-top: 8rpx; }
+
+.cl-empty {
+  padding: 60rpx 0;
+  text-align: center;
+  font-size: 25rpx;
+  color: var(--ink-3);
+}
+
+.cl-item {
+  display: flex;
+  flex-direction: row;
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid var(--line);
+  animation: riseFast 0.32s ease both;
+}
+
+.cl-ava {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+  color: #FFF8F1;
+  font-size: 26rpx;
+  line-height: 68rpx;
+  text-align: center;
+  opacity: 0.92;
+}
+
+.cl-body { flex: 1; min-width: 0; }
+
+.cl-top {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 6rpx;
+}
+
+.cl-name {
+  font-size: 25rpx;
+  color: var(--ink);
+  margin-right: 10rpx;
+}
+
+.cl-me {
+  font-size: 18rpx;
+  padding: 0 10rpx;
+  border-radius: 6rpx;
+  color: var(--accent);
+  background: var(--soft);
+  margin-right: 10rpx;
+  line-height: 1.6;
+}
+
+.cl-time {
+  font-size: 21rpx;
+  color: var(--ink-3);
+  margin-left: auto;
+}
+
+.cl-text {
+  display: block;
+  font-size: 26rpx;
+  line-height: 1.72;
+  color: var(--ink-2);
+}
+
+.cl-ops {
+  margin-top: 8rpx;
+}
+
+.cl-del {
+  font-size: 21rpx;
+  color: var(--ink-3);
+}
+
+/* ================= 视觉升级 v2 ================= */
+
+.cl-item {
+  padding: 30rpx 0;
+}
+
+.cl-ava {
+  box-shadow: 0 0 0 3rpx var(--paper), 0 0 0 4rpx rgba(192, 90, 52, 0.16);
+}
+
+.cl-name {
+  letter-spacing: 0.5rpx;
+}
+
+.cl-text {
+  line-height: 1.8;
+}

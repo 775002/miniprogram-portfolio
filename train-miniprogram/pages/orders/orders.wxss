@@ -1,0 +1,188 @@
+.page {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ================= 筛选 ================= */
+.filters {
+  display: flex;
+  gap: 16rpx;
+  padding: 22rpx 26rpx;
+  background: #fff;
+  box-shadow: 0 2rpx 10rpx rgba(14, 42, 79, 0.04);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.f-item {
+  height: 60rpx;
+  line-height: 60rpx;
+  padding: 0 28rpx;
+  border-radius: 30rpx;
+  font-size: 25rpx;
+  color: var(--ink-2);
+  background: #F3F6FA;
+  transition: all 0.2s ease;
+}
+
+.f-item.on {
+  background: var(--blue);
+  color: #fff;
+  font-weight: 500;
+  box-shadow: 0 6rpx 16rpx rgba(46, 107, 230, 0.24);
+}
+
+/* ================= 订单卡 ================= */
+.list {
+  margin: 20rpx 26rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.ord {
+  background: #fff;
+  border-radius: 26rpx;
+  padding: 26rpx 28rpx 22rpx;
+  box-shadow: 0 8rpx 24rpx rgba(14, 42, 79, 0.055);
+  transition: transform 0.16s ease;
+}
+
+.ord:active {
+  transform: scale(0.986);
+}
+
+.od-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.od-left {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+}
+
+.od-code {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.od-date {
+  font-size: 20rpx;
+  color: var(--ink-3);
+}
+
+.od-status {
+  font-size: 19rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 16rpx;
+}
+
+.od-status.ok { color: var(--blue); background: var(--blue-soft); }
+.od-status.mute { color: var(--ink-3); background: #F1F4F8; }
+.od-status.warn { color: var(--orange); background: var(--orange-soft); }
+
+.od-main {
+  margin-top: 16rpx;
+}
+
+.od-route {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.od-city {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.od-arrow {
+  font-size: 24rpx;
+  color: var(--ink-3);
+}
+
+.od-time {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: var(--ink-3);
+}
+
+.od-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F3F6FA;
+}
+
+.od-no {
+  font-size: 19rpx;
+  color: #A9B5C5;
+  letter-spacing: 0.3rpx;
+}
+
+.od-right {
+  display: flex;
+  align-items: baseline;
+  gap: 14rpx;
+}
+
+.od-count {
+  font-size: 20rpx;
+  color: var(--ink-3);
+}
+
+.od-price {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ================= 空状态 ================= */
+.empty-wrap {
+  padding: 70rpx 50rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.empty-img {
+  width: 350rpx;
+  height: 350rpx;
+  opacity: 0.92;
+}
+
+.empty-t {
+  margin-top: 4rpx;
+  font-size: 29rpx;
+  font-weight: 600;
+}
+
+.empty-s {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+
+.empty-btn {
+  margin-top: 26rpx;
+  width: 240rpx;
+  height: 78rpx;
+  border-radius: 39rpx;
+  background: linear-gradient(100deg, #2E6BE6, #1B4FBF);
+  color: #fff;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10rpx 24rpx rgba(46, 107, 230, 0.24);
+}

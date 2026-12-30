@@ -1,0 +1,117 @@
+<view class="page ar">
+  <view class="stage" wx:if="{{art}}">
+    <!-- 大图 -->
+    <view class="ar-hero" style="background: {{art.sceneBg}}">
+      <view class="ar-art {{alive ? 'alive' : ''}}">
+        <image wx:if="{{art.img}}" class="ar-img" src="{{art.img}}" mode="aspectFill"></image>
+        <view wx:else class="ar-img ar-grad" style="background: linear-gradient(140deg, {{art.colors[0]}}, {{art.colors[1]}} 55%, {{art.colors[2]}})"></view>
+
+        <!-- 锁 -->
+        <view wx:if="{{locked && !unlocked}}" class="ar-mask">
+          <view class="ar-mask-in col center">
+            <view class="ar-lock-ico"><view class="ar-lock-shackle"></view><view class="ar-lock-body"></view></view>
+            <text class="ar-mask-t">这幅画有一把情感锁</text>
+            <text class="ar-mask-s">输入只有作者知道的词，才能看到它的全彩动态版</text>
+          </view>
+        </view>
+
+        <!-- 活起来时的光点 -->
+        <view wx:if="{{alive}}" class="ar-sparks">
+          <view class="ar-sp sp1"></view>
+          <view class="ar-sp sp2"></view>
+          <view class="ar-sp sp3"></view>
+          <view class="ar-sp sp4"></view>
+          <view class="ar-sp sp5"></view>
+          <view class="ar-sp sp6"></view>
+        </view>
+
+        <view class="ar-chip row">
+          <text class="ar-chip-t">{{art.sceneName}}</text>
+          <text class="ar-chip-dot">·</text>
+          <text class="ar-chip-t">{{art.date}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="pad ar-body">
+      <!-- 标题 -->
+      <view class="ar-hd row between">
+        <view class="col grow">
+          <text class="ar-title">{{art.title}}</text>
+          <text class="ar-by">{{art.author}} · {{art.tag}}</text>
+        </view>
+        <view class="ar-like tap {{art.liked ? 'on' : ''}}" bindtap="like">
+          <text class="ar-like-ico">{{art.liked ? '♥' : '♡'}}</text>
+          <text class="ar-like-n num">{{art.likes}}</text>
+        </view>
+      </view>
+
+      <!-- 寄语卡 -->
+      <view class="glass ar-say">
+        <text class="ar-say-k">画作寄语</text>
+        <text class="ar-say-t">{{art.quote}}</text>
+        <view class="ar-colors row">
+          <view wx:for="{{art.colors}}" wx:key="*this" class="ar-color" style="background: {{item}}"></view>
+          <view class="grow"></view>
+          <view class="tag {{art.mood === 'joy' ? 'amber' : (art.mood === 'tired' ? 'mint' : (art.mood === 'miss' ? 'violet' : ''))}}">{{art.moodName}}</view>
+        </view>
+      </view>
+
+      <!-- 密钥 -->
+      <view wx:if="{{locked}}" class="glass ar-key {{unlocked ? 'ok' : ''}} {{keyErr ? 'err' : ''}}">
+        <view class="row between">
+          <text class="ar-key-t">{{unlocked ? '✦ 情感密钥已解开' : '猜猜这幅画的密钥'}}</text>
+          <text class="ar-key-hint">{{unlocked ? '全彩动态版已打开' : '提示：和它的心情有关'}}</text>
+        </view>
+        <view wx:if="{{!unlocked}}" class="ar-key-row row">
+          <input
+            class="ar-key-in grow"
+            value="{{guess}}"
+            maxlength="10"
+            placeholder="输入情感密钥"
+            placeholder-class="ar-ph"
+            bindinput="onGuess"
+            bindconfirm="unlock"
+            confirm-type="done"
+          />
+          <view class="btn btn-main sm-btn tap ar-key-btn" bindtap="unlock">解开</view>
+        </view>
+        <view wx:else class="ar-key-ok">✦ 你找到了它的心情，接下来的颜色会自己动起来。</view>
+        <view wx:if="{{keyErr}}" class="ar-key-err">不太对，再想想——它和这幅画的心情有关。</view>
+      </view>
+
+      <!-- 操作 -->
+      <view class="ar-acts row">
+        <view class="btn btn-ghost ar-act tap" bindtap="toggleAlive">{{alive ? '让它安静' : '让画活起来'}}</view>
+        <button class="btn btn-ghost ar-act share-btn tap" open-type="share">分享给朋友</button>
+      </view>
+      <view wx:if="{{art.mine}}" class="ar-del tap" bindtap="remove">从我的画廊移除这幅画</view>
+
+      <!-- 相关 -->
+      <view wx:if="{{related.length}}" class="sec">
+        <view class="col">
+          <text class="sec-k">MORE WEATHER</text>
+          <text class="sec-t">同一片天气</text>
+        </view>
+      </view>
+    </view>
+
+    <scroll-view wx:if="{{related.length}}" scroll-x class="ar-rel" enhanced show-scrollbar="{{false}}">
+      <view class="ar-rel-row">
+        <view wx:for="{{related}}" wx:key="id" class="rel-card tap" data-id="{{item.id}}" bindtap="openRel">
+          <view class="rel-pic" style="background: {{item.sceneBg}}">
+            <image class="rel-img" src="{{item.img}}" mode="aspectFill"></image>
+          </view>
+          <text class="rel-t ellipsis">{{item.title}}</text>
+          <text class="rel-a ellipsis">{{item.author}} · {{item.moodName}}</text>
+        </view>
+      </view>
+    </scroll-view>
+    <view style="height: 60rpx"></view>
+  </view>
+
+  <view wx:if="{{loading}}" class="pad" style="padding-top: 120rpx">
+    <view class="sk" style="height: 640rpx; border-radius: 44rpx"></view>
+    <view class="sk" style="height: 180rpx; margin-top: 30rpx"></view>
+  </view>
+</view>

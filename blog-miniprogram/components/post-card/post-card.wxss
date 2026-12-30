@@ -1,0 +1,197 @@
+:host {
+  display: block;
+}
+
+.pc {
+  display: flex;
+  flex-direction: row;
+  padding: 34rpx 0 32rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.pc-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 28rpx;
+}
+
+.pc-top {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 14rpx;
+}
+
+.pc-cat {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-right: auto;
+}
+
+.pc-cat-dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+  box-shadow: 0 0 0 4rpx rgba(0, 0, 0, 0.03);
+}
+
+.pc-cat-t {
+  font-size: 20rpx;
+  letter-spacing: 2rpx;
+}
+
+.pc-date {
+  font-size: 20rpx;
+  letter-spacing: 0.5rpx;
+  color: var(--ink-3);
+}
+
+.pc-title {
+  font-size: 34rpx;
+  line-height: 1.46;
+  font-weight: 600;
+  letter-spacing: 0.2rpx;
+  color: var(--ink);
+  margin-bottom: 12rpx;
+}
+
+.pc-sum {
+  font-size: 24rpx;
+  line-height: 1.66;
+  color: var(--ink-2);
+  margin-bottom: 18rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.hl {
+  color: var(--accent);
+  background: var(--soft);
+  border-radius: 4rpx;
+  padding: 0 2rpx;
+}
+
+.pc-foot {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.pc-meta {
+  font-size: 20rpx;
+  letter-spacing: 0.5rpx;
+  color: var(--ink-3);
+  margin-right: auto;
+}
+
+.pc-likes {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.pc-like-n {
+  font-size: 20rpx;
+  color: var(--ink-3);
+  margin-left: 12rpx;
+}
+
+/* CSS 绘制的小心形 */
+.pc-heart {
+  width: 18rpx;
+  height: 18rpx;
+  position: relative;
+  transform: rotate(-45deg);
+  background: var(--ink-3);
+  border-radius: 0 0 4rpx 4rpx;
+  opacity: 0.7;
+}
+
+.pc-heart::before,
+.pc-heart::after {
+  content: "";
+  position: absolute;
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.pc-heart::before {
+  top: -9rpx;
+  left: 0;
+}
+
+.pc-heart::after {
+  top: 0;
+  left: 9rpx;
+}
+
+.pc-heart.on {
+  background: var(--accent);
+  opacity: 1;
+  box-shadow: 0 0 12rpx rgba(192, 90, 52, 0.4);
+}
+
+.pc-cover {
+  position: relative;
+  width: 176rpx;
+  height: 176rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  flex-shrink: 0;
+  align-self: center;
+  box-shadow: 0 8rpx 22rpx rgba(70, 46, 18, 0.16);
+}
+
+.pc-cover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 20rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.1) 60%);
+  pointer-events: none;
+}
+
+.pc-cover-img {
+  width: 100%;
+  height: 100%;
+}
+
+.pc-cover-glow {
+  position: absolute;
+  top: -50rpx;
+  right: -50rpx;
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0));
+}
+
+.pc-glyph {
+  position: absolute;
+  left: 16rpx;
+  bottom: 2rpx;
+  font-size: 104rpx;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.92);
+  opacity: 0.9;
+}
+
+.pc-cover-rule {
+  position: absolute;
+  left: 20rpx;
+  top: 26rpx;
+  width: 40rpx;
+  height: 3rpx;
+  border-radius: 4rpx;
+  background: rgba(255, 255, 255, 0.6);
+}

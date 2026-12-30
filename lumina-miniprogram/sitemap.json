@@ -1,0 +1,6 @@
+{
+  "desc": "灵画 · 站点地图",
+  "rules": [
+    { "action": "allow", "page": "*" }
+  ]
+}

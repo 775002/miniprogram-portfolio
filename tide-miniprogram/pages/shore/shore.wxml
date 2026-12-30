@@ -1,0 +1,227 @@
+<view class="page pg-shore">
+  <tide-bg />
+
+  <view class="wrap" wx:if="{{!loading && spot}}">
+    <view class="page-head">
+      <text class="kicker">SHORE · 潮间带出行</text>
+      <text class="h1">赶海</text>
+      <text class="lede">先去对的时间，再去对的地方。今天的潮水，只在这段时间把滩涂让出来。</text>
+    </view>
+
+    <!-- 海岸示意图 -->
+    <view class="map-card glass">
+      <image class="map-img" src="/images/map/coast.png" mode="aspectFill"></image>
+      <view class="map-tag glass-strong">厦门岛 · 潮间带示意</view>
+      <view class="pin {{spotIdx === index ? 'on' : ''}}" wx:for="{{spots}}" wx:key="id" style="left:{{item.pos.x}}%;top:{{item.pos.y}}%" data-i="{{index}}" catchtap="pickSpot">
+        <view class="pin-dot"></view>
+        <view class="pin-label" wx:if="{{spotIdx === index}}">{{item.short}}</view>
+      </view>
+      <text class="map-note">示意图 · 非导航</text>
+    </view>
+
+    <!-- 地点横选 -->
+    <scroll-view scroll-x class="spot-scroll" enhanced show-scrollbar="{{false}}">
+      <view class="spot-scroll-in">
+        <view class="spot-chip {{spotIdx === index ? 'on' : ''}}" wx:for="{{spots}}" wx:key="id" data-i="{{index}}" bindtap="pickSpot">
+          <text class="spot-chip-name">{{item.short}}</text>
+          <text class="spot-chip-n num">{{item.index}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 当前地点 -->
+    <view class="spot-card glass">
+      <view class="spot-head">
+        <view class="spot-head-l">
+          <view class="spot-tags">
+            <text class="tag tag-sea">{{spot.type}}</text>
+            <text class="tag">{{spot.area}}</text>
+          </view>
+          <text class="spot-name serif">{{spot.name}}</text>
+        </view>
+        <view class="spot-gauge" style="background: conic-gradient(#0E7C86 0% {{spot.index}}%, rgba(6,38,46,0.08) {{spot.index}}% 100%)">
+          <view class="spot-gauge-hole">
+            <text class="spot-gauge-n serif num">{{spot.index}}</text>
+            <text class="spot-gauge-u">指数</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="spot-meta">
+        <view class="spot-meta-c">
+          <text class="spot-meta-k">距离</text>
+          <text class="spot-meta-v">{{spot.distance}}</text>
+        </view>
+        <view class="spot-meta-c">
+          <text class="spot-meta-k">怎么去</text>
+          <text class="spot-meta-v">{{spot.travel}}</text>
+        </view>
+        <view class="spot-meta-c">
+          <text class="spot-meta-k">最佳时机</text>
+          <text class="spot-meta-v">{{spot.best}}</text>
+        </view>
+      </view>
+
+      <view class="spot-win">
+        <view class="spot-win-l">
+          <text class="spot-win-k">今日退潮窗口</text>
+          <text class="spot-win-v serif num">{{spot.windowText}}</text>
+        </view>
+        <text class="spot-win-tag">{{spot.indexText}}</text>
+      </view>
+
+      <view class="spot-species">
+        <text class="spot-species-k">这里常见</text>
+        <view class="spot-species-row">
+          <view class="spot-sp" wx:for="{{spot.speciesObjs}}" wx:key="id">
+            <image class="spot-sp-img" src="{{item.img}}" mode="aspectFill"></image>
+            <text class="spot-sp-name">{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="spot-risk">
+        <view class="risk-dot"></view>
+        <text>{{spot.risk}}</text>
+      </view>
+      <text class="spot-note">{{spot.note}}</text>
+
+      <view class="btn spot-btn" wx:if="{{!session}}" bindtap="openPrep">开始赶海 · 开始计时</view>
+      <view class="spot-hint" wx:if="{{!session}}">出发前先在下面把清单对一遍</view>
+    </view>
+
+    <!-- 正在赶海 -->
+    <view class="session glass-deep" wx:if="{{session}}">
+      <view class="sess-caustic"></view>
+      <view class="sess-top">
+        <view class="sess-live">
+          <view class="sess-dot"></view>
+          <text>正在赶海</text>
+        </view>
+        <text class="sess-spot">{{session.short}}</text>
+      </view>
+      <text class="sess-time serif num">{{elapsedText}}</text>
+      <text class="sess-note">看着潮水，涨潮前 30 分钟离开礁石。结束时顺手写一篇手账。</text>
+      <view class="btn sess-btn" bindtap="endSession">结束并写手账</view>
+    </view>
+
+    <!-- 今日潮时 -->
+    <view class="tide-card glass">
+      <view class="card-head">
+        <text class="card-title">今天的潮时</text>
+        <text class="card-note">{{shore.dateLine}} · 现在 {{shore.nowHour}} 时</text>
+      </view>
+      <view class="tl">
+        <view class="tl-bar">
+          <view class="tl-window" style="left:{{shore.window.startPct}}%;width:{{shore.window.endPct - shore.window.startPct}}%"></view>
+          <view class="tl-now" style="left:{{shore.nowPct}}%"></view>
+        </view>
+        <view class="tl-ticks">
+          <text>00</text>
+          <text>06</text>
+          <text>12</text>
+          <text>18</text>
+          <text>24</text>
+        </view>
+      </view>
+      <view class="tide-events">
+        <view class="tide-ev {{item.type === 'low' ? 'low' : 'high'}} {{item.key === shore.window.lowKey ? 'on' : ''}}" wx:for="{{shore.info.events}}" wx:key="key">
+          <text class="te-name">{{item.name}}</text>
+          <text class="te-time serif num">{{item.time}}</text>
+          <text class="te-h num">{{item.heightText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 行前清单 -->
+    <view class="gear-card glass">
+      <view class="card-head">
+        <text class="card-title">行前清单</text>
+        <text class="card-note"><text class="num">{{shore.gearDone}}</text> / {{shore.gearTotal}} 件</text>
+      </view>
+      <view class="gear-bar">
+        <view class="gear-bar-in" style="width: {{shore.gearDone / shore.gearTotal * 100}}%"></view>
+      </view>
+      <view class="gear-list">
+        <view class="gear-item {{item.on ? 'on' : ''}}" wx:for="{{shore.gear}}" wx:key="id" data-id="{{item.id}}" bindtap="toggleGear">
+          <view class="gear-box"><view class="gear-tick"></view></view>
+          <view class="gear-body">
+            <text class="gear-name">{{item.name}}</text>
+            <text class="gear-hint">{{item.hint}}</text>
+          </view>
+          <text class="gear-state">{{item.on ? '带了' : '还没'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 安全 -->
+    <view class="tips-card glass-deep">
+      <view class="tips-caustic"></view>
+      <text class="tips-title serif">潮水不等人</text>
+      <text class="tips-sub">三条每次出发前都要默念的事</text>
+      <view class="tips-list">
+        <view class="tips-item" wx:for="{{shore.tips}}" wx:key="*this">
+          <text class="tips-n serif num">0{{index + 1}}</text>
+          <text class="tips-t">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="foot-note">潮汐时间为演示模型推算 · 下滩前请再看一眼当地潮汐表与预警</view>
+  </view>
+
+  <!-- 骨架 -->
+  <view class="wrap" wx:if="{{loading}}">
+    <view class="sk-title skeleton"></view>
+    <view class="sk-map skeleton"></view>
+    <view class="sk-card skeleton"></view>
+    <view class="sk-card skeleton"></view>
+  </view>
+
+  <!-- 行前确认 -->
+  <view class="mask" wx:if="{{sheet === 'prep'}}" bindtap="closeSheet">
+    <view class="sheet prep-sheet" catchtap="noop">
+      <view class="sheet-grip"></view>
+      <text class="sheet-title">行前确认</text>
+      <text class="sheet-note">{{spot.name}} · {{shore.dateLine}}</text>
+
+      <view class="prep-grid">
+        <view class="prep-cell">
+          <text class="prep-k">退潮窗口</text>
+          <text class="prep-v num">{{shore.windowText}}</text>
+        </view>
+        <view class="prep-cell">
+          <text class="prep-k">赶海指数</text>
+          <text class="prep-v num">{{spot.index}} · {{spot.indexText}}</text>
+        </view>
+        <view class="prep-cell">
+          <text class="prep-k">天气</text>
+          <text class="prep-v">{{shore.weather}}</text>
+        </view>
+        <view class="prep-cell">
+          <text class="prep-k">水温 / 清单</text>
+          <text class="prep-v num">{{shore.water}} · {{shore.gearDone}}/{{shore.gearTotal}}</text>
+        </view>
+      </view>
+
+      <view class="prep-warn" wx:if="{{!shore.gearReady}}">
+        <view class="prep-warn-dot"></view>
+        <text>清单还差 {{shore.gearTotal - shore.gearDone}} 件，现在出发也请格外小心。</text>
+      </view>
+      <view class="prep-ok" wx:if="{{shore.gearReady}}">
+        <view class="prep-warn-dot"></view>
+        <text>清单齐了。到滩上先看退路，再低头找东西。</text>
+      </view>
+
+      <view class="prep-risk">
+        <text class="prep-risk-k">这个地点的风险</text>
+        <text class="prep-risk-v">{{spot.risk}}</text>
+      </view>
+
+      <view class="prep-btns">
+        <view class="btn btn-soft prep-btn" bindtap="closeSheet">再检查一下</view>
+        <view class="btn prep-btn" bindtap="confirmStart">开始赶海</view>
+      </view>
+    </view>
+  </view>
+</view>

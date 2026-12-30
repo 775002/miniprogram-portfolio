@@ -1,0 +1,162 @@
+<wxs module="u">
+module.exports.has = function (arr, v) {
+  if (!arr) return false;
+  for (var i = 0; i < arr.length; i++) {
+    if (arr[i] === v) return true;
+  }
+  return false;
+};
+</wxs>
+
+<view class="page guest-page">
+  <view class="nav" style="padding-top:{{statusBarHeight}}px">
+    <view class="nav-inner">
+      <text class="nav-en">RSVP</text>
+      <text class="nav-cn">宾客信息</text>
+    </view>
+  </view>
+
+  <!-- 引言 -->
+  <view class="intro">
+    <text class="intro-t serif">期待 与你 相见</text>
+    <text class="intro-s">填写下面的信息，让我们为你留一个位置。</text>
+    <text class="intro-s">也欢迎留下一句祝福。</text>
+  </view>
+
+  <!-- 表单 -->
+  <view class="form-card">
+    <view class="f-row">
+      <text class="f-label">称 呼 <text class="req">*</text></text>
+      <input
+        class="f-input {{errors.name ? 'err' : ''}}"
+        value="{{form.name}}"
+        placeholder="请输入您的姓名"
+        placeholder-class="ph"
+        maxlength="12"
+        bindinput="onName"
+      />
+      <text class="f-err" wx:if="{{errors.name}}">{{errors.name}}</text>
+    </view>
+
+    <view class="f-row">
+      <text class="f-label">手 机 <text class="req">*</text></text>
+      <input
+        class="f-input {{errors.phone ? 'err' : ''}}"
+        value="{{form.phone}}"
+        type="number"
+        placeholder="用于接收婚礼提醒"
+        placeholder-class="ph"
+        maxlength="11"
+        bindinput="onPhone"
+      />
+      <text class="f-err" wx:if="{{errors.phone}}">{{errors.phone}}</text>
+    </view>
+
+    <view class="f-row">
+      <text class="f-label">出 席</text>
+      <view class="seg">
+        <view class="seg-item {{form.attend === 'yes' ? 'on' : ''}}" data-v="yes" bindtap="onAttend">欣然赴约</view>
+        <view class="seg-item {{form.attend === 'maybe' ? 'on' : ''}}" data-v="maybe" bindtap="onAttend">尽量赶来</view>
+        <view class="seg-item {{form.attend === 'no' ? 'on' : ''}}" data-v="no" bindtap="onAttend">遗憾缺席</view>
+      </view>
+    </view>
+
+    <view class="f-row" wx:if="{{form.attend !== 'no'}}">
+      <text class="f-label">人 数</text>
+      <view class="stepper-row">
+        <view class="stepper">
+          <view class="st-btn {{form.guests <= 1 ? 'dim' : ''}}" bindtap="minusGuest">−</view>
+          <text class="st-num serif">{{form.guests}}</text>
+          <view class="st-btn {{form.guests >= 8 ? 'dim' : ''}}" bindtap="plusGuest">＋</view>
+        </view>
+        <text class="st-hint">含本人，最多 8 人</text>
+      </view>
+    </view>
+
+    <view class="f-row col" wx:if="{{form.attend !== 'no'}}">
+      <text class="f-label">忌 口</text>
+      <view class="chips">
+        <view
+          class="chip {{u.has(form.diet, item) ? 'on' : ''}}"
+          wx:for="{{dietOptions}}"
+          wx:key="*this"
+          data-item="{{item}}"
+          bindtap="onDiet"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <view class="f-row col">
+      <view class="wish-head">
+        <text class="f-label">祝 福</text>
+        <text class="counter">{{wishCount}} / {{wishMax}}</text>
+      </view>
+      <textarea
+        class="f-textarea"
+        value="{{form.wish}}"
+        placeholder="写下一句想对我们说的话…"
+        placeholder-class="ph"
+        maxlength="{{wishMax}}"
+        bindinput="onWish"
+        auto-height
+      ></textarea>
+    </view>
+  </view>
+
+  <!-- 提交条 -->
+  <view class="submit-bar">
+    <view class="sb-info">
+      <text class="sb-main">{{canSubmit ? '信息完整，可以提交了' : '请填写称呼与手机号'}}</text>
+      <text class="sb-sub">{{attendMap[form.attend]}}{{form.attend === 'no' ? '' : ' · ' + form.guests + ' 人'}}</text>
+    </view>
+    <view class="sb-btn {{canSubmit ? '' : 'disabled'}}" bindtap="submit">
+      {{submitting ? '提交中' : (submitted ? '更新信息' : '提交')}}
+    </view>
+  </view>
+
+  <!-- 留言墙 -->
+  <view class="wishes" id="wishes">
+    <view class="wishes-head">
+      <view class="wh-left">
+        <text class="sec-en">BLESSINGS</text>
+        <text class="sec-cn serif">祝福留言墙</text>
+      </view>
+      <view class="wh-right">
+        <text class="wc-num serif">{{wishes.length}}</text>
+        <text class="wc-cap">条祝福</text>
+      </view>
+    </view>
+
+    <view class="wish {{item.mine ? 'mine' : ''}}" wx:for="{{wishes}}" wx:key="id">
+      <view class="w-avatar">{{item.avatar}}</view>
+      <view class="w-body">
+        <view class="w-head">
+          <text class="w-name">{{item.name}}</text>
+          <text class="w-tag" wx:if="{{item.mine}}">我</text>
+          <text class="w-time">{{item.time}}</text>
+        </view>
+        <text class="w-text">{{item.text}}</text>
+        <view class="w-like {{item.liked ? 'on' : ''}}" data-id="{{item.id}}" catchtap="toggleLike">
+          <text class="like-icon">{{item.liked ? '♥' : '♡'}}</text>
+          <text class="like-num">{{item.likes}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="wishes-end">
+      <text class="we-line">— 感谢每一份心意 —</text>
+    </view>
+  </view>
+
+  <!-- 成功弹层 -->
+  <view class="success-mask" wx:if="{{showSuccess}}">
+    <view class="success-card">
+      <view class="sc-ring">
+        <view class="check l1"></view>
+        <view class="check l2"></view>
+      </view>
+      <text class="sc-t serif">提交成功</text>
+      <text class="sc-s">{{successText}}</text>
+    </view>
+  </view>
+</view>

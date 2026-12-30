@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "星驿",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "light",
+  "usingComponents": {
+    "holo-bg": "../../components/holo-bg/holo-bg",
+    "order-card": "../../components/order-card/order-card",
+    "empty-tip": "../../components/empty-tip/empty-tip"
+  }
+}

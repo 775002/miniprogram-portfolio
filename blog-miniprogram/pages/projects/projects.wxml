@@ -1,0 +1,83 @@
+<view class="page tech tp">
+
+  <canvas type="2d" id="net" class="bg-canvas"></canvas>
+  <view class="grid-bg"></view>
+  <view class="glow g1"></view>
+  <view class="glow g2"></view>
+
+  <view class="tp-in">
+    <view class="tp-hd">
+      <view class="tp-tag mono">
+        <view class="tp-tag-dot"></view>
+        <text>WORKS / {{total}}</text>
+      </view>
+      <text class="tp-title">做过的东西</text>
+      <text class="tp-sub mono">SELECTED PROJECTS · 2025 — 2026</text>
+      <view class="tp-meta">
+        <text class="tp-meta-t">每一个都能跑，代码都在手上</text>
+        <view class="tp-add tap" bindtap="goAdd">
+          <text class="tp-add-plus">+</text>
+          <text>上传作品</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="tp-list">
+      <view
+        wx:for="{{works}}"
+        wx:key="id"
+        class="wk tap rise"
+        style="animation-delay:{{index * 90}}ms"
+        data-id="{{item.id}}"
+        bindtap="goWork"
+      >
+        <view class="wk-cover" style="--c:{{item.color}}">
+          <image class="wk-img" src="{{item.cover}}" mode="aspectFill"></image>
+          <view class="wk-shade"></view>
+          <view class="wk-scan"></view>
+          <view class="wk-corner tl"></view>
+          <view class="wk-corner tr"></view>
+          <view class="wk-corner bl"></view>
+          <view class="wk-corner br"></view>
+          <text class="wk-idx mono">{{item.indexText}}</text>
+          <text class="wk-glyph serif">{{item.glyph}}</text>
+          <view class="wk-hud mono">
+            <text>{{item.year}}</text>
+            <text class="wk-hud-dot"></text>
+            <text>{{item.en}}</text>
+          </view>
+        </view>
+
+        <view class="wk-info">
+          <view class="wk-top">
+            <text class="wk-name">{{item.name}}</text>
+            <text wx:if="{{item.mine}}" class="wk-new mono">NEW</text>
+            <text class="wk-en mono">{{item.en}}</text>
+          </view>
+          <text class="wk-brief">{{item.brief}}</text>
+          <view class="wk-stack">
+            <text wx:for="{{item.stack}}" wx:for-item="s" wx:key="index" class="wk-chip mono">{{s}}</text>
+          </view>
+          <view class="wk-foot">
+            <view class="wk-more mono">
+              <text>VIEW CASE</text>
+              <view class="wk-arrow"></view>
+            </view>
+            <view class="wk-metrics">
+              <view wx:for="{{item.metrics}}" wx:for-item="m" wx:key="index" class="wm">
+                <text class="wm-v num">{{m.v}}</text>
+                <text class="wm-k">{{m.k}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="tp-foot">
+      <view class="tp-foot-line"></view>
+      <text class="tp-foot-t mono">NEXT · 正在做第四个</text>
+      <view class="tp-foot-line"></view>
+    </view>
+  </view>
+</view>

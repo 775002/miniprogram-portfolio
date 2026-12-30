@@ -1,0 +1,187 @@
+<view class="page dt">
+  <view class="stage" wx:if="{{!loading && !missing}}">
+    <!-- 首屏大图 -->
+    <view class="dt-gallery">
+      <view class="dt-stage" bindtouchstart="gStart" bindtouchmove="gMove" bindtouchend="gEnd" bindtouchcancel="gEnd">
+        <image class="dt-photo" src="{{gallery[gi]}}" mode="aspectFill"
+          style="transform: translate3d({{tx}}px, {{ty}}px, 0) scale({{scale}})"
+          bindtap="tapZoom" />
+      </view>
+      <view class="dt-glow"></view>
+      <view class="dt-stamp glass">{{product.badge}} · {{product.origin}}</view>
+      <view class="dt-fav {{product.fav ? 'on' : ''}}" bindtap="onFav">
+        <view class="heart"></view>
+      </view>
+      <view class="dt-zoomhint" wx:if="{{scale <= 1}}">双指或双击放大看纹理</view>
+      <view class="dt-dots" wx:if="{{gallery.length > 1}}">
+        <view wx:for="{{gallery}}" wx:key="*this" class="dt-dot {{gi === index ? 'on' : ''}}" data-i="{{index}}" bindtap="pickImg"></view>
+      </view>
+    </view>
+
+    <!-- 赏味倒计时 -->
+    <view class="pad dt-freshwrap">
+      <view class="dt-fresh glass dt-fresh-{{freshLevel}}">
+        <view class="dt-fresh-l">
+          <text class="dt-fk">赏味倒计时</text>
+          <view class="dt-fv">
+            <text class="dt-fnum num">{{countdown}}</text>
+            <text class="dt-ftag">{{freshLevelText}}</text>
+          </view>
+        </view>
+        <view class="dt-ring dt-ring-{{freshLevel}}">
+          <view class="dt-ring-in"><text class="num">{{freshPct}}</text><text class="dt-ring-u">%</text></view>
+        </view>
+        <view class="dt-meter"><view class="dt-meter-in dt-meter-{{freshLevel}}" style="width:{{freshPct}}%"></view></view>
+      </view>
+    </view>
+
+    <!-- 标题与价格 -->
+    <view class="pad dt-main">
+      <view class="dt-tags">
+        <text class="tag tag-citrus" wx:for="{{product.tags}}" wx:key="*this">{{item}}</text>
+        <text class="tag tag-leaf">{{product.catName}}</text>
+      </view>
+      <text class="dt-name serif">{{product.name}}</text>
+      <text class="dt-en">{{product.en}}</text>
+      <view class="dt-prow">
+        <view class="dt-price">
+          <text class="dt-y">¥</text>
+          <text class="dt-p num">{{product.priceInt}}</text>
+          <text class="dt-d num" wx:if="{{product.priceDec}}">{{product.priceDec}}</text>
+          <text class="dt-u">/{{product.unit}}</text>
+        </view>
+        <text class="dt-orig num">¥{{product.origText}}</text>
+        <text class="dt-sales">已售 {{product.soldText}} · {{product.rating}} 分</text>
+      </view>
+      <text class="dt-desc">{{product.desc}}</text>
+      <view class="dt-specrow">
+        <text class="dt-speck">规格</text>
+        <text class="dt-spec">{{product.spec}}</text>
+        <text class="dt-stock" wx:if="{{product.lowStock}}">仅剩 {{product.stock}} 份</text>
+      </view>
+    </view>
+
+    <!-- 溯源 -->
+    <view class="sec">
+      <view class="sec-l">
+        <text class="sec-t">从哪儿来</text>
+        <text class="sec-s">{{trace.farm}} · 批次 {{trace.batch}}</text>
+      </view>
+    </view>
+    <view class="pad">
+      <view class="dt-trace paper rim">
+        <view class="dt-mapwrap">
+          <canvas type="2d" id="traceMap" class="dt-map"></canvas>
+          <view class="dt-map-badge"><view class="dt-map-badge-dot"></view><text>产地直发 · 冷链 4℃</text></view>
+        </view>
+        <view class="dt-grid">
+          <view class="dt-cell">
+            <text class="dt-ck">产地</text>
+            <text class="dt-cv">{{trace.origin}}</text>
+          </view>
+          <view class="dt-cell">
+            <text class="dt-ck">采摘</text>
+            <text class="dt-cv">{{trace.pickTime}}</text>
+          </view>
+          <view class="dt-cell">
+            <text class="dt-ck">采摘人</text>
+            <text class="dt-cv">{{trace.farmer}}</text>
+          </view>
+          <view class="dt-cell">
+            <text class="dt-ck">常温赏味</text>
+            <text class="dt-cv">{{trace.shelf}}</text>
+          </view>
+          <view class="dt-cell wide">
+            <text class="dt-ck">农场</text>
+            <text class="dt-cv">{{trace.farm}}</text>
+          </view>
+          <view class="dt-cell wide">
+            <text class="dt-ck">检测</text>
+            <text class="dt-cv">{{trace.cert}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 保存建议 -->
+    <view class="pad dt-tipwrap">
+      <view class="dt-tip">
+        <text class="dt-tipk">怎么放</text>
+        <text class="dt-tipv">{{product.tips}}</text>
+      </view>
+    </view>
+
+    <!-- 搭配 -->
+    <view class="sec" wx:if="{{pairs.length}}">
+      <view class="sec-l">
+        <text class="sec-t">和它一起</text>
+        <text class="sec-s">凑一桌，省一次配送费</text>
+      </view>
+    </view>
+    <scroll-view class="dt-pairscroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}" wx:if="{{pairs.length}}">
+      <view class="dt-pairtrack">
+        <view wx:for="{{pairs}}" wx:key="id" class="dt-pair press" data-id="{{item.id}}" bindtap="goPair">
+          <image class="dt-pair-img" src="{{item.img}}" mode="aspectFill" lazy-load="{{true}}" />
+          <text class="dt-pair-name ellipsis">{{item.name}}</text>
+          <view class="dt-pair-row">
+            <text class="dt-pair-p num">¥{{item.priceText}}</text>
+            <text class="dt-pair-o num">¥{{item.origText}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 评价 -->
+    <view class="sec">
+      <view class="sec-l">
+        <text class="sec-t">买过的人说</text>
+        <text class="sec-s">只展示已签收订单的评价</text>
+      </view>
+    </view>
+    <view class="pad dt-revs">
+      <view class="dt-rev" wx:for="{{reviews}}" wx:key="name">
+        <image class="dt-rev-ava" src="{{item.avatar}}" mode="aspectFill" />
+        <view class="dt-rev-mid">
+          <view class="dt-rev-hd">
+            <text class="dt-rev-name">{{item.name}}</text>
+            <text class="dt-rev-star">★★★★★</text>
+          </view>
+          <text class="dt-rev-txt">{{item.text}}</text>
+        </view>
+        <text class="dt-rev-time">{{item.time}}</text>
+      </view>
+    </view>
+
+    <view style="height:40rpx"></view>
+
+    <!-- 底部操作栏 -->
+    <view class="dt-bar">
+      <view class="dt-bar-in glass-strong">
+        <view class="dt-cart" bindtap="goCart">
+          <view class="cart-ico"></view>
+          <view class="dt-cart-badge num" wx:if="{{cartCount > 0}}">{{cartCount}}</view>
+        </view>
+        <view class="dt-btn dt-btn-ghost press" bindtap="onAdd">加入菜篮</view>
+        <view class="dt-btn dt-btn-main press" bindtap="onBuy">立即购买</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载骨架 -->
+  <view class="stage" wx:if="{{loading}}">
+    <view class="sk" style="height:640rpx"></view>
+    <view class="pad" style="padding-top:28rpx">
+      <view class="sk" style="height:56rpx;width:70%;margin-bottom:20rpx"></view>
+      <view class="sk" style="height:36rpx;width:46%;margin-bottom:24rpx"></view>
+      <view class="sk" style="height:120rpx;border-radius:24rpx"></view>
+    </view>
+  </view>
+
+  <!-- 找不到 -->
+  <view class="empty" wx:if="{{missing}}">
+    <view class="empty-orb"></view>
+    <text class="empty-t">这筐菜已经卖完了</text>
+    <text class="empty-s">可能刚被邻居买走，回首页看看今天新到的。</text>
+    <view class="btn btn-leaf btn-sm" bindtap="goHome">回首页</view>
+  </view>
+</view>

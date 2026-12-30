@@ -1,0 +1,142 @@
+<view class="page">
+
+  <!-- ============ 顶部查询信息 ============ -->
+  <view class="head">
+    <view class="head-od">
+      <text class="ho-city">{{from}}</text>
+      <view class="ho-swap" bindtap="swapOD">
+        <text class="ho-swap-txt">⇄</text>
+      </view>
+      <text class="ho-city">{{to}}</text>
+    </view>
+    <view class="head-meta">
+      <text>{{dateText}}</text>
+      <text class="dot">·</text>
+      <text>共 {{list.length}} 趟</text>
+    </view>
+  </view>
+
+  <!-- ============ 日期 ============ -->
+  <scroll-view class="dates" scroll-x show-scrollbar="{{false}}" enhanced>
+    <view
+      class="dt {{item.active ? 'on' : ''}}"
+      wx:for="{{days}}"
+      wx:key="date"
+      bindtap="chooseDate"
+      data-date="{{item.date}}"
+    >
+      <text class="dt-w">{{item.isToday ? '今天' : item.week}}</text>
+      <text class="dt-d">{{item.month}}/{{item.day}}</text>
+      <view class="dt-dot" wx:if="{{item.isWeekend}}"></view>
+    </view>
+  </scroll-view>
+
+  <!-- ============ 筛选 ============ -->
+  <view class="filter">
+    <view class="f-types">
+      <text
+        class="ft {{type === item ? 'on' : ''}}"
+        wx:for="{{typeOptions}}"
+        wx:key="*this"
+        bindtap="setType"
+        data-v="{{item}}"
+      >{{item}}</text>
+    </view>
+    <view class="avail {{onlyAvail ? 'on' : ''}}" bindtap="toggleAvail">
+      <view class="avail-box">
+        <text class="avail-tick" wx:if="{{onlyAvail}}">✓</text>
+      </view>
+      <text class="avail-txt">只看有票</text>
+    </view>
+  </view>
+
+  <view class="filter2">
+    <view class="periods">
+      <text
+        class="pr {{period === item.k ? 'on' : ''}}"
+        wx:for="{{periodOptions}}"
+        wx:key="k"
+        bindtap="setPeriod"
+        data-k="{{item.k}}"
+      >{{item.n}}</text>
+    </view>
+    <view class="sorts">
+      <text class="so {{sortBy === 'time' ? 'on' : ''}}" bindtap="setSort" data-v="time">出发</text>
+      <text class="so {{sortBy === 'duration' ? 'on' : ''}}" bindtap="setSort" data-v="duration">耗时</text>
+      <text class="so {{sortBy === 'price' ? 'on' : ''}}" bindtap="setSort" data-v="price">价格</text>
+    </view>
+  </view>
+
+  <!-- ============ 车次列表 ============ -->
+  <view class="list">
+    <view
+      class="tr fade-up"
+      wx:for="{{list}}"
+      wx:key="code"
+      bindtap="openDetail"
+      data-code="{{item.code}}"
+      style="animation-delay: {{index * 40}}ms"
+    >
+      <view class="tr-head">
+        <view class="tr-end">
+          <text class="tr-time mono">{{item.depart}}</text>
+          <text class="tr-st">{{item.from}}</text>
+        </view>
+
+        <view class="tr-mid">
+          <view class="tr-code-row">
+            <text class="tr-code">{{item.code}}</text>
+            <text class="tr-tag">{{item.type}}</text>
+          </view>
+          <view class="tr-line">
+            <view class="tl-dot"></view>
+            <view class="tl-dash"></view>
+            <view class="tl-tri"></view>
+          </view>
+          <text class="tr-dur">{{item.duration}}</text>
+        </view>
+
+        <view class="tr-end right">
+          <text class="tr-time mono">{{item.arrive}}</text>
+          <text class="tr-st">{{item.to}}</text>
+        </view>
+      </view>
+
+      <view class="tr-foot">
+        <scroll-view class="seat-scroll" scroll-x show-scrollbar="{{false}}">
+          <view class="seat-row">
+            <view
+              class="seat {{s.available ? '' : 'no'}}"
+              wx:for="{{item.seats}}"
+              wx:for-item="s"
+              wx:key="type"
+            >
+              <text class="seat-t">{{s.type}}</text>
+              <text class="seat-p mono">¥{{s.price}}</text>
+            </view>
+          </view>
+        </scroll-view>
+
+        <view class="stock {{item.hasTicket ? 'ok' : 'no'}}">
+          <text>{{item.hasTicket ? '有票' : '无票'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============ 空状态 ============ -->
+  <view class="empty-wrap" wx:if="{{empty}}">
+    <image class="empty-img" src="/images/empty.jpg" mode="aspectFit" />
+    <text class="empty-t">这天没有直达车次</text>
+    <text class="empty-s">换一天试试，或去「中转」看看换乘方案</text>
+    <view class="empty-btns">
+      <view class="btn btn-ghost" bindtap="backHome">重新查询</view>
+    </view>
+  </view>
+
+  <view class="list-foot" wx:if="{{!empty}}">
+    <text>已显示全部 {{list.length}} 趟车次</text>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

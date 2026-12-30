@@ -1,0 +1,20 @@
+<view class="cl">
+  <view wx:if="{{list.length === 0}}" class="cl-empty">
+    <text>还没有人说话，来当第一个吧。</text>
+  </view>
+
+  <view wx:for="{{list}}" wx:key="id" class="cl-item">
+    <view class="cl-ava" style="background:{{item.color}}">{{item.initial}}</view>
+    <view class="cl-body">
+      <view class="cl-top">
+        <text class="cl-name">{{item.name}}</text>
+        <text wx:if="{{item.mine}}" class="cl-me">我</text>
+        <text class="cl-time num">{{item.fromNow}}</text>
+      </view>
+      <text class="cl-text" user-select="{{true}}">{{item.text}}</text>
+      <view wx:if="{{canDelete}}" class="cl-ops">
+        <text class="cl-del" data-id="{{item.id}}" bindtap="onDel">删除</text>
+      </view>
+    </view>
+  </view>
+</view>

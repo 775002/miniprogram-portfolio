@@ -1,0 +1,57 @@
+<view class="page pg-about">
+  <tide-bg />
+
+  <view class="wrap sub" wx:if="{{!loading && about}}">
+    <view class="ab-hero glass-deep">
+      <view class="ab-caustic"></view>
+      <text class="ab-kicker">ABOUT · 关于小程序</text>
+      <text class="ab-name serif">{{about.name}}</text>
+      <text class="ab-en">TIDELINE · XIAMEN</text>
+      <text class="ab-slogan serif">{{about.slogan}}</text>
+      <view class="ab-wave">
+        <view class="ab-wave-in"></view>
+      </view>
+    </view>
+
+    <view class="ab-card glass">
+      <text class="ab-k">为什么做它</text>
+      <text class="ab-t">{{about.intro}}</text>
+    </view>
+
+    <view class="ab-card glass">
+      <text class="ab-k">潮汐是怎么算的</text>
+      <text class="ab-t">{{about.model}}</text>
+      <view class="ab-formula">
+        <text class="ab-fk">模型</text>
+        <text class="ab-fv num">h(t) = 2.05 − 1.50 cos(2π(t − 13.02) / 12.4206) + 0.22 cos(2π(t − 19.22) / 24.8412)</text>
+      </view>
+      <text class="ab-s">{{about.dateNote}}</text>
+    </view>
+
+    <view class="ab-card glass">
+      <text class="ab-k">数据与隐私</text>
+      <text class="ab-t">{{about.privacy}}</text>
+    </view>
+
+    <view class="ab-safety glass-deep">
+      <view class="ab-s-caustic"></view>
+      <text class="ab-s-title serif">下滩之前</text>
+      <view class="ab-rule" wx:for="{{about.safety}}" wx:key="*this">
+        <text class="ab-rule-n serif num">0{{index + 1}}</text>
+        <text class="ab-rule-t">{{item}}</text>
+      </view>
+      <text class="ab-s-note">潮间不是航海或安全工具。真实的潮汐受地形、气压与风影响，出发前请查当地海洋站与预警。</text>
+    </view>
+
+    <view class="ab-foot">
+      <text class="ab-ver">潮间 TIDELINE · {{about.version}}</text>
+      <text class="ab-credit">图片、图标与插画均为项目内自绘 · 仅用于课程展示</text>
+    </view>
+  </view>
+
+  <view class="wrap sub" wx:if="{{loading}}">
+    <view class="sk-hero skeleton"></view>
+    <view class="sk-card skeleton"></view>
+    <view class="sk-card skeleton"></view>
+  </view>
+</view>

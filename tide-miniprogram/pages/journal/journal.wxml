@@ -1,0 +1,119 @@
+<view class="page pg-journal">
+  <tide-bg />
+
+  <view class="wrap" wx:if="{{!loading && journal}}">
+    <view class="page-head">
+      <text class="kicker">JOURNAL · 潮间手账</text>
+      <text class="h1">潮间手账</text>
+      <text class="lede">潮水退下去几个钟头，能记住的其实只有一两件事。写下来，下次就知道该往哪块石头走。</text>
+    </view>
+
+    <!-- 四个数字 -->
+    <view class="stats glass">
+      <view class="stat">
+        <text class="stat-n serif num">{{journal.stats.forage}}</text>
+        <text class="stat-k">次赶海</text>
+      </view>
+      <view class="stat-div"></view>
+      <view class="stat">
+        <text class="stat-n serif num">{{journal.stats.watch}}</text>
+        <text class="stat-k">次观潮</text>
+      </view>
+      <view class="stat-div"></view>
+      <view class="stat">
+        <text class="stat-n serif num">{{journal.stats.night}}</text>
+        <text class="stat-k">次夜观</text>
+      </view>
+      <view class="stat-div"></view>
+      <view class="stat">
+        <text class="stat-n serif num">{{journal.stats.tideDays}}</text>
+        <text class="stat-k">天潮龄</text>
+      </view>
+    </view>
+
+    <view class="j-statsline">
+      <text>共 {{journal.stats.total}} 篇</text>
+      <text class="dot-sep"></text>
+      <text>遇见 {{journal.stats.seen}} 种</text>
+      <text class="dot-sep"></text>
+      <text>最长一次 {{journal.stats.longest}} 分钟</text>
+    </view>
+
+    <!-- 筛选 -->
+    <scroll-view scroll-x class="j-filters" enhanced show-scrollbar="{{false}}">
+      <view class="j-filters-in">
+        <view class="chip {{filter === item.id ? 'on' : ''}}" wx:for="{{journal.filters}}" wx:key="id" data-id="{{item.id}}" bindtap="pickFilter">
+          <text>{{item.name}}</text>
+          <text class="chip-n num">{{item.count}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 时间线 -->
+    <view class="timeline" wx:if="{{logs.length}}">
+      <view class="j-item" wx:for="{{logs}}" wx:key="id">
+        <view class="j-rail">
+          <text class="j-day serif num">{{item.day}}</text>
+          <text class="j-mon">{{item.monthShort}}</text>
+          <view class="j-dot {{item.type === 'night' ? 'night' : ''}}"></view>
+          <view class="j-line" wx:if="{{index < logs.length - 1}}"></view>
+        </view>
+
+        <view class="j-card glass" data-id="{{item.id}}" bindtap="goLog">
+          <view class="j-cover">
+            <image class="j-cover-img" src="{{item.sceneImg}}" mode="aspectFill" lazy-load="{{true}}"></image>
+            <view class="j-cover-shade"></view>
+            <text class="j-type">{{item.typeName}}</text>
+            <view class="seal j-seal">{{item.mood}}</view>
+            <text class="j-scene">{{item.sceneName}}</text>
+          </view>
+          <view class="j-body">
+            <view class="j-meta">
+              <text>{{item.weekday}}</text>
+              <text class="dot-sep"></text>
+              <text>{{item.spotShort}}</text>
+              <text class="dot-sep"></text>
+              <text>{{item.weather}}</text>
+            </view>
+            <text class="j-title serif">{{item.title}}</text>
+            <text class="j-note">{{item.note}}</text>
+            <view class="j-foot">
+              <view class="j-sps" wx:if="{{item.speciesObjs.length}}">
+                <image class="j-sp" wx:for="{{item.speciesObjs}}" wx:key="id" src="{{item.img}}" mode="aspectFill"></image>
+                <text class="j-sp-more" wx:if="{{item.speciesObjs.length > 3}}">+{{item.speciesObjs.length - 3}}</text>
+              </view>
+              <view class="j-empty-sp" wx:if="{{!item.speciesObjs.length}}">
+                <text>这次没带走什么</text>
+              </view>
+              <text class="j-dur">{{item.durationText}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空态 -->
+    <view class="empty" wx:if="{{!logs.length}}">
+      <view class="empty-orb"></view>
+      <text class="empty-title">这一类还没有记录</text>
+      <text class="empty-text">换个分类看看，或者现在写一篇</text>
+      <view class="btn btn-soft empty-btn" bindtap="goEdit">写一篇手账</view>
+    </view>
+
+    <view class="foot-note">手账只保存在本机 · 换设备前可在「我的」里重置演示数据</view>
+  </view>
+
+  <!-- 骨架 -->
+  <view class="wrap" wx:if="{{loading}}">
+    <view class="sk-title skeleton"></view>
+    <view class="sk-stats skeleton"></view>
+    <view class="sk-item skeleton"></view>
+    <view class="sk-item skeleton"></view>
+  </view>
+
+  <!-- 写一篇 -->
+  <view class="fab glass-strong" wx:if="{{!loading}}" bindtap="goEdit">
+    <view class="fab-plus"></view>
+    <text>写一篇</text>
+  </view>
+</view>

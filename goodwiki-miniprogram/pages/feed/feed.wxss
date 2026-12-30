@@ -1,0 +1,556 @@
+/* 影像流：全屏竖滑，深色底让纸色的插画跳出来 */
+
+.fd {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: #14100B;
+  overflow: hidden;
+}
+
+.fd-sw {
+  width: 100%;
+  height: 100%;
+}
+
+.fi {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1A1410;
+}
+
+.fi-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.9;
+}
+
+.fi-video {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.fi-photo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.kb-anim {
+  animation: kb 16s ease-in-out infinite alternate;
+}
+
+@keyframes kb {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.11); }
+}
+
+.fi-veil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(16, 12, 8, 0.48) 0%,
+    rgba(16, 12, 8, 0.06) 20%,
+    rgba(16, 12, 8, 0) 42%,
+    rgba(16, 12, 8, 0.34) 68%,
+    rgba(16, 12, 8, 0.82) 92%,
+    rgba(16, 12, 8, 0.94) 100%);
+}
+
+/* ---------- 暂停 / 双击的心 ---------- */
+
+.fi-pause {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 132rpx;
+  height: 132rpx;
+  margin: -66rpx 0 0 -66rpx;
+  z-index: 4;
+  border-radius: 50%;
+  background: rgba(18, 13, 9, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pp {
+  width: 0;
+  height: 0;
+  margin-left: 8rpx;
+  border-left: 34rpx solid rgba(255, 248, 239, 0.92);
+  border-top: 22rpx solid transparent;
+  border-bottom: 22rpx solid transparent;
+}
+
+.fi-heart {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  z-index: 4;
+  font-size: 156rpx;
+  line-height: 1;
+  color: #E2683F;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+  text-shadow: 0 10rpx 36rpx rgba(0, 0, 0, 0.36);
+}
+
+.fi-heart.go {
+  animation: heartPop 0.92s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes heartPop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(-14deg); }
+  20% { opacity: 1; transform: translate(-50%, -50%) scale(1.16) rotate(-6deg); }
+  56% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translate(-50%, -62%) scale(1.06); }
+}
+
+/* ---------- 右侧操作栏 ---------- */
+
+/* 浅色画面上也要看得清：右侧垫一层很淡的暗带 */
+.fi-side {
+  position: absolute;
+  right: 20rpx;
+  bottom: 486rpx;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sd-ava {
+  width: 84rpx;
+  height: 84rpx;
+  margin-bottom: 30rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(255, 248, 239, 0.66);
+  background: rgba(24, 17, 11, 0.52);
+  color: #FFF8EF;
+  font-size: 36rpx;
+  line-height: 82rpx;
+  text-align: center;
+}
+
+.sd {
+  width: 96rpx;
+  margin-bottom: 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sd-ico {
+  width: 78rpx;
+  height: 78rpx;
+  border-radius: 50%;
+  background: rgba(16, 12, 8, 0.34);
+  border: 1rpx solid rgba(255, 248, 239, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sd-n {
+  margin-top: 9rpx;
+  font-size: 19rpx;
+  line-height: 1.2;
+  letter-spacing: 0.5rpx;
+  color: rgba(255, 248, 239, 0.92);
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.55);
+}
+
+.sd-btn {
+  padding: 0;
+  margin-bottom: 0;
+  background: transparent;
+  border: 0;
+  line-height: 1;
+}
+
+.sd-btn::after {
+  border: 0;
+}
+
+.fi-side .flame,
+.fi-side .ico-jar,
+.fi-side .ico-echo,
+.fi-side .ico-share {
+  filter: drop-shadow(0 3rpx 8rpx rgba(0, 0, 0, 0.5));
+}
+
+.flame {
+  width: 26rpx;
+  height: 26rpx;
+  background: rgba(255, 248, 239, 0.9);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  transition: background 0.24s ease, transform 0.24s ease;
+}
+
+.flame.hot {
+  background: #EE8A4E;
+  transform: rotate(-45deg) scale(1.16);
+}
+
+.ico-jar {
+  position: relative;
+  width: 24rpx;
+  height: 28rpx;
+  border: 2rpx solid rgba(255, 248, 239, 0.9);
+  border-radius: 6rpx;
+  transition: all 0.2s ease;
+}
+
+.ico-jar::before {
+  content: '';
+  position: absolute;
+  left: -4rpx;
+  right: -4rpx;
+  top: -9rpx;
+  height: 6rpx;
+  border: 2rpx solid rgba(255, 248, 239, 0.9);
+  border-radius: 3rpx;
+  transition: all 0.2s ease;
+}
+
+.ico-jar::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8rpx;
+  height: 8rpx;
+  margin: -4rpx 0 0 -4rpx;
+  border-radius: 50%;
+  background: rgba(255, 248, 239, 0.9);
+  transition: all 0.2s ease;
+}
+
+.ico-jar.on {
+  border-color: #EE8A4E;
+}
+
+.ico-jar.on::before,
+.ico-jar.on::after {
+  border-color: #EE8A4E;
+  background: #EE8A4E;
+}
+
+.ico-echo {
+  position: relative;
+  width: 28rpx;
+  height: 22rpx;
+  border: 2rpx solid rgba(255, 248, 239, 0.9);
+  border-radius: 8rpx;
+}
+
+.ico-echo::after {
+  content: '';
+  position: absolute;
+  left: 7rpx;
+  bottom: -9rpx;
+  width: 0;
+  height: 0;
+  border-right: 8rpx solid rgba(255, 248, 239, 0.9);
+  border-bottom: 9rpx solid transparent;
+}
+
+.ico-share {
+  position: relative;
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.ico-share::before {
+  content: '';
+  position: absolute;
+  left: 1rpx;
+  top: 1rpx;
+  width: 0;
+  height: 0;
+  border-left: 26rpx solid rgba(255, 248, 239, 0.9);
+  border-top: 12rpx solid transparent;
+  border-bottom: 12rpx solid transparent;
+  transform: rotate(-30deg);
+}
+
+.ico-share::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 2rpx;
+  width: 28rpx;
+  height: 2rpx;
+  background: rgba(255, 248, 239, 0.9);
+}
+
+/* ---------- 底部文案 ---------- */
+
+.fi-foot {
+  position: absolute;
+  left: 40rpx;
+  right: 152rpx;
+  bottom: calc(96rpx + env(safe-area-inset-bottom));
+  z-index: 3;
+}
+
+.ff-tag {
+  display: inline-block;
+  padding-bottom: 4rpx;
+  font-size: 19rpx;
+  letter-spacing: 5rpx;
+  color: rgba(255, 248, 239, 0.66);
+  border-bottom: 1rpx solid rgba(255, 248, 239, 0.28);
+}
+
+.ff-title {
+  margin-top: 16rpx;
+  font-size: 42rpx;
+  line-height: 1.34;
+  letter-spacing: 2rpx;
+  color: #FFF8EF;
+  text-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.34);
+}
+
+.ff-ex {
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  line-height: 1.72;
+  letter-spacing: 0.6rpx;
+  color: rgba(255, 248, 239, 0.78);
+}
+
+.ff-row {
+  display: flex;
+  align-items: center;
+  margin-top: 18rpx;
+}
+
+.ff-by {
+  font-size: 20rpx;
+  letter-spacing: 1rpx;
+  color: rgba(255, 248, 239, 0.56);
+}
+
+.ff-more {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  height: 52rpx;
+  padding: 0 22rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid rgba(255, 248, 239, 0.34);
+  background: rgba(255, 248, 239, 0.1);
+  font-size: 21rpx;
+  letter-spacing: 1rpx;
+  color: rgba(255, 248, 239, 0.94);
+}
+
+.arr {
+  width: 10rpx;
+  height: 10rpx;
+  margin-left: 10rpx;
+  border-right: 2rpx solid rgba(255, 248, 239, 0.9);
+  border-top: 2rpx solid rgba(255, 248, 239, 0.9);
+  transform: rotate(45deg);
+}
+
+/* ---------- 顶部 ---------- */
+
+.fd-top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  padding-left: 24rpx;
+  padding-right: 24rpx;
+  padding-bottom: 14rpx;
+}
+
+.fd-back {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: rgba(18, 13, 9, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bk {
+  width: 18rpx;
+  height: 18rpx;
+  margin-left: 6rpx;
+  border-left: 2.6rpx solid #FFF8EF;
+  border-bottom: 2.6rpx solid #FFF8EF;
+  transform: rotate(45deg);
+}
+
+.fd-idx {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+  color: rgba(255, 248, 239, 0.72);
+  pointer-events: none;
+}
+
+.fd-snd {
+  margin-left: auto;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: rgba(18, 13, 9, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.snd {
+  position: relative;
+  width: 30rpx;
+  height: 26rpx;
+}
+
+.snd-box {
+  position: absolute;
+  left: 0;
+  top: 8rpx;
+  width: 10rpx;
+  height: 10rpx;
+  background: #FFF8EF;
+  border-radius: 2rpx;
+}
+
+.snd-box::after {
+  content: '';
+  position: absolute;
+  left: 8rpx;
+  top: -6rpx;
+  width: 0;
+  height: 0;
+  border-right: 9rpx solid #FFF8EF;
+  border-top: 11rpx solid transparent;
+  border-bottom: 11rpx solid transparent;
+}
+
+.snd-wave {
+  position: absolute;
+  left: 17rpx;
+  top: 3rpx;
+  width: 12rpx;
+  height: 20rpx;
+  border: 2rpx solid #FFF8EF;
+  border-left-color: transparent;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+}
+
+.snd-slash {
+  position: absolute;
+  left: 15rpx;
+  top: 12rpx;
+  width: 16rpx;
+  height: 2rpx;
+  background: #FFF8EF;
+  transform: rotate(-40deg);
+  opacity: 0;
+}
+
+.snd.off .snd-wave {
+  opacity: 0;
+}
+
+.snd.off .snd-slash {
+  opacity: 1;
+}
+
+/* ---------- 进度 ---------- */
+
+.fd-prog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3rpx;
+  z-index: 5;
+  background: rgba(255, 248, 239, 0.14);
+}
+
+.fd-prog-in {
+  height: 100%;
+  background: #EE8A4E;
+  transition: width 0.24s linear;
+}
+
+/* ---------- 首屏提示 ---------- */
+
+.fd-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 15%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 1;
+  transition: opacity 0.7s ease;
+  pointer-events: none;
+}
+
+.fd-hint.gone {
+  opacity: 0;
+}
+
+.hi-up {
+  width: 20rpx;
+  height: 20rpx;
+  margin-bottom: 18rpx;
+  border-left: 2rpx solid rgba(255, 248, 239, 0.72);
+  border-top: 2rpx solid rgba(255, 248, 239, 0.72);
+  transform: rotate(45deg);
+  animation: hintUp 1.9s ease-in-out infinite;
+}
+
+@keyframes hintUp {
+  0%, 100% { transform: rotate(45deg) translate(0, 0); opacity: 0.4; }
+  50% { transform: rotate(45deg) translate(0, -10rpx); opacity: 1; }
+}
+
+.fd-hint text {
+  padding: 8rpx 24rpx;
+  border-radius: 999rpx;
+  background: rgba(18, 13, 9, 0.34);
+  font-size: 21rpx;
+  letter-spacing: 3rpx;
+  color: rgba(255, 248, 239, 0.78);
+}

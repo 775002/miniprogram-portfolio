@@ -1,0 +1,65 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/photos/photos",
+    "pages/moments/moments",
+    "pages/map/map",
+    "pages/guest/guest"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#FAF7F3",
+    "backgroundTextStyle": "dark",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#B2A69D",
+    "selectedColor": "#B4715C",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "请柬",
+        "iconPath": "images/tab/invite-off.png",
+        "selectedIconPath": "images/tab/invite-on.png"
+      },
+      {
+        "pagePath": "pages/photos/photos",
+        "text": "照片",
+        "iconPath": "images/tab/photos-off.png",
+        "selectedIconPath": "images/tab/photos-on.png"
+      },
+      {
+        "pagePath": "pages/moments/moments",
+        "text": "时光",
+        "iconPath": "images/tab/moments-off.png",
+        "selectedIconPath": "images/tab/moments-on.png"
+      },
+      {
+        "pagePath": "pages/map/map",
+        "text": "地点",
+        "iconPath": "images/tab/map-off.png",
+        "selectedIconPath": "images/tab/map-on.png"
+      },
+      {
+        "pagePath": "pages/guest/guest",
+        "text": "祝福",
+        "iconPath": "images/tab/guest-off.png",
+        "selectedIconPath": "images/tab/guest-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于计算您到婚礼场地的距离并为您导航"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "openLocation"
+  ]
+}

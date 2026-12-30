@@ -1,0 +1,36 @@
+<view class="page {{theme === 'dark' ? 'dark' : ''}} co">
+
+  <view class="co-tabs pad">
+    <view class="co-tab-wrap">
+      <view class="co-tab {{tab === 'fav' ? 'on' : ''}}" data-t="fav" bindtap="onTab">
+        <text>收藏</text>
+        <text class="co-tab-n num">{{favs.length}}</text>
+      </view>
+      <view class="co-tab {{tab === 'comment' ? 'on' : ''}}" data-t="comment" bindtap="onTab">
+        <text>我的评论</text>
+        <text class="co-tab-n num">{{comments.length}}</text>
+      </view>
+      <view class="co-ink" style="transform: translateX({{tab === 'fav' ? 0 : 100}}%)"></view>
+    </view>
+  </view>
+
+  <block wx:if="{{tab === 'fav'}}">
+    <view class="pad">
+      <post-card wx:for="{{favs}}" wx:key="id" item="{{item}}" class="rise"></post-card>
+      <empty-tip wx:if="{{!favs.length}}" text="书架还是空的" sub="在文章底部点一下「收藏」，就会出现在这里"></empty-tip>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="pad" wx:if="{{comments.length}}">
+      <view wx:for="{{comments}}" wx:key="id" class="co-cm tap" data-aid="{{item.aid}}" bindtap="goPost">
+        <view class="co-cm-top">
+          <text class="co-cm-title clamp2 serif">{{item.title}}</text>
+          <text class="co-cm-time num">{{item.fromNow}}</text>
+        </view>
+        <text class="co-cm-text">{{item.text}}</text>
+      </view>
+    </view>
+    <empty-tip wx:else text="还没有评论" sub="读到有话说的地方，就在下面留一句"></empty-tip>
+  </block>
+</view>
