@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>增值链 AccuChain · 加工增值累计决策中枢</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="/style.css?v=37" />
+</head>
+<body>
+<aside class="rail">
+  <div class="brand">
+    <div class="brand-mark">A</div>
+    <div>
+      <div class="brand-name">增值链</div>
+      <div class="brand-en">ACCUCHAIN</div>
+    </div>
+  </div>
+  <div class="rail-sub">加工增值累计<br/>多智能体决策中枢</div>
+
+  <div class="rail-search">
+    <input id="globalSearch" class="search" placeholder="搜索：条款 / 企业 / 单证 / 方案" autocomplete="off" />
+    <div class="search-pop" id="searchPop"></div>
+  </div>
+
+  <nav id="nav">
+    <button data-tab="graph"><span>01</span>产业链图谱</button>
+    <button data-tab="dash"><span>02</span>增值率仪表盘</button>
+    <button data-tab="plans"><span>03</span>组链方案</button>
+    <button data-tab="alloc"><span>04</span>贡献分配</button>
+    <button data-tab="docs"><span>05</span>申报底稿</button>
+    <button data-tab="trace"><span>06</span>条款溯源</button>
+    <button data-tab="agent"><span>07</span>申报智能体</button>
+    <button data-tab="orchestra"><span>08</span>多智能体</button>
+    <button data-tab="flow"><span>09</span>申报流程</button>
+    <button data-tab="selfevo"><span>10</span>自进化</button>
+    <button data-tab="export"><span>11</span>出口与原产地</button>
+  </nav>
+
+  <div class="rail-foot">
+    <div class="rail-k">政策版本</div>
+    <div class="rail-v" id="railVersion">—</div>
+    <div class="rail-k" style="margin-top:14px">数据口径</div>
+    <div class="rail-v muted">仿真示例 · 万元</div>
+    <div style="display:flex;gap:6px;margin-top:12px">
+      <button class="ghost" id="fsBtn" style="flex:1;font-size:12px">全屏</button>
+      <button class="ghost" id="tourBtn" style="flex:1;font-size:12px">自动巡演</button>
+    </div>
+  </div>
+</aside>
+<main>
+  <header class="topbar">
+    <div class="tb-left">
+      <div class="eyebrow" id="eyebrow">02 / 测算</div>
+      <h1 id="title">增值率仪表盘</h1>
+    </div>
+    <div class="tb-right">
+      <div class="sync" id="syncState" title="点击重新计算"><i></i><span id="syncText">已同步 —</span></div>
+      <div class="plan-pill" id="planPill">
+        <span class="pp-k">当前方案</span>
+        <span class="pp-v" id="planPillV">—</span>
+      </div>
+      <button class="ghost" id="roBtn" title="开启后禁止提交、会审、流程、补丁等写操作">只读模式：关</button>
+      <button class="ghost" id="logoutBtn" title="退出当前演示账号">退出登录</button>
+      <button class="ghost" id="resetDemo" title="清除本机保存的建档档案，回到演示基线" style="color:#b23b2e;border-color:#e0b4ad">重置演示</button>
+      <button class="ghost" id="drawerBtn">运行轨迹</button>
+    </div>
+  </header>
+
+  <div id="roBanner" style="display:none;padding:7px 18px;background:#fff4d6;border-bottom:1px solid #e6c86a;color:#7a5b12;font-size:12px">
+    只读模式 · 提交、会审、流程、补丁等写操作已禁用；测算、浏览、问答不受影响。
+  </div>
+
+  <section id="view"></section>
+</main>
+
+<div class="drawer-mask" id="mask"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div>
+      <div class="eyebrow">可验证计算链</div>
+      <h2>六步确定性计算轨迹</h2>
+      <div class="drawer-sub">规则引擎逐步计算（LLM 只做编排与解读），每一步的输入输出都链接上一步的证明哈希，可逐条复核</div>
+    </div>
+    <button class="icon" id="drawerClose">×</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    每一步输出都与上一步的证明哈希链接，任何静默修改都会导致链断裂。
+  </div>
+</aside>
+
+<div id="guideRoot"></div>
+<div class="toast" id="toast"></div>
+<script src="/app.js?v=97"></script>
+</body>
+</html>
